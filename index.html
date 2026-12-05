@@ -1566,61 +1566,28 @@
         </div>
       </div>
 
-      <div class="prose-box article-only" data-i18n="healProse">
-        同盟援助だけで治療時間を0秒にする「小分け治療（バッチ治療）」の最適人数を、病院画面の実測値2つだけで算出します。資源消費まで見たい場合は <a class="ext-link" href="https://kingshot.net" target="_blank" rel="noopener">Kingshot.net</a> も併用してください。
+      <div class="prose-box" data-i18n="healProse">
+        <strong>使い方：</strong> 目安 <strong>2,000〜3,000人</strong>（30〜60分前後）を1回テスト治療に出し、援助が数回ついたタイミングで下の4つを入力します。計測できたら治療をキャンセル（またはそのまま完了）し、算出された<strong>最適人数</strong>でポチポチ小分け回復を始めましょう！（資源量まで見たい場合は <a class="ext-link" href="https://kingshot.net" target="_blank" rel="noopener">Kingshot.net</a> も便利です）
       </div>
 
       <div class="grid-2">
         <div class="field">
-          <label for="c3-sample-n" data-i18n="healS1N">STEP1：テスト選択した人数（100人が正確）</label>
+          <label for="c3-sample-n" data-i18n="healS1N">① テストに出した人数（目安 2,000〜3,000人）</label>
           <input type="number" id="c3-sample-n" min="1" />
         </div>
         <div class="field">
-          <label data-i18n="healS1T">病院画面に表示された治療時間</label>
-          <div class="ms-pair">
-            <input type="number" id="c3-base-m" min="0" />
-            <span class="ms-unit">分</span>
-            <input type="number" id="c3-base-s" min="0" max="59" />
-            <span class="ms-unit">秒</span>
-          </div>
+          <label for="c3-orig-min" data-i18n="healOrig">② 治療開始前の元の時間（分）</label>
+          <input type="number" id="c3-orig-min" min="1" />
         </div>
       </div>
 
-      <details class="advanced-box" id="c3-advanced">
-        <summary>▶ 兵種（歩兵・騎兵・弓兵）ごとに治療時間が違う場合はここを開く</summary>
-        <div class="grid-2" style="margin-top:10px; margin-bottom:0;">
-          <div class="field">
-            <label>騎兵の表示時間（同じ人数で）</label>
-            <div class="ms-pair">
-              <input type="number" id="c3-cav-m" min="0" />
-              <span class="ms-unit">分</span>
-              <input type="number" id="c3-cav-s" min="0" max="59" />
-              <span class="ms-unit">秒</span>
-            </div>
-          </div>
-          <div class="field">
-            <label>弓兵の表示時間（同じ人数で）</label>
-            <div class="ms-pair">
-              <input type="number" id="c3-arc-m" min="0" />
-              <span class="ms-unit">分</span>
-              <input type="number" id="c3-arc-s" min="0" max="59" />
-              <span class="ms-unit">秒</span>
-            </div>
-          </div>
-        </div>
-      </details>
-
-      <div class="grid-3" style="margin-top:12px;">
+      <div class="grid-2">
         <div class="field">
-          <label for="c3-orig-min" data-i18n="healOrig">STEP2：元の治療時間（分）</label>
-          <input type="number" id="c3-orig-min" min="1" />
-        </div>
-        <div class="field">
-          <label for="c3-after-min" data-i18n="healAfter">援助後の残り時間（分）</label>
+          <label for="c3-after-min" data-i18n="healAfter">③ 援助がついた後の残り時間（分）</label>
           <input type="number" id="c3-after-min" min="0" />
         </div>
         <div class="field">
-          <label for="c3-help-got" data-i18n="healHelps">ついた援助回数（回）</label>
+          <label for="c3-help-got" data-i18n="healHelps">④ その時についた援助回数（回）</label>
           <input type="number" id="c3-help-got" min="1" />
         </div>
       </div>
@@ -1795,12 +1762,11 @@
         copyBtn: "📋 チャット用コピー",
         healTitle: "継戦：10秒カンタン初期設定「小分け治療」計算機",
         healSub: "バフ調査不要・引き算自動",
-        healProse: "同盟援助だけで治療時間を0秒にする「小分け治療（バッチ治療）」の最適人数を、病院画面の実測値2つだけで算出します。資源消費まで見たい場合は <a class=\"ext-link\" href=\"https://kingshot.net\" target=\"_blank\" rel=\"noopener\">Kingshot.net</a> も併用してください。",
-        healS1N: "STEP1：テスト選択した人数（100人が正確）",
-        healS1T: "病院画面に表示された治療時間",
-        healOrig: "STEP2：元の治療時間（分）",
-        healAfter: "援助後の残り時間（分）",
-        healHelps: "ついた援助回数（回）",
+        healProse: "<strong>使い方：</strong> 目安 <strong>2,000〜3,000人</strong>（30〜60分前後）を1回テスト治療に出し、援助が数回ついたタイミングで下の4つを入力します。計測できたら治療をキャンセル（またはそのまま完了）し、算出された<strong>最適人数</strong>でポチポチ小分け回復を始めましょう！（資源量まで見たい場合は <a class=\"ext-link\" href=\"https://kingshot.net\" target=\"_blank\" rel=\"noopener\">Kingshot.net</a> も便利です）",
+        healS1N: "① テストに出した人数（目安 2,000〜3,000人）",
+        healOrig: "② 治療開始前の元の時間（分）",
+        healAfter: "③ 援助がついた後の残り時間（分）",
+        healHelps: "④ その時についた援助回数（回）",
         healOnline: "本番のオンライン援助見込み（人）",
         healWounded: "（任意）現在の総負傷兵数（人）",
         healM1: "援助1人あたりの短縮",
@@ -1846,12 +1812,11 @@
         copyBtn: "📋 Copy for Chat",
         healTitle: "Sustain: 10-Sec Calibrated Batch Healing",
         healSub: "No Buff Lookup Needed",
-        healProse: "Calculate zero-speedup batch healing sizes using just two real readings from your Infirmary. For total resource costs, also check <a class=\"ext-link\" href=\"https://kingshot.net\" target=\"_blank\" rel=\"noopener\">Kingshot.net</a>.",
-        healS1N: "STEP 1: Test Troop Count (100 recommended)",
-        healS1T: "Displayed Heal Time in Infirmary",
-        healOrig: "STEP 2: Original Heal Time (min)",
-        healAfter: "Remaining Time After Helps (min)",
-        healHelps: "Number of Helps Received",
+        healProse: "<strong>How to use:</strong> Queue one test heal of ~<strong>2,000–3,000 troops</strong> (30–60 min). Once a few helps arrive, enter the 4 values below, then cancel (or finish) the test heal and start tapping small batches at the optimal size!",
+        healS1N: "1. Test Troop Count (~2,000–3,000)",
+        healOrig: "2. Original Heal Time (min)",
+        healAfter: "3. Remaining Time After Helps (min)",
+        healHelps: "4. Helps Received",
         healOnline: "Expected Online Helpers",
         healWounded: "(Optional) Total Wounded Troops",
         healM1: "Time Saved per Help",
@@ -1897,12 +1862,11 @@
         copyBtn: "📋 채팅용 복사",
         healTitle: "치료: 10초 간단 설정 분할 치료 계산기",
         healSub: "버프 조회 불필요",
-        healProse: "연맹 지원만으로 가속 없이 즉시 완료되는 최적 분할 치료 인원을 병원 실측값 2개만으로 계산합니다.",
-        healS1N: "STEP 1: 테스트 선택 인원 (100명 권장)",
-        healS1T: "병원 화면 표시 치료 시간",
-        healOrig: "STEP 2: 원래 치료 시간 (분)",
-        healAfter: "지원 후 남은 시간 (분)",
-        healHelps: "받은 지원 횟수 (회)",
+        healProse: "<strong>사용법:</strong> 약 <strong>2,000~3,000명</strong>(30~60분)을 1회 테스트 치료로 올리고 지원이 몇 번 붙었을 때 아래 4가지를 입력하세요. 측정 후 치료를 취소(또는 완료)하고 계산된 <strong>최적 인원</strong>으로 분할 치료를 시작하세요!",
+        healS1N: "① 테스트 치료 인원 (약 2,000~3,000명)",
+        healOrig: "② 시작 전 원래 치료 시간 (분)",
+        healAfter: "③ 지원 후 남은 시간 (분)",
+        healHelps: "④ 받은 지원 횟수 (회)",
         healOnline: "온라인 지원 예상 인원 (명)",
         healWounded: "(선택) 현재 총 부상병 수 (명)",
         healM1: "지원 1인당 단축 시간",
@@ -1948,12 +1912,11 @@
         copyBtn: "📋 複製聊天指令",
         healTitle: "治療：10秒快速校準「分批治療」計算機",
         healSub: "免查加成・自動相減",
-        healProse: "只需輸入醫院畫面的兩個實測數值，即可算出靠聯盟幫助零加速秒治的單批最佳人數。",
-        healS1N: "STEP 1：測試拉選人數（建議100人）",
-        healS1T: "醫院畫面顯示的治療時間",
-        healOrig: "STEP 2：原治療時間（分）",
-        healAfter: "受助後剩餘時間（分）",
-        healHelps: "獲得幫助次數（次）",
+        healProse: "<strong>用法：</strong> 先拉約 <strong>2,000～3,000人</strong>（約30～60分）進行1次測試治療，收到幾次幫助後填入下方4項。測完即可取消治療（或直接完成），並改用算出的<strong>最佳人數</strong>開始分批秒治！",
+        healS1N: "① 測試治療人數（約 2,000～3,000人）",
+        healOrig: "② 開始前原治療時間（分）",
+        healAfter: "③ 受助後剩餘時間（分）",
+        healHelps: "④ 獲得幫助次數（次）",
         healOnline: "預計在線幫忙人數（人）",
         healWounded: "（選填）目前總傷兵數（人）",
         healM1: "每人幫助縮短時間",
@@ -1999,12 +1962,11 @@
         copyBtn: "📋 Sohbet İçin Kopyala",
         healTitle: "İyileştirme: 10sn Kalibrasyonlu Toplu İyileştirme",
         healSub: "Buff Aramaya Gerek Yok",
-        healProse: "Revir ekranından sadece 2 gerçek değer girerek hızlandırmasız ücretsiz toplu iyileştirme sayısını hesaplayın.",
-        healS1N: "ADIM 1: Test Asker Sayısı (100 önerilir)",
-        healS1T: "Revirde Görünen İyileştirme Süresi",
-        healOrig: "ADIM 2: İlk İyileştirme Süresi (dk)",
-        healAfter: "Yardım Sonrası Kalan Süre (dk)",
-        healHelps: "Gelen Yardım Sayısı",
+        healProse: "<strong>Kullanım:</strong> Yaklaşık <strong>2.000–3.000 asker</strong> (30–60 dk) ile 1 test iyileştirmesi başlatın, birkaç yardım gelince alttaki 4 değeri girin. Ölçüm bitince testi iptal edip (veya tamamlayıp) çıkan <strong>en iyi sayı</strong> ile küçük turlara başlayın!",
+        healS1N: "1. Test Asker Sayısı (~2.000–3.000)",
+        healOrig: "2. İlk İyileştirme Süresi (dk)",
+        healAfter: "3. Yardım Sonrası Kalan Süre (dk)",
+        healHelps: "4. Gelen Yardım Sayısı",
         healOnline: "Beklenen Çevrimiçi Yardımcı",
         healWounded: "(İsteğe Bağlı) Toplam Yaralı Asker",
         healM1: "Yardım Başına Kazanç",
@@ -2050,12 +2012,11 @@
         copyBtn: "📋 نسخ للدردشة",
         healTitle: "العلاج: حاسبة العلاج بالدفعات (معايرة 10 ثوانٍ)",
         healSub: "بدون البحث عن التعزيزات",
-        healProse: "احسب العدد المثالي للعلاج المجاني بمساعدات التحالف من خلال قراءتين فقط من شاشة المستشفى.",
-        healS1N: "الخطوة 1: عدد الجنود للتجربة (يفضل 100)",
-        healS1T: "وقت العلاج الظاهر في المستشفى",
-        healOrig: "الخطوة 2: وقت العلاج الأصلي (دقيقة)",
-        healAfter: "الوقت المتبقي بعد المساعدات (دقيقة)",
-        healHelps: "عدد المساعدات المستلمة",
+        healProse: "<strong>طريقة الاستخدام:</strong> ابدأ تجربة علاج واحدة بنحو <strong>2,000–3,000 جندي</strong> (30–60 دقيقة)، وعند وصول عدة مساعدات أدخل القيم الأربع أدناه ثم ألغِ التجربة (أو أكملها) وابدأ العلاج بالدفعات الصغيرة بالعدد المثالي!",
+        healS1N: "1. عدد الجنود في التجربة (~2,000–3,000)",
+        healOrig: "2. وقت العلاج الأصلي (دقيقة)",
+        healAfter: "3. الوقت المتبقي بعد المساعدات (دقيقة)",
+        healHelps: "4. عدد المساعدات المستلمة",
         healOnline: "عدد المساعدين المتصلين المتوقع",
         healWounded: "(اختياري) إجمالي الجنود الجرحى",
         healM1: "الوقت المختصر لكل مساعدة",
@@ -2179,13 +2140,7 @@
         { name: "防衛B（標準）", m: 0, s: 35 },
         { name: "防衛C（やや遠め）", m: 0, s: 45 }
       ],
-      c3SampleN: 100,
-      c3BaseM: 2,
-      c3BaseS: 20,
-      c3CavM: 2,
-      c3CavS: 20,
-      c3ArcM: 2,
-      c3ArcS: 20,
+      c3SampleN: 2500,
       c3OrigMin: 60,
       c3AfterMin: 23,
       c3HelpGot: 10,
@@ -2949,15 +2904,9 @@
 
     setInterval(tickLoop, 100);
 
-    // ===== Pane 3: Batch Healing =====
+    // ===== Pane 3: Batch Healing (Single-Test Unified Calibration) =====
     function applyHealToDOM() {
       document.getElementById("c3-sample-n").value = state.c3SampleN;
-      document.getElementById("c3-base-m").value = state.c3BaseM;
-      document.getElementById("c3-base-s").value = state.c3BaseS;
-      document.getElementById("c3-cav-m").value = state.c3CavM;
-      document.getElementById("c3-cav-s").value = state.c3CavS;
-      document.getElementById("c3-arc-m").value = state.c3ArcM;
-      document.getElementById("c3-arc-s").value = state.c3ArcS;
       document.getElementById("c3-orig-min").value = state.c3OrigMin;
       document.getElementById("c3-after-min").value = state.c3AfterMin;
       document.getElementById("c3-help-got").value = state.c3HelpGot;
@@ -2967,47 +2916,29 @@
 
     function updateCalc3() {
       state.c3SampleN = Math.max(1, Number(document.getElementById("c3-sample-n").value) || 1);
-      state.c3BaseM = Number(document.getElementById("c3-base-m").value) || 0;
-      state.c3BaseS = Number(document.getElementById("c3-base-s").value) || 0;
-      state.c3CavM = Number(document.getElementById("c3-cav-m").value) || 0;
-      state.c3CavS = Number(document.getElementById("c3-cav-s").value) || 0;
-      state.c3ArcM = Number(document.getElementById("c3-arc-m").value) || 0;
-      state.c3ArcS = Number(document.getElementById("c3-arc-s").value) || 0;
-      state.c3OrigMin = Number(document.getElementById("c3-orig-min").value) || 0;
-      state.c3AfterMin = Number(document.getElementById("c3-after-min").value) || 0;
+      state.c3OrigMin = Math.max(1, Number(document.getElementById("c3-orig-min").value) || 1);
+      state.c3AfterMin = Math.max(0, Number(document.getElementById("c3-after-min").value) || 0);
       state.c3HelpGot = Math.max(1, Number(document.getElementById("c3-help-got").value) || 1);
       state.c3ActiveAllies = Math.max(1, Number(document.getElementById("c3-active-allies").value) || 1);
       state.c3Wounded = Math.max(0, Number(document.getElementById("c3-wounded").value) || 0);
       saveState();
 
-      const isAdv = document.getElementById("c3-advanced").open;
-      const baseSec = Math.max(1, state.c3BaseM * 60 + state.c3BaseS);
-      const cavSec = isAdv ? Math.max(1, state.c3CavM * 60 + state.c3CavS) : baseSec;
-      const arcSec = isAdv ? Math.max(1, state.c3ArcM * 60 + state.c3ArcS) : baseSec;
-
+      const secPerTroop = (state.c3OrigMin * 60) / state.c3SampleN;
       const cutMin = Math.max(0.5, state.c3OrigMin - state.c3AfterMin);
       const secPerHelp = (cutMin * 60) / state.c3HelpGot;
       const freeBatchSec = secPerHelp * state.c3ActiveAllies;
-
-      const bBase = Math.max(1, Math.floor(freeBatchSec / (baseSec / state.c3SampleN)));
-      const bCav = Math.max(1, Math.floor(freeBatchSec / (cavSec / state.c3SampleN)));
-      const bArc = Math.max(1, Math.floor(freeBatchSec / (arcSec / state.c3SampleN)));
+      const batchTroops = Math.max(1, Math.floor(freeBatchSec / secPerTroop));
 
       document.getElementById("c3-per-help").textContent = `${Math.round(secPerHelp)}秒（${(secPerHelp / 60).toFixed(1)}分）`;
       document.getElementById("c3-free-time").textContent = formatDuration(freeBatchSec);
-      document.getElementById("c3-batch-troops").textContent = (!isAdv || (bBase === bCav && bCav === bArc))
-        ? `約 ${bBase.toLocaleString()}人`
-        : `歩${bBase.toLocaleString()} / 騎${bCav.toLocaleString()} / 弓${bArc.toLocaleString()}`;
-      const avg = Math.max(1, Math.floor((bBase + bCav + bArc) / 3));
-      document.getElementById("c3-batch-count").textContent = `${state.c3Wounded > 0 ? Math.ceil(state.c3Wounded / avg) : 0}回`;
+      document.getElementById("c3-batch-troops").textContent = `約 ${batchTroops.toLocaleString()}人`;
+      document.getElementById("c3-batch-count").textContent = `${state.c3Wounded > 0 ? Math.ceil(state.c3Wounded / batchTroops) : 0}回`;
     }
 
     [
-      "c3-sample-n", "c3-base-m", "c3-base-s", "c3-cav-m", "c3-cav-s",
-      "c3-arc-m", "c3-arc-s", "c3-orig-min", "c3-after-min",
+      "c3-sample-n", "c3-orig-min", "c3-after-min",
       "c3-help-got", "c3-active-allies", "c3-wounded"
     ].forEach(id => document.getElementById(id).addEventListener("input", updateCalc3));
-    document.getElementById("c3-advanced").addEventListener("toggle", updateCalc3);
 
     // ===== Setup Modals (2-Step Delete Protection) =====
     function make2StepDelete(btn, onConfirm) {
