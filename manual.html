@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>取扱説明書｜キングショット王城戦 作戦コックピット</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Noto+Serif+JP:wght@700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #101116;
+      --surface: rgba(26, 29, 38, 0.92);
+      --surface-2: #222531;
+      --border: #484237;
+      --gold: #d4af37;
+      --gold-hi: #f3d778;
+      --gold-lo: #8a691e;
+      --parchment: #f4e6c8;
+      --text: #ebe6dc;
+      --muted: #a3aab8;
+      --atk: #38bdf8;
+      --def: #34d399;
+      --enemy: #fb7185;
+      --warn: #fbbf24;
+      --serif: "Cinzel", "Noto Serif JP", "Yu Mincho", "Hiragino Mincho ProN", serif;
+      --mono: ui-monospace, "SF Mono", "Menlo", monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        linear-gradient(180deg, rgba(12, 13, 18, 0.78) 0%, rgba(14, 15, 22, 0.90) 60%, rgba(11, 12, 17, 0.96) 100%),
+        url("./assets/castle_battle_bg.jpg") center top / cover no-repeat fixed,
+        #101116;
+      color: var(--text);
+      line-height: 1.78;
+      padding-top: 68px;
+      padding-bottom: 64px;
+    }
+
+    .sticky-header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 68px;
+      background: linear-gradient(180deg, #252732 0%, #15171e 100%);
+      border-bottom: 2px solid var(--gold-lo);
+      box-shadow: 0 6px 22px rgba(0,0,0,0.65);
+      z-index: 900;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      gap: 10px;
+    }
+
+    .hdr-left, .hdr-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ks-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1.5px solid var(--gold);
+    }
+
+    .hdr-title {
+      font-family: var(--serif);
+      font-weight: 900;
+      font-size: 1.05rem;
+      color: var(--parchment);
+    }
+
+    .hdr-btn, .lang-select {
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 9px;
+      border: 1px solid #575045;
+      background: linear-gradient(180deg, #2f3340 0%, #1d2029 100%);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .hdr-btn.gold {
+      background: linear-gradient(180deg, #e7c259 0%, #b5841d 100%);
+      border-color: #fae5a0;
+      color: #1a1102;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 24px 16px;
+    }
+
+    .card {
+      position: relative;
+      background: var(--surface);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--gold);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 22px;
+      box-shadow: inset 0 1px 0 rgba(243,215,120,0.16), 0 12px 30px rgba(0,0,0,0.55);
+    }
+
+    .card.atk { border-top-color: var(--atk); }
+    .card.def { border-top-color: var(--def); }
+    .card.heal { border-top-color: var(--warn); }
+
+    h1, h2, h3 {
+      font-family: var(--serif);
+      color: var(--parchment);
+      margin-top: 0;
+    }
+
+    h1 { font-size: clamp(1.4rem, 3.2vw, 1.95rem); margin-bottom: 10px; }
+    h2 { font-size: 1.28rem; border-bottom: 1px solid var(--border); padding-bottom: 8px; margin-bottom: 14px; }
+    h3 { font-size: 1.02rem; color: var(--gold-hi); margin: 18px 0 8px; }
+
+    p { margin: 0 0 12px; color: var(--text); }
+    ol, ul { margin: 0 0 14px; padding-left: 22px; }
+    li { margin-bottom: 7px; }
+
+    .toc {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .toc a {
+      background: #14161e;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      color: var(--parchment);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .toc a:hover { border-color: var(--gold); color: var(--gold-hi); }
+
+    .tip-box {
+      background: #141720;
+      border-left: 4px solid var(--gold);
+      border-radius: 8px;
+      padding: 12px 15px;
+      margin: 12px 0;
+      font-size: 0.92rem;
+    }
+
+    .tip-box.green { border-left-color: var(--def); }
+    .tip-box.red { border-left-color: var(--enemy); }
+
+    .color-legend {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .legend-item {
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      text-align: center;
+    }
+
+    .lg-warn { background: rgba(251,191,36,0.16); border: 2px solid #fbbf24; color: #fde68a; }
+    .lg-urg { background: #7c2d12; border: 2px solid #fb923c; color: #ffedd5; }
+    .lg-go { background: #22c55e; border: 2px solid #bbf7d0; color: #052e16; }
+    .lg-pass { background: #0f1623; border: 1px solid #1e293b; color: #64748b; }
+
+    .code-sample {
+      background: #0b0d12;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-family: var(--mono);
+      font-size: 0.86rem;
+      color: #fde68a;
+      margin: 10px 0;
+    }
+
+    /* Goripon Banner */
+    .goripon-banner {
+      margin-top: 24px;
+      background: linear-gradient(135deg, #252019 0%, #181a22 55%, #261619 100%);
+      border: 1px solid var(--gold-lo);
+      border-left: 4px solid var(--gold);
+      border-radius: 12px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .goripon-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .goripon-brand img {
+      width: 50px;
+      height: 50px;
+      border-radius: 10px;
+      border: 2px solid var(--gold-hi);
+      object-fit: cover;
+    }
+
+    .yt-btn {
+      min-height: 46px;
+      padding: 0 18px;
+      border-radius: 9px;
+      background: linear-gradient(180deg, #e53935 0%, #a81c1a 100%);
+      border: 1px solid #ff8a80;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.88rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    @media (max-width: 600px) {
+      .hdr-title { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="sticky-header">
+    <div class="hdr-left">
+      <img class="ks-logo" src="./assets/logo_kingshot.jpg" alt="KingShot" />
+      <span class="hdr-title" data-i18n="hdrTitle">王城戦コックピット 取扱説明書</span>
+    </div>
+    <div class="hdr-right">
+      <select class="lang-select" id="lang-select" aria-label="Language">
+        <option value="ja">🌐 日本語</option>
+        <option value="en">🌐 English</option>
+        <option value="ko">🌐 한국어</option>
+        <option value="zh">🌐 繁體中文</option>
+        <option value="tr">🌐 Türkçe</option>
+        <option value="ar">🌐 العربية</option>
+      </select>
+      <a class="hdr-btn gold" href="./index.html" data-i18n="backBtn">🎛 コックピットへ戻る</a>
+    </div>
+  </header>
+
+  <div class="container">
+    <section class="card">
+      <h1 data-i18n="heroTitle">キングショット王城戦 作戦コックピット 取扱説明書</h1>
+      <p data-i18n="heroLead">
+        スマホでゲーム本体を操作し、スタンドに置いたタブレット（またはPC）で本ツールをサブモニターとして使う「2画面運用」に特化した公式マニュアルです。
+      </p>
+      <nav class="toc">
+        <a href="#setup" data-i18n="toc1">1. 事前準備（2画面・音声・時計校正）</a>
+        <a href="#atk" data-i18n="toc2">2. 攻撃：同時着弾・1秒差連撃の使い方</a>
+        <a href="#def" data-i18n="toc3">3. 防衛：援軍差し込み（最大15名）の使い方</a>
+        <a href="#heal" data-i18n="toc4">4. 継戦：10秒設定「小分け治療」の使い方</a>
+        <a href="#faq" data-i18n="toc5">5. よくある質問・トラブル対策</a>
+      </nav>
+    </section>
+
+    <section class="card" id="setup">
+      <h2 data-i18n="s1Title">1. 事前準備（本番前1分で完了）</h2>
+      <ol>
+        <li data-i18n="s1Step1"><strong>「🎛 本番コックピット」をONにする：</strong> 横画面タブレットでは左に「攻撃」、右に「防衛」が2画面同時表示されます。縦画面では大型タブで切り替えられます。</li>
+        <li data-i18n="s1Step2"><strong>「🔇 音声タップ有効化」を押す：</strong> ブラウザの仕様上、最初に1回タップして音声を解放する必要があります。ONにすると確認チャイムが鳴ります。</li>
+        <li data-i18n="s1Step3"><strong>「🌙 点灯維持」をONにする：</strong> 5時間の王城戦中にタブレットが自動スリープするのを防ぎます。</li>
+        <li data-i18n="s1Step4"><strong>「時計校正」でゲーム内UTCと合わせる：</strong> 画面右上の巨大UTC時計とゲーム画面上部のUTC時計を見比べ、ズレがあれば <code>-1秒 / +1秒</code> で補正します。また、人間の反応遅延を吸収するため音声先読みは <strong>-200ms（推奨）</strong>、Bluetoothイヤホン使用時は <strong>-400ms</strong> を選んでください。</li>
+      </ol>
+
+      <h3 data-i18n="s1ColorTitle">周辺視野だけで分かるカウントダウン色ルール</h3>
+      <div class="color-legend">
+        <div class="legend-item lg-warn" data-i18n="lgWarn">10秒〜4秒：黄枠（準備）</div>
+        <div class="legend-item lg-urg" data-i18n="lgUrg">3秒〜1秒：暗橙点灯（直前）</div>
+        <div class="legend-item lg-go" data-i18n="lgGo">0秒：緑全面反転（GO!!）</div>
+        <div class="legend-item lg-pass" data-i18n="lgPass">通過後：減光</div>
+      </div>
+    </section>
+
+    <section class="card atk" id="atk">
+      <h2 data-i18n="s2Title">2. 攻撃：同時着弾・1秒差連撃の使い方</h2>
+      <ol>
+        <li data-i18n="s2Step1"><strong>「⚙ 編成・設定」を開く：</strong> 攻撃目標（王城・各砲台）と集結時間（標準5分）を選び、集結主メンバーの「名前」「目標までの行軍時間（分・秒）」「着弾ズレ（同時なら0秒、2発目連撃なら1秒）」を入力します。</li>
+        <li data-i18n="s2Step2"><strong>自分の行をタップして「★自枠」にする：</strong> 自分の行が大きく表示されます。ペイン上部の「★自枠のみ鳴動」をONにすると、自分の番だけ低音チャイムで通知されます。</li>
+        <li data-i18n="s2Step3"><strong>下部の開始ボタンを1タップ：</strong> 「20秒後に開始」「30秒後に開始」「次の00秒 (15s+)」のいずれかを押すと即カウントダウン開始。「📋 チャット用コピー」で全員のUTC開始時刻を同盟チャットへ貼れます。</li>
+      </ol>
+      <div class="tip-box" data-i18n="s2Tip">
+        <strong>💡 安全設計：</strong>「次の00秒 (15s+)」は残り15秒未満のときに自動的にその次の00秒へ飛ばすため、チャット共有前に開始してしまう事故を防ぎます。
+      </div>
+    </section>
+
+    <section class="card def" id="def">
+      <h2 data-i18n="s3Title">3. 防衛：援軍差し込み（最大15名）の使い方</h2>
+      <ol>
+        <li data-i18n="s3Step1"><strong>「⚙ 編成・敵登録」で事前登録：</strong> 偵察役（スポットマン）が調べた敵集結主の行軍時間（最大5名）と、味方防衛メンバー（最大15名）を登録します。</li>
+        <li data-i18n="s3Step2"><strong>チャットから一括登録も可能：</strong> 同盟チャットで集めた行軍リストを下の形式で貼り付けて「一括取り込み」を押せば、15名を一瞬で登録できます。</li>
+        <li data-i18n="s3Step3"><strong>本番は2タップ（2秒）で同期：</strong> 敵が5分集結を立てたら、①下の<strong>敵プリセットチップ</strong>をタップ → ②ゲーム画面の敵集結残り時間がちょうど <strong>4:30 / 4:00 / 3:30 / 3:00</strong> になった瞬間に<strong>同期ボタン</strong>を1タップ！</li>
+        <li data-i18n="s3Step4"><strong>カウントダウンと高音チャイムで出征：</strong> 「★自枠」は最上部に大きく固定され、残りメンバーは2列コンパクト表示（押す順に自動ソート）になります。押し間違えても10秒間は「↩ 同期を戻す」で即復旧できます。</li>
+      </ol>
+      <div class="code-sample">防衛A 0:28<br />防衛B 0:35<br />防衛C 1分05秒</div>
+      <div class="tip-box green" data-i18n="s3Tip">
+        <strong>🔊 耳で攻撃と聴き分け：</strong> 攻撃は「低音ウォーム音」、防衛は「高音クリスタル音」に分離しているため、スマホ画面から目を離さずにどちらの合図か判別できます。7名以上登録するときは「★自枠のみ鳴動」がおすすめです。
+      </div>
+    </section>
+
+    <section class="card heal" id="heal">
+      <h2 data-i18n="s4Title">4. 継戦：10秒カンタン初期設定「小分け治療」の使い方</h2>
+      <p data-i18n="s4Lead">バフや大使館レベルを調べる必要はありません。病院画面の実測値だけで加速ゼロの最適人数が出ます。</p>
+      <ol>
+        <li data-i18n="s4Step1"><strong>STEP 1：</strong> 病院で兵士を「100人（または1人）」選んだときに表示される治療時間（分・秒）を入力します。</li>
+        <li data-i18n="s4Step2"><strong>STEP 2：</strong> 1回テスト治療を出し、「元の治療時間（分）」「援助がついた後の残り時間（分）」「ついた援助回数」を入れると、引き算を自動で行い<strong>援助1人あたりの短縮秒数</strong>を逆算します。</li>
+        <li data-i18n="s4Step3"><strong>本番運用：</strong> 「オンライン援助見込み人数」を入力すれば、全員が援助を押したときに無料で即時完了する<strong>1回の最適人数</strong>が自動算出されます。</li>
+      </ol>
+    </section>
+
+    <section class="card" id="faq">
+      <h2 data-i18n="s5Title">5. よくある質問・トラブル対策</h2>
+      <ul>
+        <li data-i18n="faq1"><strong>Q. iPadで音が鳴らない / 途中で止まった：</strong> まずヘッダーの「音声タップ有効化」を押してください。Discordなど別アプリに切り替えて戻ったときに音声が止まった場合は、画面上部にオレンジの再開バナーが出るのでタップしてください。</li>
+        <li data-i18n="faq2"><strong>Q. ブラウザを閉じたら入力が消えますか？：</strong> いいえ、すべての入力データは端末に自動保存されます。初期化したい場合は攻撃側の「⚙ 編成・設定」内にある「全データ初期化」を2回タップしてください。</li>
+        <li data-i18n="faq3"><strong>Q. 点灯維持（スリープ防止）が使えないと出た：</strong> ファイルを直接開いた環境や省電力モードではOS制限で無効になる場合があります。その際はタブレット本体の「自動ロック：なし」を一時的に設定してください。</li>
+      </ul>
+    </section>
+
+    <aside class="goripon-banner">
+      <div class="goripon-brand">
+        <img src="./assets/icons/goripon.jpg" alt="Goripon Channel" />
+        <div>
+          <div style="font-family:var(--serif); font-weight:900; color:var(--parchment);" data-i18n="gpTitle">ゴリポンチャンネル（KingShot 攻略・データ検証）</div>
+          <div style="font-size:0.82rem; color:var(--muted);" data-i18n="gpDesc">王城戦の立ち回り・英雄評価・期待値検証をYouTubeで配信中！</div>
+        </div>
+      </div>
+      <a class="yt-btn" href="https://www.youtube.com/@ゴリポン-x1t" target="_blank" rel="noopener" data-i18n="gpBtn">▶ YouTubeで攻略動画を見る</a>
+    </aside>
+  </div>
+
+  <script>
+    const LANG_KEY = "ks_cockpit_lang";
+    const DICT = {
+      ja: {
+        hdrTitle: "王城戦コックピット 取扱説明書",
+        backBtn: "🎛 コックピットへ戻る",
+        heroTitle: "キングショット王城戦 作戦コックピット 取扱説明書",
+        heroLead: "スマホでゲーム本体を操作し、スタンドに置いたタブレット（またはPC）で本ツールをサブモニターとして使う「2画面運用」に特化した公式マニュアルです。",
+        toc1: "1. 事前準備（2画面・音声・時計校正）",
+        toc2: "2. 攻撃：同時着弾・1秒差連撃の使い方",
+        toc3: "3. 防衛：援軍差し込み（最大15名）の使い方",
+        toc4: "4. 継戦：10秒設定「小分け治療」の使い方",
+        toc5: "5. よくある質問・トラブル対策",
+        s1Title: "1. 事前準備（本番前1分で完了）",
+        s1Step1: "<strong>「🎛 本番コックピット」をONにする：</strong> 横画面タブレットでは左に「攻撃」、右に「防衛」が2画面同時表示されます。縦画面では大型タブで切り替えられます。",
+        s1Step2: "<strong>「🔇 音声タップ有効化」を押す：</strong> ブラウザの仕様上、最初に1回タップして音声を解放する必要があります。ONにすると確認チャイムが鳴ります。",
+        s1Step3: "<strong>「🌙 点灯維持」をONにする：</strong> 5時間の王城戦中にタブレットが自動スリープするのを防ぎます。",
+        s1Step4: "<strong>「時計校正」でゲーム内UTCと合わせる：</strong> 画面右上の巨大UTC時計とゲーム画面上部のUTC時計を見比べ、ズレがあれば -1秒 / +1秒 で補正します。音声先読みは -200ms（推奨）、Bluetoothイヤホン使用時は -400ms を選んでください。",
+        s1ColorTitle: "周辺視野だけで分かるカウントダウン色ルール",
+        lgWarn: "10秒〜4秒：黄枠（準備）",
+        lgUrg: "3秒〜1秒：暗橙点灯（直前）",
+        lgGo: "0秒：緑全面反転（GO!!）",
+        lgPass: "通過後：減光",
+        s2Title: "2. 攻撃：同時着弾・1秒差連撃の使い方",
+        s2Step1: "<strong>「⚙ 編成・設定」を開く：</strong> 攻撃目標（王城・各砲台）と集結時間（標準5分）を選び、集結主メンバーの名前・行軍時間（分・秒）・着弾ズレ（同時=0秒、連撃=+1秒）を入力します。",
+        s2Step2: "<strong>自分の行をタップして「★自枠」にする：</strong> 自分の行が大きく表示されます。「★自枠のみ鳴動」をONにすると、自分の番だけ低音チャイムで通知されます。",
+        s2Step3: "<strong>下部の開始ボタンを1タップ：</strong> 「20秒後に開始」「30秒後に開始」「次の00秒 (15s+)」のいずれかを押すと即カウントダウン開始。「📋 チャット用コピー」で全員のUTC開始時刻を共有できます。",
+        s2Tip: "<strong>💡 安全設計：</strong>「次の00秒 (15s+)」は残り15秒未満のときに自動的にその次の00秒へ飛ばすため、チャット共有前に開始してしまう事故を防ぎます。",
+        s3Title: "3. 防衛：援軍差し込み（最大15名）の使い方",
+        s3Step1: "<strong>「⚙ 編成・敵登録」で事前登録：</strong> 偵察役（スポットマン）が調べた敵集結主の行軍時間（最大5名）と、味方防衛メンバー（最大15名）を登録します。",
+        s3Step2: "<strong>チャットから一括登録も可能：</strong> 同盟チャットで集めた行軍リストを下の形式で貼り付けて「一括取り込み」を押せば、15名を一瞬で登録できます。",
+        s3Step3: "<strong>本番は2タップ（2秒）で同期：</strong> 敵が5分集結を立てたら、①下の敵プリセットをタップ → ②ゲーム画面の敵集結残り時間がちょうど 4:30 / 4:00 / 3:30 / 3:00 になった瞬間に同期ボタンを1タップ！",
+        s3Step4: "<strong>カウントダウンと高音チャイムで出征：</strong> 「★自枠」は最上部に大きく固定され、残りメンバーは2列コンパクト表示（押す順に自動ソート）になります。押し間違えても10秒間は「↩ 同期を戻す」で即復旧できます。",
+        s3Tip: "<strong>🔊 耳で攻撃と聴き分け：</strong> 攻撃は「低音ウォーム音」、防衛は「高音クリスタル音」に分離しているため、スマホ画面から目を離さずに判別できます。7名以上登録するときは「★自枠のみ鳴動」がおすすめです。",
+        s4Title: "4. 継戦：10秒カンタン初期設定「小分け治療」の使い方",
+        s4Lead: "バフや大使館レベルを調べる必要はありません。病院画面の実測値だけで加速ゼロの最適人数が出ます。",
+        s4Step1: "<strong>STEP 1：</strong> 病院で兵士を「100人（または1人）」選んだときに表示される治療時間（分・秒）を入力します。",
+        s4Step2: "<strong>STEP 2：</strong> 1回テスト治療を出し、「元の治療時間（分）」「援助後の残り時間（分）」「ついた援助回数」を入れると、援助1人あたりの短縮秒数を自動逆算します。",
+        s4Step3: "<strong>本番運用：</strong> 「オンライン援助見込み人数」を入力すれば、全員援助時に無料で即時完了する1回の最適人数が自動算出されます。",
+        s5Title: "5. よくある質問・トラブル対策",
+        faq1: "<strong>Q. iPadで音が鳴らない / 途中で止まった：</strong> まずヘッダーの「音声タップ有効化」を押してください。別アプリから戻った際に止まった場合は、画面上部のオレンジ再開バナーをタップしてください。",
+        faq2: "<strong>Q. ブラウザを閉じたら入力が消えますか？：</strong> いいえ、すべて自動保存されます。初期化したい場合は攻撃側の「⚙ 編成・設定」内の「全データ初期化」を2回タップしてください。",
+        faq3: "<strong>Q. 点灯維持が使えないと出た：</strong> ローカル直開きや省電力モードではOS制限で無効になる場合があります。その際はタブレット本体の自動ロックを一時的にオフにしてください。",
+        gpTitle: "ゴリポンチャンネル（KingShot 攻略・データ検証）",
+        gpDesc: "王城戦の立ち回り・英雄評価・期待値検証をYouTubeで配信中！",
+        gpBtn: "▶ YouTubeで攻略動画を見る"
+      },
+      en: {
+        hdrTitle: "Castle Battle Cockpit Manual",
+        backBtn: "🎛 Back to Cockpit",
+        heroTitle: "KingShot Castle Battle Cockpit — Official User Manual",
+        heroLead: "Designed for dual-screen warfare: play KingShot on your phone while keeping this tactical command board on your tablet or PC.",
+        toc1: "1. Pre-Battle Setup (Dual-Screen, Audio, UTC)",
+        toc2: "2. Attack: Synchronized & 1s-Chain Rallies",
+        toc3: "3. Defense: Reinforce Sniping (Up to 15 Members)",
+        toc4: "4. Sustain: 10-Sec Calibrated Batch Healing",
+        toc5: "5. FAQ & Troubleshooting",
+        s1Title: "1. Pre-Battle Setup (Takes 1 Minute)",
+        s1Step1: "<strong>Toggle Cockpit Mode:</strong> On landscape tablets, Attack (left) and Defense (right) appear side by side. Portrait screens automatically switch to large tabs.",
+        s1Step2: "<strong>Tap to Enable Audio:</strong> Mobile browsers require one tap to unlock Web Audio. You will hear a confirmation chime once active.",
+        s1Step3: "<strong>Enable Keep Awake:</strong> Prevents your tablet screen from sleeping during the 5-hour Castle Battle.",
+        s1Step4: "<strong>Calibrate UTC & Lead Time:</strong> Match the giant UTC clock to the in-game UTC clock using -1s / +1s. Set Audio Lead Time to -200ms (recommended) or -400ms for Bluetooth headphones.",
+        s1ColorTitle: "Peripheral Vision Countdown Color Guide",
+        lgWarn: "10s–4s: Amber Border (Ready)",
+        lgUrg: "3s–1s: Solid Burnt Orange",
+        lgGo: "0s: Full Lime Flash (GO!!)",
+        lgPass: "Passed: Dimmed",
+        s2Title: "2. Attack: Synchronized & Chain Rallies",
+        s2Step1: "<strong>Open Setup (⚙):</strong> Select the target (Castle / Turrets), rally duration (5m default), and enter each rally leader's march time (min/sec) and arrival delay (0s = simultaneous, +1s = chain).",
+        s2Step2: "<strong>Tap Your Row for ★ My Slot:</strong> Highlights your countdown in extra-large digits. Toggle '★ My Slot Only' to hear low warm chimes only for your own launch.",
+        s2Step3: "<strong>One-Tap Launch & Copy:</strong> Tap 'Start in 20s / 30s / Next :00 (15s+)' and copy the UTC schedule straight to alliance chat.",
+        s2Tip: "<strong>💡 Safety Buffer:</strong> 'Next :00 (15s+)' skips to the following minute when less than 15s remain, preventing accidental launches before sharing.",
+        s3Title: "3. Defense: Reinforce Sniping (Up to 15 Members)",
+        s3Step1: "<strong>Pre-Register in Setup (⚙):</strong> Enter scouted enemy rally leaders (up to 5) and alliance defenders (up to 15).",
+        s3Step2: "<strong>Bulk Paste Import:</strong> Paste march times collected from Discord/chat in the format below to import up to 15 defenders instantly.",
+        s3Step3: "<strong>2-Tap Live Sync:</strong> When an enemy starts a 5m rally, (1) tap the enemy preset chip, then (2) tap the matching remaining-time button (4:30 / 4:00 / 3:30 / 3:00) the exact instant the in-game timer hits it.",
+        s3Step4: "<strong>Auto-Sorted HUD & Undo:</strong> ★ My Slot stays pinned on top while up to 14 others display in a 2-column grid sorted by earliest send time. Mistapped? Use '↩ Undo' within 10 seconds.",
+        s3Tip: "<strong>🔊 Audio Separation:</strong> Attack uses low warm sine tones; Defense uses high crystal triangle tones—so you never have to take your eyes off your phone. With 7+ defenders, '★ My Slot Only' is recommended.",
+        s4Title: "4. Sustain: 10-Sec Calibrated Batch Healing",
+        s4Lead: "No need to dig through buff menus or Embassy stats. Just enter two real readings from your Infirmary.",
+        s4Step1: "<strong>STEP 1:</strong> Select 100 troops (or 1) in the Infirmary and enter the displayed heal time (min/sec).",
+        s4Step2: "<strong>STEP 2:</strong> Run one test heal and enter Original Time (min), Remaining Time after helps (min), and Help Count. Seconds saved per help is calculated automatically.",
+        s4Step3: "<strong>Battle Use:</strong> Enter expected active online allies to get the exact free instant-heal batch size.",
+        s5Title: "5. FAQ & Troubleshooting",
+        faq1: "<strong>Q. No sound on iPad / audio stopped:</strong> Tap 'Enable Audio' in the top bar first. If switching apps (e.g., Discord) pauses audio, tap the orange resume banner at the top.",
+        faq2: "<strong>Q. Will closing the browser erase my data?</strong> No, all inputs auto-save locally. To reset, open Attack Setup (⚙) and double-tap Reset All.",
+        faq3: "<strong>Q. Keep Awake unavailable:</strong> Low-power mode or local file:// mode may restrict Wake Lock. Temporarily set tablet Auto-Lock to Never.",
+        gpTitle: "Goripon Channel (KingShot Strategy & Data Analysis)",
+        gpDesc: "Data-driven Castle Battle guides, hero reviews, and math breakdowns on YouTube!",
+        gpBtn: "▶ Watch Guides on YouTube"
+      },
+      ko: {
+        hdrTitle: "왕성전 작전 콕핏 사용설명서",
+        backBtn: "🎛 콕핏으로 돌아가기",
+        heroTitle: "킹샷 왕성전 작전 콕핏 공식 사용설명서",
+        heroLead: "스마트폰으로 게임을 플레이하고, 거치대의 태블릿(또는 PC)을 보조 모니터로 사용하는 '2화면 운용' 전용 매뉴얼입니다.",
+        toc1: "1. 사전 준비 (2화면・음성・UTC 교정)",
+        toc2: "2. 공격: 동시 착탄 및 1초 연격 사용법",
+        toc3: "3. 방어: 증원 끼워넣기 (최대 15명) 사용법",
+        toc4: "4. 치료: 10초 간단 설정 분할 치료 계산기",
+        toc5: "5. 자주 묻는 질문 및 문제 해결",
+        s1Title: "1. 사전 준비 (전투 전 1분 완료)",
+        s1Step1: "<strong>「🎛 실전 콕핏」 ON:</strong> 가로 태블릿에서는 왼쪽 '공격', 오른쪽 '방어'가 동시 표시됩니다. 세로 화면은 대형 탭으로 자동 전환됩니다.",
+        s1Step2: "<strong>「🔇 음성 활성화」 탭:</strong> 브라우저 정책상 최초 1회 탭하여 소리를 켜야 합니다. 켜지면 확인음이 울립니다.",
+        s1Step3: "<strong>「🌙 화면 유지」 ON:</strong> 5시간 왕성전 동안 태블릿 화면이 꺼지지 않도록 유지합니다.",
+        s1Step4: "<strong>「시계 교정」으로 인게임 UTC 일치:</strong> 우측 상단 UTC 시계와 게임 상단 UTC가 다르면 -1초/+1초로 보정하세요. 음성 선행 보정은 -200ms(권장), 블루투스는 -400ms를 추천합니다.",
+        s1ColorTitle: "주변 시야로 즉시 파악하는 카운트다운 색상 규칙",
+        lgWarn: "10~4초: 노랑 테두리 (준비)",
+        lgUrg: "3~1초: 주황 점등 (직전)",
+        lgGo: "0초: 라임 전체 반전 (GO!!)",
+        lgPass: "경과 후: 어둡게 처리",
+        s2Title: "2. 공격: 동시 착탄・1초 연격 사용법",
+        s2Step1: "<strong>「⚙ 편성・설정」 열기:</strong> 목표(왕성/포대)와 집결 시간(기본 5분)을 고르고 집결장의 이름・행군 시간(분/초)・착탄 간격(동시=0초, 연격=+1초)을 입력합니다.",
+        s2Step2: "<strong>내 줄을 탭하여 「★내 슬롯」 지정:</strong> 내 카운트다운이 크게 표시됩니다. '★내 슬롯만 알림'을 켜면 내 차례에만 저음 차임이 울립니다.",
+        s2Step3: "<strong>하단 버튼 1탭으로 시작:</strong> '20초 후 / 30초 후 / 다음 00초(15s+)'를 누르면 즉시 카운트다운 시작. '📋 채팅 복사'로 연맹 채팅에 공유하세요.",
+        s2Tip: "<strong>💡 안전 설계:</strong> '다음 00초(15s+)'는 남은 시간이 15초 미만이면 자동으로 다음 분 00초로 넘겨 공유 전 시작되는 사고를 막아줍니다.",
+        s3Title: "3. 방어: 증원 끼워넣기 (최대 15명) 사용법",
+        s3Step1: "<strong>「⚙ 편성・적 등록」 사전 등록:</strong> 정찰병이 조사한 적 집결장(최대 5명)과 아군 방어 멤버(최대 15명)를 등록합니다.",
+        s3Step2: "<strong>채팅 일괄 붙여넣기 지원:</strong> 아래 형식으로 붙여넣어 최대 15명을 한 번에 등록할 수 있습니다.",
+        s3Step3: "<strong>실전 2탭(2초) 동기화:</strong> 적이 5분 집결을 열면 ①하단 적 프리셋 탭 → ②인게임 집결 남은 시간이 정확히 4:30 / 4:00 / 3:30 / 3:00일 때 동기화 버튼 1탭!",
+        s3Step4: "<strong>자동 정렬 HUD 및 실행 취소:</strong> ★내 슬롯은 상단에 크게 고정되고 나머지는 2열 컴팩트 목록(먼저 누를 순서)으로 정렬됩니다. 잘못 눌렀다면 10초 내 '↩ 되돌리기'로 복구하세요.",
+        s3Tip: "<strong>🔊 청각 분리:</strong> 공격은 저음, 방어는 고음 크리스탈 차임으로 구분되어 스마트폰 화면에서 눈을 떼지 않고도 구별할 수 있습니다.",
+        s4Title: "4. 치료: 10초 간단 설정 분할 치료 계산기",
+        s4Lead: "버프나 대사관 레벨을 찾을 필요 없이 병원 화면의 실측값 2개만으로 가속 0원 최적 인원을 계산합니다.",
+        s4Step1: "<strong>STEP 1:</strong> 병원에서 병사 100명(또는 1명)을 선택했을 때 표시되는 치료 시간(분/초)을 입력합니다.",
+        s4Step2: "<strong>STEP 2:</strong> 테스트 치료 후 원래 시간(분), 지원 후 남은 시간(분), 지원 횟수를 넣으면 1인당 단축 초가 자동 계산됩니다.",
+        s4Step3: "<strong>실전 운용:</strong> 온라인 지원 예상 인원을 입력하면 무료 즉시 완료되는 1회 최적 인원이 표시됩니다.",
+        s5Title: "5. 자주 묻는 질문 및 문제 해결",
+        faq1: "<strong>Q. iPad에서 소리가 안 나요:</strong> 상단 '음성 활성화'를 먼저 눌러주세요. 다른 앱 전환 후 멈춘 경우 상단 주황 배너를 탭하면 재개됩니다.",
+        faq2: "<strong>Q. 브라우저를 닫으면 초기화되나요?</strong> 아니요, 자동 저장됩니다. 초기화는 공격 설정(⚙)의 '전체 초기화'를 2번 탭하세요.",
+        faq3: "<strong>Q. 화면 유지가 안 돼요:</strong> 절전 모드나 로컬 파일 실행 시 OS 제한이 있을 수 있습니다. 태블릿 자동 잠금을 잠시 꺼주세요.",
+        gpTitle: "고리폰 채널 (KingShot 공략・데이터 검증)",
+        gpDesc: "왕성전 전략・영웅 평가・기댓값 검증 영상을 YouTube에서 확인하세요!",
+        gpBtn: "▶ YouTube 공략 영상 보기"
+      },
+      zh: {
+        hdrTitle: "王城戰作戰駕駛艙 使用說明書",
+        backBtn: "🎛 返回作戰駕駛艙",
+        heroTitle: "KingShot 王城戰作戰駕駛艙 官方使用說明書",
+        heroLead: "專為「手機玩遊戲本體 ＋ 平板（或電腦）當副螢幕監控」雙螢幕作戰設計的完整指南。",
+        toc1: "1. 戰前準備（雙螢幕・語音・UTC校準）",
+        toc2: "2. 進攻：同時集結・1秒連擊用法",
+        toc3: "3. 防守：援軍插隊補兵（最多15人）用法",
+        toc4: "4. 治療：10秒快速校準「分批治療」計算機",
+        toc5: "5. 常見問題與疑難排解",
+        s1Title: "1. 戰前準備（1分鐘完成）",
+        s1Step1: "<strong>開啟「🎛 實戰駕駛艙」：</strong> 橫向平板會同時顯示左「進攻」、右「防守」；直向螢幕會自動切換為大型分頁。",
+        s1Step2: "<strong>點擊「🔇 點擊啟用語音」：</strong> 瀏覽器規定需先點擊一次解鎖音效，啟用後會播放確認提示音。",
+        s1Step3: "<strong>開啟「🌙 保持亮屏」：</strong> 防止5小時王城戰期間平板自動休眠。",
+        s1Step4: "<strong>校準遊戲內 UTC 時鐘：</strong> 比對右上角 UTC 與遊戲畫面上方 UTC，若有誤差請用 -1秒/+1秒 調整。語音提前補償建議 -200ms，藍牙耳機選 -400ms。",
+        s1ColorTitle: "餘光即可判讀的倒數顏色規則",
+        lgWarn: "10~4秒：黃框（準備）",
+        lgUrg: "3~1秒：亮橘常亮（倒數）",
+        lgGo: "0秒：全綠反白（GO!!）",
+        lgPass: "已過：變暗淡出",
+        s2Title: "2. 進攻：同時集結・1秒連擊用法",
+        s2Step1: "<strong>開啟「⚙ 編隊設定」：</strong> 選擇目標（王城/砲台）與集結時間（預設5分鐘），填入各車頭名稱、行軍時間（分/秒）與落地間隔（同時=0秒、連擊=+1秒）。",
+        s2Step2: "<strong>點擊自己的欄位設為「★我的欄位」：</strong> 倒數數字會放大顯示；開啟「★僅提醒我的欄位」即可只在輪到自己時播放低音提示。",
+        s2Step3: "<strong>點擊下方按鈕一鍵開始：</strong> 按下「20秒後 / 30秒後 / 下個00秒(15s+)」立即開始倒數，並用「📋 複製聊天指令」貼到聯盟頻道。",
+        s2Tip: "<strong>💡 防呆設計：</strong>「下個00秒(15s+)」在距離整分不足15秒時會自動跳至下一個整分，避免還沒複製發群就開始。",
+        s3Title: "3. 防守：援軍插隊補兵（最多15人）用法",
+        s3Step1: "<strong>於「⚙ 編隊・敵方登錄」預先登錄：</strong> 填入斥候測得的敵方車頭行軍時間（最多5名）與我方防守成員（最多15名）。",
+        s3Step2: "<strong>支援聊天紀錄批次匯入：</strong> 依下方格式貼上名單，一鍵匯入最多15名防守成員。",
+        s3Step3: "<strong>實戰2鍵（2秒）同步：</strong> 敵方開5分集結時，①點選下方敵方預設 → ②盯著遊戲內集結剩餘時間，剛好跳到 4:30 / 4:00 / 3:30 / 3:00 的瞬間點擊同步按鈕！",
+        s3Step4: "<strong>自動排序與復原：</strong> ★我的欄位固定在最上方放大顯示，其餘成員以2欄緊湊清單依出兵順序排列。按錯可在10秒內按「↩ 復原同步」。",
+        s3Tip: "<strong>🔊 聽聲辨位：</strong> 進攻為「低音溫暖音效」，防守為「高音清脆音效」，雙眼緊盯手機也能立刻分辨。登錄7人以上建議開啟「★僅提醒我的欄位」。",
+        s4Title: "4. 治療：10秒快速校準「分批治療」計算機",
+        s4Lead: "無須查詢加速加成或大使館等級，只要看醫院畫面輸入兩個實測值即可算出零加速最佳人數。",
+        s4Step1: "<strong>STEP 1：</strong> 在醫院拉選100名（或1名）傷兵，輸入顯示的治療時間（分/秒）。",
+        s4Step2: "<strong>STEP 2：</strong> 進行一次測試治療，輸入原時間（分）、受助後剩餘時間（分）與幫助次數，系統會自動相減並反推每人縮短秒數。",
+        s4Step3: "<strong>實戰運用：</strong> 輸入預計在線幫忙人數，即可自動算出免費秒治的單批最佳人數。",
+        s5Title: "5. 常見問題與疑難排解",
+        faq1: "<strong>Q. iPad 沒有聲音或中途停止：</strong> 請先點擊頂部「點擊啟用語音」。切換至 Discord 等 App 返回後若聲音暫停，點擊上方橘色恢復橫幅即可。",
+        faq2: "<strong>Q. 關閉瀏覽器資料會消失嗎？</strong> 不會，所有設定皆自動保存在本機。如需重置請至進攻設定(⚙)連點兩次「全部初始化」。",
+        faq3: "<strong>Q. 無法啟用保持亮屏：</strong> 省電模式或直接開啟本機檔案可能受系統限制，請暫時將平板自動鎖定設為永不。",
+        gpTitle: "Goripon 頻道（KingShot 攻略・數據實測）",
+        gpDesc: "王城戰打法、英雄評測與機率實測影片持續於 YouTube 更新中！",
+        gpBtn: "▶ 前往 YouTube 觀看攻略"
+      },
+      tr: {
+        hdrTitle: "Kale Savaşı Kokpit Kılavuzu",
+        backBtn: "🎛 Kokpite Dön",
+        heroTitle: "KingShot Kale Savaşı Kokpiti — Resmi Kullanım Kılavuzu",
+        heroLead: "Çift ekranlı savaş için tasarlandı: telefonda KingShot oynarken tablet veya bilgisayarda bu taktik panoyu yardımcı ekran olarak kullanın.",
+        toc1: "1. Savaş Öncesi Hazırlık (Çift Ekran, Ses, UTC)",
+        toc2: "2. Saldırı: Eşzamanlı & 1sn Zincir Ralli",
+        toc3: "3. Savunma: Takviye Araya Girme (Maks 15)",
+        toc4: "4. İyileştirme: 10sn Kalibrasyonlu Toplu İyileştirme",
+        toc5: "5. SSS ve Sorun Giderme",
+        s1Title: "1. Savaş Öncesi Hazırlık (1 Dakika)",
+        s1Step1: "<strong>「🎛 Kokpit Modu」 Açın:</strong> Yatay tablette solda Saldırı, sağda Savunma aynı anda görünür. Dikey ekranda büyük sekmelere geçer.",
+        s1Step2: "<strong>「🔇 Sesi Aç」 Butonuna Basın:</strong> Mobil tarayıcılar ses için ilk dokunuşu gerektirir. Aktif olunca onay sesi çalar.",
+        s1Step3: "<strong>「🌙 Ekran Açık」 Özelliğini Açın:</strong> 5 saatlik Kale Savaşı boyunca tabletin uyku moduna geçmesini engeller.",
+        s1Step4: "<strong>UTC Saatini Kalibre Edin:</strong> Oyun içi UTC ile fark varsa -1sn / +1sn ile eşitleyin. Ses ön uyarısı için -200ms (önerilen), Bluetooth için -400ms seçin.",
+        s1ColorTitle: "Çevresel Görüş Geri Sayım Renk Kuralları",
+        lgWarn: "10sn–4sn: Sarı Çerçeve (Hazır)",
+        lgUrg: "3sn–1sn: Koyu Turuncu (Sabit)",
+        lgGo: "0sn: Tam Yeşil Flaş (GO!!)",
+        lgPass: "Geçti: Soluk",
+        s2Title: "2. Saldırı: Eşzamanlı & Zincir Ralli Kullanımı",
+        s2Step1: "<strong>「⚙ Kadro & Ayar」 Açın:</strong> Hedefi (Kale/Kule) ve ralli süresini (5dk) seçin; liderlerin yürüyüş sürelerini (dk/sn) ve vuruş gecikmesini (0=eşzamanlı, +1=zincir) girin.",
+        s2Step2: "<strong>Kendi Satırınıza Dokunup ★ Yapın:</strong> Kendi geri sayımınız büyür. '★ Sadece Benim Sıram' ile sadece kendi sıranızda düşük tonlu uyarı alırsınız.",
+        s2Step3: "<strong>Tek Dokunuşla Başlat & Kopyala:</strong> '20sn / 30sn / Sonraki :00 (15s+)' ile başlatın ve '📋 Kopyala' ile ittifak sohbetine yapıştırın.",
+        s2Tip: "<strong>💡 Güvenlik Payı:</strong> 'Sonraki :00 (15s+)', 15 saniyeden az kaldıysa otomatik olarak bir sonraki dakikaya atlar.",
+        s3Title: "3. Savunma: Takviye Araya Girme (Maks 15 Kişi)",
+        s3Step1: "<strong>「⚙ Savunma & Düşman」 Ön Kayıt:</strong> Gözcülerin ölçtüğü düşman liderlerini (maks 5) ve savunma üyelerini (maks 15) ekleyin.",
+        s3Step2: "<strong>Sohbetten Toplu Ekleme:</strong> Aşağıdaki formatta yapıştırarak tek seferde 15 savunmacıyı kaydedebilirsiniz.",
+        s3Step3: "<strong>Canlı Savaşta 2 Dokunuşla Senkron:</strong> Düşman 5dk ralli açtığında ①düşman liderini seçin → ②oyun içi kalan süre tam 4:30 / 4:00 / 3:30 / 3:00 olduğunda senkron butonuna basın!",
+        s3Step4: "<strong>Otomatik Sıralama & Geri Al:</strong> ★ Kendi sıranız üstte sabit kalır, diğerleri çıkış sırasına göre 2 sütunda dizilir. Yanlış basarsanız 10sn içinde '↩ Geri Al' kullanın.",
+        s3Tip: "<strong>🔊 Ses Ayrımı:</strong> Saldırı düşük ton, Savunma yüksek kristal ton kullanır; gözünüzü telefondan ayırmadan ayırt edebilirsiniz.",
+        s4Title: "4. İyileştirme: 10sn Kalibrasyonlu Toplu İyileştirme",
+        s4Lead: "Buff veya Elçilik seviyesi aramaya gerek yok; revirden 2 gerçek okuma yeterlidir.",
+        s4Step1: "<strong>ADIM 1:</strong> Revirde 100 asker seçtiğinizde görünen iyileştirme süresini (dk/sn) girin.",
+        s4Step2: "<strong>ADIM 2:</strong> Bir test iyileştirmesi yapıp ilk süre (dk), yardım sonrası kalan süre (dk) ve yardım sayısını girin.",
+        s4Step3: "<strong>Savaş Kullanımı:</strong> Çevrimiçi yardımcı sayısını girerek ücretsiz anlık iyileştirme miktarını anında görün.",
+        s5Title: "5. SSS ve Sorun Giderme",
+        faq1: "<strong>S. iPad'de ses gelmiyor / durdu:</strong> Üstteki 'Sesi Aç' butonuna basın. Başka uygulamadan dönünce durursa üstteki turuncu çubuğa dokunun.",
+        faq2: "<strong>S. Tarayıcı kapanınca veriler silinir mi?</strong> Hayır, otomatik kaydedilir. Sıfırlamak için Saldırı Ayarları (⚙) içindeki sıfırlama butonuna iki kez basın.",
+        faq3: "<strong>S. Ekran Açık çalışmıyor:</strong> Güç tasarrufu modunda kısıtlanabilir; tablet ayarlarından Otomatik Kilit'i geçici olarak kapatın.",
+        gpTitle: "Goripon Kanalı (KingShot Rehber & Veri Analizi)",
+        gpDesc: "Kale Savaşı taktikleri ve matematiksel rehberler YouTube'da!",
+        gpBtn: "▶ YouTube Rehberlerini İzle"
+      },
+      ar: {
+        hdrTitle: "دليل لوحة قيادة حرب القلعة",
+        backBtn: "🎛 العودة للوحة القيادة",
+        heroTitle: "دليل الاستخدام الرسمي — لوحة قيادة حرب القلعة KingShot",
+        heroLead: "دليل شامل لأسلوب الشاشتين: العب KingShot على هاتفك واستخدم هذه اللوحة التكتيكية على جهازك اللوحي أو الكمبيوتر.",
+        toc1: "1. التجهيز قبل المعركة (شاشتان، الصوت، UTC)",
+        toc2: "2. الهجوم: الحشد المتزامن والمتتالي (1ث)",
+        toc3: "3. الدفاع: إدخال التعزيزات (حتى 15 لاعب)",
+        toc4: "4. العلاج: حاسبة العلاج بالدفعات (10 ثوانٍ)",
+        toc5: "5. الأسئلة الشائعة وحل المشاكل",
+        s1Title: "1. التجهيز قبل المعركة (دقيقة واحدة)",
+        s1Step1: "<strong>فعّل 「🎛 وضع القيادة」:</strong> على الجهاز اللوحي بالوضع الأفقي يظهر الهجوم والدفاع معاً، وبالوضع العمودي يتحول إلى تبويبات كبيرة.",
+        s1Step2: "<strong>اضغط 「🔇 تفعيل الصوت」:</strong> تتطلب المتصفحات لمسة واحدة لتفعيل الصوت، وستسمع نغمة تأكيد.",
+        s1Step3: "<strong>فعّل 「🌙 إبقاء الشاشة」:</strong> يمنع انطفاء شاشة الجهاز اللوحي خلال 5 ساعات من حرب القلعة.",
+        s1Step4: "<strong>اضبط ساعة UTC:</strong> طابق الساعة مع ساعة اللعبة باستخدام -1ث / +1ث. يُنصح بتقديم الصوت -200ms (أو -400ms لسماعات البلوتوث).",
+        s1ColorTitle: "دليل ألوان العد التنازلي للرؤية المحيطية",
+        lgWarn: "10–4ث: إطار أصفر (استعد)",
+        lgUrg: "3–1ث: برتقالي ثابت (الآن)",
+        lgGo: "0ث: وميض أخضر كامل (GO!!)",
+        lgPass: "مضى: خافت",
+        s2Title: "2. الهجوم: الحشد المتزامن والمتتالي",
+        s2Step1: "<strong>افتح 「⚙ الإعدادات」:</strong> اختر الهدف ومدة الحشد (5 دقائق) وأدخل وقت مسيرة كل قائد وفارق الوصول (0=متزامن، +1=متتالي).",
+        s2Step2: "<strong>اضغط على صفك لتمييزه بـ ★:</strong> يكبر العداد الخاص بك، ومع خيار '★ دوري فقط' تسمع النغمة المنخفضة لدورك فقط.",
+        s2Step3: "<strong>بدء ونسخ بلمسة واحدة:</strong> اضغط 'بعد 20ث / 30ث / الدقيقة التالية (15ث+)' ثم انسخ التوقيت لدردشة التحالف.",
+        s2Tip: "<strong>💡 هامش الأمان:</strong> خيار 'الدقيقة التالية (15ث+)' ينتقل تلقائياً للدقيقة التي تليها إذا تبقى أقل من 15 ثانية لتجنب البدء قبل المشاركة.",
+        s3Title: "3. الدفاع: إدخال التعزيزات (حتى 15 لاعب)",
+        s3Step1: "<strong>التسجيل المسبق في 「⚙ الدفاع والأعداء」:</strong> سجّل قادة حشد العدو المرصودين (حتى 5) والمدافعين (حتى 15).",
+        s3Step2: "<strong>الاستيراد الجماعي من الدردشة:</strong> الصق القائمة بالتنسيق أدناه لإضافة حتى 15 لاعباً دفعة واحدة.",
+        s3Step3: "<strong>مزامنة فورية بلمستين (ثانيتين):</strong> عند فتح العدو لحشد 5 دقائق: ①اختر العدو من الأسفل → ②اضغط زر المزامنة (4:30 / 4:00 / 3:30 / 3:00) في نفس لحظة تطابق مؤقت اللعبة!",
+        s3Step4: "<strong>ترتيب تلقائي وتراجع:</strong> يبقى ★ صفك مثبتاً بالأعلى والبقية مرتبون حسب أولوية الإرسال في عمودين. أخطأت؟ استخدم '↩ تراجع' خلال 10 ثوانٍ.",
+        s3Tip: "<strong>🔊 فصل النغمات:</strong> الهجوم بنغمة دافئة منخفضة والدفاع بنغمة عالية واضحة لتمييزهما دون رفع عينيك عن الهاتف.",
+        s4Title: "4. العلاج: حاسبة العلاج بالدفعات (معايرة 10 ثوانٍ)",
+        s4Lead: "لا حاجة للبحث عن التعزيزات أو مستوى السفارة؛ قراءتان من المستشفى تكفيان.",
+        s4Step1: "<strong>الخطوة 1:</strong> حدد 100 جندي في المستشفى وأدخل وقت العلاج الظاهر (دقيقة/ثانية).",
+        s4Step2: "<strong>الخطوة 2:</strong> أجرِ تجربة علاج واحدة وأدخل الوقت الأصلي، المتبقي بعد المساعدات، وعدد المساعدات ليُحسب الاختصار تلقائياً.",
+        s4Step3: "<strong>أثناء المعركة:</strong> أدخل عدد المتصلين المتوقع للحصول على حجم الدفعة المجانية الفورية.",
+        s5Title: "5. الأسئلة الشائعة وحل المشاكل",
+        faq1: "<strong>س. لا يوجد صوت على iPad:</strong> اضغط 'تفعيل الصوت' بالأعلى أولاً. عند العودة من تطبيق آخر اضغط الشريط البرتقالي لاستئناف الصوت.",
+        faq2: "<strong>س. هل تُمسح البيانات عند الإغلاق؟</strong> لا، تُحفظ تلقائياً. لإعادة الضبط افتح إعدادات الهجوم (⚙) واضغط إعادة الضبط مرتين.",
+        faq3: "<strong>س. ميزة إبقاء الشاشة غير متاحة:</strong> قد يمنعها وضع توفير الطاقة؛ عطل القفل التلقائي مؤقتاً من إعدادات الجهاز.",
+        gpTitle: "قناة Goripon (شروحات وتحليلات KingShot)",
+        gpDesc: "استراتيجيات حرب القلعة وتقييم الأبطال على YouTube!",
+        gpBtn: "▶ شاهد الشروحات على YouTube"
+      }
+    };
+
+    function applyLang(lang) {
+      const d = DICT[lang] || DICT.ja;
+      document.documentElement.lang = lang === "zh" ? "zh-Hant" : lang;
+      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const k = el.dataset.i18n;
+        if (d[k]) el.innerHTML = d[k];
+      });
+      localStorage.setItem(LANG_KEY, lang);
+    }
+
+    const sel = document.getElementById("lang-select");
+    const saved = localStorage.getItem(LANG_KEY) || "ja";
+    sel.value = DICT[saved] ? saved : "ja";
+    applyLang(sel.value);
+    sel.addEventListener("change", () => applyLang(sel.value));
+  </script>
+</body>
+</html>
