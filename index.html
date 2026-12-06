@@ -315,14 +315,14 @@
     }
 
     body.cockpit-mode .panes-grid {
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: 16px;
       align-items: start;
     }
 
     @media (max-width: 899px), (orientation: portrait) {
       body.cockpit-mode .portrait-tabs { display: flex; }
-      body.cockpit-mode .panes-grid { grid-template-columns: 1fr; }
+      body.cockpit-mode .panes-grid { grid-template-columns: minmax(0, 1fr); }
       body.cockpit-mode .pane-section { display: none; }
       body.cockpit-mode .pane-section.tab-visible { display: block; }
     }
@@ -333,6 +333,8 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 18px;
+      min-width: 0;
+      transition: border-color 0.12s ease, box-shadow 0.15s ease;
     }
 
     .pane-section.atk-pane { border-top: 4px solid var(--atk); }
@@ -870,11 +872,16 @@
     }
 
     .modal-header {
+      position: sticky;
+      top: -20px;
+      z-index: 5;
+      background: #131c2e;
+      padding: 14px 0 10px;
+      margin-top: -14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       border-bottom: 1px solid var(--border);
-      padding-bottom: 10px;
       margin-bottom: 14px;
     }
 
@@ -1205,10 +1212,13 @@
     }
 
     .ks-logo-badge {
-      width: 38px;
-      height: 38px;
-      border-radius: 8px;
-      object-fit: cover;
+      width: auto;
+      height: 34px;
+      max-width: 100px;
+      object-fit: contain;
+      background: #0b111d;
+      padding: 2px 4px;
+      border-radius: 7px;
       border: 1.5px solid var(--gold);
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
       flex-shrink: 0;
@@ -1337,6 +1347,367 @@
       direction: ltr;
       unicode-bidi: isolate;
     }
+
+    /* ===== Phase 1: Clear Button, Heal Modal & Landscape 1-Screen Cockpit ===== */
+    .local-nudge-group {
+      flex-wrap: wrap;
+    }
+
+    .nudge-btn.clear-btn {
+      flex: 0 0 auto;
+      min-width: auto;
+      white-space: nowrap;
+      padding: 0 10px;
+      font-size: 0.84rem;
+      background: linear-gradient(180deg, #252834 0%, #161822 100%);
+      border: 1px solid #484654;
+      color: #cbd5e1;
+    }
+
+    .nudge-btn.clear-btn:hover:not(:disabled),
+    .nudge-btn.clear-btn:active:not(:disabled) {
+      background: linear-gradient(180deg, #3b1f28 0%, #241218 100%);
+      border-color: rgba(251, 113, 133, 0.7);
+      color: #fecdd3;
+    }
+
+    .nudge-btn.clear-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      filter: grayscale(0.4);
+    }
+
+    .heal-quick-btn,
+    .heal-close-btn {
+      display: none;
+    }
+
+    @media (min-width: 900px) and (orientation: landscape) {
+      body.cockpit-mode {
+        --header-h: 58px;
+        padding-bottom: 10px;
+      }
+
+      body.cockpit-mode .sticky-header {
+        padding: 0 12px;
+        gap: 8px;
+      }
+
+      body.cockpit-mode .header-left,
+      body.cockpit-mode .header-right {
+        gap: 6px;
+      }
+
+      body.cockpit-mode .hdr-btn {
+        min-height: 40px;
+        padding: 0 9px;
+        font-size: 0.78rem;
+      }
+
+      body.cockpit-mode .giant-utc {
+        font-size: clamp(24px, 2.8vw, 34px);
+        padding: 4px 12px;
+      }
+
+      body.cockpit-mode .heal-quick-btn {
+        display: inline-flex;
+      }
+
+      body.cockpit-mode .container {
+        padding: 8px 12px 4px;
+      }
+
+      body.cockpit-mode .panes-grid {
+        gap: 12px;
+      }
+
+      body.cockpit-mode .pane-section {
+        padding: 10px 12px;
+      }
+
+      body.cockpit-mode .pane-header {
+        flex-wrap: nowrap;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 8px;
+        padding-bottom: 6px;
+      }
+
+      body.cockpit-mode .pane-title {
+        flex: 1 1 auto;
+        font-size: 0.94rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        min-width: 0;
+      }
+
+      body.cockpit-mode .pane-tools {
+        flex-wrap: nowrap;
+        flex-shrink: 0;
+        gap: 6px;
+      }
+
+      body.cockpit-mode .mini-toggle {
+        min-height: 34px;
+        padding: 0 9px;
+        font-size: 0.75rem;
+        white-space: nowrap;
+      }
+
+      body.cockpit-mode .target-summary {
+        gap: 8px;
+        margin-bottom: 8px;
+      }
+
+      body.cockpit-mode .summary-tile {
+        padding: 6px 10px;
+        border-radius: 8px;
+      }
+
+      body.cockpit-mode .summary-label {
+        font-size: 0.72rem;
+        margin-bottom: 1px;
+      }
+
+      body.cockpit-mode .summary-val {
+        font-size: 19px;
+        line-height: 1.1;
+      }
+
+      body.cockpit-mode .selected-enemy-tag,
+      body.cockpit-mode #c2-offset-badge {
+        margin-top: 2px;
+        font-size: 0.72rem;
+      }
+
+      body.cockpit-mode .selected-enemy-tag {
+        padding: 1px 6px;
+      }
+
+      body.cockpit-mode .hud-list {
+        gap: 6px;
+        margin-bottom: 8px;
+      }
+
+      body.cockpit-mode #c1-hud-list {
+        max-height: 255px;
+        overflow-y: auto;
+        padding-right: 2px;
+      }
+
+      body.cockpit-mode #c2-hud-list {
+        max-height: 215px;
+        overflow-y: auto;
+        padding-right: 2px;
+      }
+
+      body.cockpit-mode #c2-hud-list .hud-compact-grid {
+        max-height: 150px;
+      }
+
+      body.cockpit-mode .hud-strip {
+        min-height: 48px;
+        padding: 6px 10px;
+        gap: 8px;
+      }
+
+      body.cockpit-mode .hud-avatar {
+        width: 34px;
+        height: 34px;
+      }
+
+      body.cockpit-mode .hud-strip.is-mine .hud-avatar {
+        width: 38px;
+        height: 38px;
+      }
+
+      body.cockpit-mode .hud-strip.compact {
+        min-height: 40px;
+        padding: 4px 8px;
+      }
+
+      body.cockpit-mode .hud-strip.compact .hud-avatar {
+        width: 28px;
+        height: 28px;
+      }
+
+      body.cockpit-mode .hud-name {
+        font-size: 14px;
+      }
+
+      body.cockpit-mode .hud-sub {
+        font-size: 11.5px;
+        margin-top: 1px;
+      }
+
+      body.cockpit-mode .hud-cd {
+        font-size: 22px;
+      }
+
+      body.cockpit-mode .hud-strip.is-mine .hud-cd {
+        font-size: 28px;
+      }
+
+      body.cockpit-mode .hud-strip.compact .hud-cd {
+        font-size: 18px;
+      }
+
+      body.cockpit-mode .tactical-dock {
+        padding: 8px 10px;
+      }
+
+      body.cockpit-mode .dock-label {
+        font-size: 0.74rem;
+        margin-bottom: 5px;
+      }
+
+      body.cockpit-mode .preset-grid {
+        gap: 6px;
+        margin-bottom: 8px;
+      }
+
+      body.cockpit-mode .preset-chip {
+        min-width: 96px;
+        min-height: 40px;
+        padding: 4px 8px;
+        font-size: 0.8rem;
+      }
+
+      body.cockpit-mode .preset-avatar {
+        width: 26px;
+        height: 26px;
+      }
+
+      body.cockpit-mode .sync-grid {
+        gap: 8px;
+        margin-bottom: 6px;
+      }
+
+      body.cockpit-mode .sync-btn {
+        min-width: 95px;
+        min-height: 44px;
+        padding: 5px 8px;
+        font-size: 0.88rem;
+      }
+
+      body.cockpit-mode .dock-footer {
+        margin-top: 6px;
+        gap: 6px;
+      }
+
+      body.cockpit-mode .local-nudge-group {
+        gap: 6px;
+      }
+
+      body.cockpit-mode .local-nudge-btn {
+        min-width: 42px;
+        min-height: 38px;
+        font-size: 0.84rem;
+      }
+
+      body.cockpit-mode .nudge-btn.clear-btn {
+        min-height: 38px;
+        padding: 0 9px;
+        font-size: 0.8rem;
+      }
+
+      body.cockpit-mode .undo-btn {
+        min-width: 112px;
+        min-height: 38px;
+        padding: 0 10px;
+        font-size: 0.8rem;
+      }
+
+      body.cockpit-mode .copy-btn {
+        min-height: 38px;
+        padding: 0 12px;
+        font-size: 0.82rem;
+      }
+
+      body.cockpit-mode .goripon-banner {
+        display: none;
+      }
+
+      body.cockpit-mode #pane-heal {
+        display: none;
+      }
+
+      body.cockpit-mode #pane-heal.heal-modal-open {
+        display: block;
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 1001;
+        max-width: 780px;
+        width: 92vw;
+        max-height: 86vh;
+        overflow-y: auto;
+        margin-top: 0;
+        padding: 18px;
+        box-shadow: 0 24px 64px rgba(0, 0, 0, 0.88);
+      }
+
+      body.cockpit-mode #pane-heal.heal-modal-open .heal-close-btn {
+        display: inline-flex;
+      }
+    }
+
+    /* ===== Phase 2: Dark Scrollbars, Border Flash & Heal Validation ===== */
+    .modal-card,
+    .hud-list,
+    .hud-compact-grid {
+      scrollbar-width: thin;
+      scrollbar-color: rgba(245, 196, 81, 0.35) rgba(15, 22, 35, 0.6);
+    }
+    .modal-card::-webkit-scrollbar,
+    .hud-list::-webkit-scrollbar,
+    .hud-compact-grid::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .modal-card::-webkit-scrollbar-track,
+    .hud-list::-webkit-scrollbar-track,
+    .hud-compact-grid::-webkit-scrollbar-track {
+      background: rgba(15, 22, 35, 0.6);
+      border-radius: 6px;
+    }
+    .modal-card::-webkit-scrollbar-thumb,
+    .hud-list::-webkit-scrollbar-thumb,
+    .hud-compact-grid::-webkit-scrollbar-thumb {
+      background: rgba(245, 196, 81, 0.35);
+      border-radius: 6px;
+    }
+    .modal-card::-webkit-scrollbar-thumb:hover,
+    .hud-list::-webkit-scrollbar-thumb:hover,
+    .hud-compact-grid::-webkit-scrollbar-thumb:hover {
+      background: rgba(245, 196, 81, 0.6);
+    }
+
+    .pane-section.pane-flash-atk {
+      border-color: #38bdf8;
+      box-shadow: inset 0 0 18px rgba(56, 189, 248, 0.32), 0 0 24px rgba(56, 189, 248, 0.55);
+    }
+    .pane-section.pane-flash-def {
+      border-color: #34d399;
+      box-shadow: inset 0 0 18px rgba(52, 211, 153, 0.32), 0 0 24px rgba(52, 211, 153, 0.55);
+    }
+
+    .c3-val-warn {
+      display: none;
+      margin: 10px 0 0;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      background: rgba(251, 113, 133, 0.12);
+      color: #fde68a;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+    .c3-val-warn.visible {
+      display: block;
+    }
   </style>
 </head>
 <body>
@@ -1347,6 +1718,7 @@
       <button type="button" class="hdr-btn" id="btn-mode-toggle">🎛 本番コックピット</button>
       <button type="button" class="hdr-btn" id="btn-audio-toggle">🔇 音声タップ有効化</button>
       <button type="button" class="hdr-btn" id="btn-wakelock">🌙 点灯維持 OFF</button>
+      <button type="button" class="hdr-btn heal-quick-btn" id="btn-heal-modal" data-i18n="btnHealQuick">🏥 治療</button>
       <a class="hdr-btn" href="./manual.html" id="btn-manual-link" style="text-decoration:none;">📖 説明書</a>
       <select class="hdr-btn" id="lang-select" aria-label="Language" style="padding:0 8px;">
         <option value="ja">🌐 JA</option>
@@ -1366,32 +1738,35 @@
   </header>
 
   <!-- Audio Interrupted Warning Banner -->
-  <div class="alert-banner" id="audio-resume-banner">
+  <div class="alert-banner" id="audio-resume-banner" data-i18n="audioResumeBanner">
     ⚠ 音声が停止しました（ここをタップして音声アラートを再開してください）
   </div>
 
   <!-- Global Clock Calibration Popover -->
   <div class="popover" id="clock-popover">
-    <div class="popover-title">全体UTC時計の校正＆音声リード設定</div>
-    <div class="popover-sub">
+    <div class="popover-title" data-i18n="calTitle">全体UTC時計の校正＆音声リード設定</div>
+    <div class="popover-sub" data-i18n="calSub">
       ゲーム画面上部のUTC時計とズレがある場合のみ調整してください（全計算機に反映）。
     </div>
     <div class="nudge-grid">
-      <button type="button" class="nudge-btn" id="cal-minus">-1秒</button>
-      <button type="button" class="nudge-btn" id="cal-zero">0に戻す</button>
-      <button type="button" class="nudge-btn" id="cal-plus">+1秒</button>
+      <button type="button" class="nudge-btn" id="cal-minus" data-i18n="calMinus">-1秒</button>
+      <button type="button" class="nudge-btn" id="cal-zero" data-i18n="calZero">0に戻す</button>
+      <button type="button" class="nudge-btn" id="cal-plus" data-i18n="calPlus">+1秒</button>
     </div>
-    <div style="font-size:0.8rem; color:var(--muted); font-weight:700; margin-top:6px;">
+    <div style="font-size:0.8rem; color:var(--muted); font-weight:700; margin-top:6px;" data-i18n="calLeadLabel">
       音声ビープの先読み補正（反応遅延・Bluetooth対策）
     </div>
     <div class="lead-row">
-      <button type="button" class="lead-btn" data-lead="0">0ms<br>標準</button>
-      <button type="button" class="lead-btn active" data-lead="200">-200ms<br>推奨</button>
-      <button type="button" class="lead-btn" data-lead="400">-400ms<br>BT用</button>
+      <button type="button" class="lead-btn" data-lead="0">0ms<br><span data-i18n="leadStd">標準</span></button>
+      <button type="button" class="lead-btn active" data-lead="200">-200ms<br><span data-i18n="leadRec">推奨</span></button>
+      <button type="button" class="lead-btn" data-lead="400">-400ms<br><span data-i18n="leadBt">BT用</span></button>
     </div>
-    <div style="margin-top:12px; display:flex; justify-content:space-between; gap:8px;">
-      <button type="button" class="hdr-btn" id="btn-audio-test" style="flex:1;">🔊 音声テスト再生</button>
-      <button type="button" class="hdr-btn" id="cal-close">閉じる</button>
+    <div style="margin-top:12px; display:flex; gap:6px;">
+      <button type="button" class="hdr-btn" id="btn-audio-test-atk" style="flex:1; padding:0 8px; font-size:0.78rem;" data-i18n="audioTestAtk">🔊 攻撃音テスト</button>
+      <button type="button" class="hdr-btn" id="btn-audio-test-def" style="flex:1; padding:0 8px; font-size:0.78rem;" data-i18n="audioTestDef">🔊 防衛音テスト</button>
+    </div>
+    <div style="margin-top:8px; display:flex; justify-content:flex-end;">
+      <button type="button" class="hdr-btn" id="cal-close" data-i18n="btnClose">閉じる</button>
     </div>
   </div>
 
@@ -1404,7 +1779,7 @@
           <rect x="4" y="19.5" width="16" height="2" rx="1" fill="#d4af37"/>
           <defs><linearGradient id="crownGold" x1="12" y1="5" x2="12" y2="18" gradientUnits="userSpaceOnUse"><stop stop-color="#fae5a0"/><stop offset="1" stop-color="#a87c1c"/></linearGradient></defs>
         </svg>
-        <span style="font-size:0.8rem; font-weight:800; color:#e7c259; letter-spacing:0.04em;">KINGSHOT TACTICAL COMMAND BOARD / 2画面運用対応 v5</span>
+        <span style="font-size:0.8rem; font-weight:800; color:#e7c259; letter-spacing:0.04em;" data-i18n="heroBadge">KINGSHOT TACTICAL COMMAND BOARD / 2画面運用対応 v5</span>
       </div>
       <h1 data-i18n="heroH1">【キングショット王城戦】課金額より「計算」で勝つ！実戦3大計算機</h1>
       <p data-i18n="heroP">
@@ -1420,9 +1795,9 @@
 
     <!-- Portrait / Narrow Screen Cockpit Tabs -->
     <div class="portrait-tabs" id="portrait-tabs">
-      <button type="button" class="p-tab active-atk" data-ptab="atk">⚔ 攻撃 <span class="tab-badge" id="pbadge-atk">--</span></button>
-      <button type="button" class="p-tab" data-ptab="def">🛡 防衛 <span class="tab-badge" id="pbadge-def">--</span></button>
-      <button type="button" class="p-tab" data-ptab="heal">🏥 治療</button>
+      <button type="button" class="p-tab active-atk" data-ptab="atk"><span data-i18n="ptabAtk">⚔ 攻撃</span> <span class="tab-badge" id="pbadge-atk">--</span></button>
+      <button type="button" class="p-tab" data-ptab="def"><span data-i18n="ptabDef">🛡 防衛</span> <span class="tab-badge" id="pbadge-def">--</span></button>
+      <button type="button" class="p-tab" data-ptab="heal"><span data-i18n="ptabHeal">🏥 治療</span></button>
     </div>
 
     <!-- Main 2-Pane Cockpit Grid -->
@@ -1477,6 +1852,7 @@
             <div class="local-nudge-group">
               <button type="button" class="local-nudge-btn" id="c1-nudge-m">-1s</button>
               <button type="button" class="local-nudge-btn" id="c1-nudge-p">+1s</button>
+              <button class="nudge-btn clear-btn" id="c1-clear" type="button" data-i18n="btnClear">⏹ クリア</button>
               <button type="button" class="undo-btn" id="c1-undo" data-i18n="undoBtn">↩ 1つ前に戻す</button>
             </div>
             <button type="button" class="copy-btn" id="c1-copy" data-i18n="copyBtn">📋 チャット用コピー</button>
@@ -1543,6 +1919,7 @@
             <div class="local-nudge-group">
               <button type="button" class="local-nudge-btn" id="c2-nudge-m">-1s</button>
               <button type="button" class="local-nudge-btn" id="c2-nudge-p">+1s</button>
+              <button class="nudge-btn clear-btn" id="c2-clear" type="button" data-i18n="btnClear">⏹ クリア</button>
               <button type="button" class="undo-btn" id="c2-undo" data-i18n="undoBtn">↩ 同期を戻す</button>
             </div>
             <button type="button" class="copy-btn" id="c2-copy" data-i18n="copyBtn">📋 チャット用コピー</button>
@@ -1552,6 +1929,7 @@
     </div>
 
     <!-- ===== PANE 3: BATCH HEALING (C3) ===== -->
+    <div class="modal-backdrop" id="heal-modal-backdrop" aria-hidden="true"></div>
     <section class="pane-section heal-pane" id="pane-heal">
       <div class="pane-header">
         <h2 class="pane-title">
@@ -1563,6 +1941,7 @@
         </h2>
         <div class="pane-tools" style="align-items:center;">
           <span style="font-size:0.8rem; color:var(--parchment);" data-i18n="healSub">バフ調査不要・引き算自動</span>
+          <button type="button" class="hdr-btn heal-close-btn" id="btn-heal-close" data-i18n="btnClose">閉じる</button>
         </div>
       </div>
 
@@ -1602,6 +1981,8 @@
           <input type="number" id="c3-wounded" min="0" />
         </div>
       </div>
+
+      <div id="c3-val-warn" class="c3-val-warn" role="alert"></div>
 
       <div class="heal-metrics">
         <div class="heal-tile">
@@ -1651,33 +2032,33 @@
   <div class="modal-backdrop" id="modal-c1">
     <div class="modal-card">
       <div class="modal-header">
-        <span class="modal-title">⚙ 攻撃（集結主・目標）の事前設定</span>
-        <button type="button" class="hdr-btn" data-close-modal="modal-c1">閉じる</button>
+        <span class="modal-title" data-i18n="mC1Title">⚙ 攻撃（集結主・目標）の事前設定</span>
+        <button type="button" class="hdr-btn" data-close-modal="modal-c1" data-i18n="btnClose">閉じる</button>
       </div>
       <div class="grid-2">
         <div class="field">
-          <label for="m-c1-target">攻撃目標</label>
+          <label for="m-c1-target" data-i18n="mC1TargetLbl">攻撃目標</label>
           <select id="m-c1-target">
-            <option value="王城">王城（中央）</option>
-            <option value="北砲台">北砲台</option>
-            <option value="南砲台">南砲台</option>
-            <option value="東砲台">東砲台</option>
-            <option value="西砲台">西砲台</option>
+            <option value="王城" data-i18n="mC1OptCastle">王城（中央）</option>
+            <option value="北砲台" data-i18n="mC1OptNorth">北砲台</option>
+            <option value="南砲台" data-i18n="mC1OptSouth">南砲台</option>
+            <option value="東砲台" data-i18n="mC1OptEast">東砲台</option>
+            <option value="西砲台" data-i18n="mC1OptWest">西砲台</option>
           </select>
         </div>
         <div class="field">
-          <label for="m-c1-rally">集結時間</label>
+          <label for="m-c1-rally" data-i18n="mC1RallyLbl">集結時間</label>
           <select id="m-c1-rally">
-            <option value="300">5分（王城戦標準）</option>
-            <option value="60">1分</option>
-            <option value="600">10分</option>
+            <option value="300" data-i18n="mC1Rally5m">5分（王城戦標準）</option>
+            <option value="60" data-i18n="mC1Rally1m">1分</option>
+            <option value="600" data-i18n="mC1Rally10m">10分</option>
           </select>
         </div>
       </div>
       <div id="m-c1-list"></div>
       <div style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-top:12px;">
-        <button type="button" class="hdr-btn" id="m-c1-add">＋ 集結主を追加（最大6名）</button>
-        <button type="button" class="del-2step" id="btn-reset-all" style="min-width:140px;">全データ初期化</button>
+        <button type="button" class="hdr-btn" id="m-c1-add" data-i18n="mC1AddBtn">＋ 集結主を追加（最大6名）</button>
+        <button type="button" class="del-2step" id="btn-reset-all" style="min-width:140px;" data-i18n="mC1ResetBtn">全データ初期化</button>
       </div>
     </div>
   </div>
@@ -1686,39 +2067,39 @@
   <div class="modal-backdrop" id="modal-c2">
     <div class="modal-card">
       <div class="modal-header">
-        <span class="modal-title">⚙ 防衛（敵プリセット・味方援軍）の事前設定</span>
-        <button type="button" class="hdr-btn" data-close-modal="modal-c2">閉じる</button>
+        <span class="modal-title" data-i18n="mC2Title">⚙ 防衛（敵プリセット・味方援軍）の事前設定</span>
+        <button type="button" class="hdr-btn" data-close-modal="modal-c2" data-i18n="btnClose">閉じる</button>
       </div>
 
       <div class="field" style="margin-bottom:14px;">
-        <label for="m-c2-offset">狙う差し込みタイミング</label>
+        <label for="m-c2-offset" data-i18n="mC2OffsetLbl">狙う差し込みタイミング</label>
         <select id="m-c2-offset">
-          <option value="1">敵着弾の +1秒後（空き枠即補充・おすすめ）</option>
-          <option value="2">敵着弾の +2秒後（安全め）</option>
-          <option value="-1">敵着弾の -1秒前（直前滑り込み）</option>
+          <option value="1" data-i18n="mC2Off1">敵着弾の +1秒後（空き枠即補充・おすすめ）</option>
+          <option value="2" data-i18n="mC2Off2">敵着弾の +2秒後（安全め）</option>
+          <option value="-1" data-i18n="mC2OffM1">敵着弾の -1秒前（直前滑り込み）</option>
         </select>
       </div>
 
-      <div style="font-size:0.86rem; font-weight:800; color:var(--enemy); margin-bottom:8px;">
+      <div style="font-size:0.86rem; font-weight:800; color:var(--enemy); margin-bottom:8px;" data-i18n="mC2Sec1">
         ① 敵集結主プリセット（スポットマン調査・最大5名）
       </div>
       <div id="m-c2-enemy-list"></div>
-      <button type="button" class="hdr-btn" id="m-c2-add-enemy" style="margin-bottom:16px;">＋ 敵プリセットを追加</button>
+      <button type="button" class="hdr-btn" id="m-c2-add-enemy" style="margin-bottom:16px;" data-i18n="mC2AddEnemyBtn">＋ 敵プリセットを追加</button>
 
-      <div style="font-size:0.86rem; font-weight:800; color:var(--def); margin-bottom:8px;">
+      <div style="font-size:0.86rem; font-weight:800; color:var(--def); margin-bottom:8px;" data-i18n="mC2Sec2">
         ② 差し込む味方防衛メンバー（最大15名・押す順に自動ソート）
       </div>
       <div class="bulk-box">
-        <div style="font-size:0.8rem; font-weight:700; color:#7dd3fc;">📋 チャットから一括登録（最大15名）</div>
-        <div style="font-size:0.75rem; color:var(--muted);">1行に「名前 行軍時間」で貼り付け（例：<code>防衛A 0:28</code> / <code>防衛B 35</code> / <code>防衛C 1分05秒</code>）</div>
-        <textarea id="m-c2-bulk-text" placeholder="防衛A 0:28&#10;防衛B 0:35&#10;防衛C 0:45"></textarea>
+        <div style="font-size:0.8rem; font-weight:700; color:#7dd3fc;" data-i18n="mC2BulkTitle">📋 チャットから一括登録（最大15名）</div>
+        <div style="font-size:0.75rem; color:var(--muted);" data-i18n="mC2BulkHelp">1行に「名前 行軍時間」で貼り付け（例：<code>防衛A 0:28</code> / <code>防衛B 35</code> / <code>防衛C 1分05秒</code>）</div>
+        <textarea id="m-c2-bulk-text" data-i18n-placeholder="mC2BulkPh" placeholder="防衛A 0:28&#10;防衛B 0:35&#10;防衛C 0:45"></textarea>
         <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-          <button type="button" class="hdr-btn active-on" id="m-c2-bulk-apply">一括取り込み（上書き）</button>
+          <button type="button" class="hdr-btn active-on" id="m-c2-bulk-apply" data-i18n="mC2BulkApplyBtn">一括取り込み（上書き）</button>
           <span id="m-c2-bulk-msg" style="font-size:0.78rem; color:var(--def);"></span>
         </div>
       </div>
       <div id="m-c2-def-list"></div>
-      <button type="button" class="hdr-btn" id="m-c2-add-def">＋ 防衛メンバーを追加（最大15名）</button>
+      <button type="button" class="hdr-btn" id="m-c2-add-def" data-i18n="mC2AddDefBtn">＋ 防衛メンバーを追加（最大15名）</button>
     </div>
   </div>
 
@@ -1759,6 +2140,9 @@
         defDock2: "② 敵の集結残り時間がピッタリになったら押す（触れた瞬間にミリ秒同期）",
         sync430: "残り 4:30", sync400: "残り 4:00", sync330: "残り 3:30", sync300: "残り 3:00",
         undoBtn: "↩ 同期を戻す",
+        btnClear: "⏹ クリア",
+        btnHealQuick: "🏥 治療",
+        btnClose: "閉じる",
         copyBtn: "📋 チャット用コピー",
         healTitle: "継戦：10秒カンタン初期設定「小分け治療」計算機",
         healSub: "バフ調査不要・引き算自動",
@@ -1775,7 +2159,107 @@
         healM4: "全快までの必要回数目安",
         gpTitle: "ゴリポンチャンネル（KingShot 攻略・データ検証）",
         gpDesc: "王城戦の立ち回り・英雄評価・期待値検証など、数字で勝つ攻略動画をYouTubeで配信中！",
-        gpBtn: "YouTubeで攻略動画を見る"
+        gpBtn: "YouTubeで攻略動画を見る",
+        pageTitle: "【キングショット王城戦】作戦司令盤＆実戦3大計算機｜ゴリポンチャンネル",
+        heroBadge: "KINGSHOT TACTICAL COMMAND BOARD / 2画面運用対応 v5",
+        audioResumeBanner: "⚠ 音声が停止しました（ここをタップして音声アラートを再開してください）",
+        calTitle: "全体UTC時計の校正＆音声リード設定",
+        calSub: "ゲーム画面上部のUTC時計とズレがある場合のみ調整してください（全計算機に反映）。",
+        calMinus: "-1秒",
+        calZero: "0に戻す",
+        calPlus: "+1秒",
+        calLeadLabel: "音声ビープの先読み補正（反応遅延・Bluetooth対策）",
+        leadStd: "標準",
+        leadRec: "推奨",
+        leadBt: "BT用",
+        audioTestAtk: "🔊 攻撃音テスト",
+        audioTestDef: "🔊 防衛音テスト",
+        audioTestPlaying: "🔊 再生中...",
+        ptabAtk: "⚔ 攻撃",
+        ptabDef: "🛡 防衛",
+        ptabHeal: "🏥 治療",
+        wakeUnsupported: "⚠ スリープ防止不可",
+        wakeError: "⚠ 点灯維持不可(設定要)",
+        wakeTitleOn: "画面スリープ防止が有効です（タップで解除）",
+        wakeTitleOff: "画面の自動消灯を防ぎます（HTTPS環境・対応ブラウザで利用可能）",
+        wakeTitleUnsupported: "このブラウザ/OSは Screen Wake Lock API に対応していません",
+        wakeTitleError: "省電力モードやOS設定により画面維持を開始できませんでした",
+        filterMine: "★ 自枠のみ鳴動",
+        filterAll: "🔊 全員鳴動",
+        muteOn: "🔕 消音中",
+        muteOff: "🔔 音ON",
+        statusStandby: "待機",
+        statusWaiting: "待機中",
+        unset: "未設定",
+        targetCastle: "王城",
+        targetNorth: "北砲台",
+        targetSouth: "南砲台",
+        targetEast: "東砲台",
+        targetWest: "西砲台",
+        atkTargetFmt: "目標：{target}（{min}分集結）",
+        lblMarch: "行軍",
+        lblDelay: "ズレ",
+        lblStart: "開始",
+        lblHit: "着弾",
+        lblSend: "出征",
+        defTargetBadgeFmt: "対象: {name} ({march})",
+        defOffsetFmt: "差し込み: 敵着弾の {offset}秒（{count}名登録）",
+        defManyRecommend: "7名以上：★自枠のみ鳴動がおすすめ",
+        syncDoneFmt: "✓ {label} で同期完了",
+        enemyRemFmt: "（あと {cd}）",
+        copyDone: "✓ コピー完了",
+        c1CopyHeaderFmt: "【{target} 集結開始指示（UTC）】",
+        c1CopyLineFmt: "・{name}：{start} 開始（着弾 {hit}）",
+        c2CopyHeaderFmt: "【援軍差し込み指示（UTC / 対{name}）】",
+        c2CopySubFmt: "敵着弾 {enemyHit} → 目標 {targetHit}（{offset}秒）",
+        c2CopyLineFmt: "・{name}：{send} に援軍ボタン！",
+        unitH: "時間",
+        unitM: "分",
+        unitS: "秒",
+        healPerHelpFmt: "{s}秒（{m}分）",
+        healBatchTroopsFmt: "約 {n}人",
+        healBatchCountFmt: "{n}回",
+        healValWarn: "⚠ 援助後の残り時間（③）は元の時間（②）より小さくしてください。",
+        mC1Title: "⚙ 攻撃（集結主・目標）の事前設定",
+        mC1TargetLbl: "攻撃目標",
+        mC1OptCastle: "王城（中央）",
+        mC1OptNorth: "北砲台",
+        mC1OptSouth: "南砲台",
+        mC1OptEast: "東砲台",
+        mC1OptWest: "西砲台",
+        mC1RallyLbl: "集結時間",
+        mC1Rally5m: "5分（王城戦標準）",
+        mC1Rally1m: "1分",
+        mC1Rally10m: "10分",
+        mC1AddBtn: "＋ 集結主を追加（最大6名）",
+        mC1ResetBtn: "全データ初期化",
+        mC1RowName: "集結主名",
+        mC1RowMarch: "行軍時間",
+        mC1RowDelay: "ズレ(秒)",
+        mC2Title: "⚙ 防衛（敵プリセット・味方援軍）の事前設定",
+        mC2OffsetLbl: "狙う差し込みタイミング",
+        mC2Off1: "敵着弾の +1秒後（空き枠即補充・おすすめ）",
+        mC2Off2: "敵着弾の +2秒後（安全め）",
+        mC2OffM1: "敵着弾の -1秒前（直前滑り込み）",
+        mC2Sec1: "① 敵集結主プリセット（スポットマン調査・最大5名）",
+        mC2AddEnemyBtn: "＋ 敵プリセットを追加",
+        mC2Sec2: "② 差し込む味方防衛メンバー（最大15名・押す順に自動ソート）",
+        mC2BulkTitle: "📋 チャットから一括登録（最大15名）",
+        mC2BulkHelp: "1行に「名前 行軍時間」で貼り付け（例：<code>防衛A 0:28</code> / <code>防衛B 35</code> / <code>防衛C 1分05秒</code>）",
+        mC2BulkPh: "防衛A 0:28\n防衛B 0:35\n防衛C 0:45",
+        mC2BulkApplyBtn: "一括取り込み（上書き）",
+        mC2AddDefBtn: "＋ 防衛メンバーを追加（最大15名）",
+        mC2EnemyName: "敵集結主名",
+        mC2EnemyMarch: "敵行軍時間（スポットマン調査）",
+        mC2DefName: "防衛メンバー名",
+        mC2DefMarch: "王城までの援軍行軍時間",
+        btnDelete: "削除",
+        confirmDelete: "確定?",
+        bulkErr: "読み取れる行がありませんでした（例：防衛A 0:35）",
+        bulkOkFmt: "✓ {n}名を一括登録しました！",
+        defaultRallyPrefix: "集結主",
+        defaultEnemyPrefix: "敵リーダー",
+        defaultDefPrefix: "防衛メンバー"
       },
       en: {
         manualBtn: "📖 Manual",
@@ -1801,7 +2285,7 @@
         atk30s: "Start in 30s",
         atkNextMin: "Next :00 (15s+)",
         defTitle: "Defense: Reinforce Sniping (Max 15)",
-        defSetup: "⚙ Roster & Enemies",
+        defSetup: "⚙ Setup",
         defProse: "Register scouted enemy leaders, then <strong>(1) tap Enemy Preset → (2) tap Sync Button</strong> when the in-game rally timer hits the exact mark. High crystal chimes separate Defense from Attack.",
         defSumEnemy: "Enemy Castle Impact (UTC)",
         defSumTarget: "Target Reinforce Hit (UTC)",
@@ -1809,6 +2293,9 @@
         defDock2: "2. Tap Sync the Exact Instant Enemy Timer Matches",
         sync430: "Rem 4:30", sync400: "Rem 4:00", sync330: "Rem 3:30", sync300: "Rem 3:00",
         undoBtn: "↩ Undo",
+        btnClear: "⏹ Clear",
+        btnHealQuick: "🏥 Heal",
+        btnClose: "Close",
         copyBtn: "📋 Copy for Chat",
         healTitle: "Sustain: 10-Sec Calibrated Batch Healing",
         healSub: "No Buff Lookup Needed",
@@ -1825,7 +2312,107 @@
         healM4: "Est. Batches Needed",
         gpTitle: "Goripon Channel (KingShot Strategy & Data)",
         gpDesc: "Data-driven Castle Battle guides, hero reviews, and math breakdowns on YouTube!",
-        gpBtn: "Watch Guides on YouTube"
+        gpBtn: "Watch Guides on YouTube",
+        pageTitle: "KingShot Castle Battle — Tactical Cockpit & 3 Calculators | Goripon",
+        heroBadge: "KINGSHOT TACTICAL COMMAND BOARD / DUAL-SCREEN EDITION",
+        audioResumeBanner: "⚠ Audio paused by browser (Tap here to resume countdown alerts)",
+        calTitle: "Global UTC Clock Calibration & Audio Lead",
+        calSub: "Adjust only if your device clock differs from the in-game UTC clock (applies to all panels).",
+        calMinus: "-1s",
+        calZero: "Reset",
+        calPlus: "+1s",
+        calLeadLabel: "Audio Cue Lead Compensation (Reaction / Bluetooth)",
+        leadStd: "Std",
+        leadRec: "Rec",
+        leadBt: "BT",
+        audioTestAtk: "🔊 Test Attack",
+        audioTestDef: "🔊 Test Defense",
+        audioTestPlaying: "🔊 Playing...",
+        ptabAtk: "⚔ Attack",
+        ptabDef: "🛡 Defense",
+        ptabHeal: "🏥 Heal",
+        wakeUnsupported: "⚠ No Wake Lock",
+        wakeError: "⚠ Wake Lock Blocked",
+        wakeTitleOn: "Screen Wake Lock is active (tap to release)",
+        wakeTitleOff: "Keep screen awake during battle (requires HTTPS & supported browser)",
+        wakeTitleUnsupported: "Screen Wake Lock API is not supported by this browser/OS",
+        wakeTitleError: "Could not acquire Wake Lock (check battery saver or OS permissions)",
+        filterMine: "★ Mine Only",
+        filterAll: "🔊 All Slots",
+        muteOn: "🔕 Muted",
+        muteOff: "🔔 Sound ON",
+        statusStandby: "Standby",
+        statusWaiting: "Standby",
+        unset: "Unset",
+        targetCastle: "Castle",
+        targetNorth: "N. Turret",
+        targetSouth: "S. Turret",
+        targetEast: "E. Turret",
+        targetWest: "W. Turret",
+        atkTargetFmt: "Target: {target} ({min}m rally)",
+        lblMarch: "March",
+        lblDelay: "Offset",
+        lblStart: "Start",
+        lblHit: "Impact",
+        lblSend: "Send",
+        defTargetBadgeFmt: "Target: {name} ({march})",
+        defOffsetFmt: "Snipe: {offset}s vs enemy ({count} registered)",
+        defManyRecommend: "7+ members: ★Mine Only audio recommended",
+        syncDoneFmt: "✓ Synced at {label}",
+        enemyRemFmt: "(in {cd})",
+        copyDone: "✓ Copied!",
+        c1CopyHeaderFmt: "[{target} Rally Launch Schedule (UTC)]",
+        c1CopyLineFmt: "- {name}: Start {start} (Hit {hit})",
+        c2CopyHeaderFmt: "[Reinforce Snipe Plan (UTC / vs {name})]",
+        c2CopySubFmt: "Enemy Hit {enemyHit} -> Target {targetHit} ({offset}s)",
+        c2CopyLineFmt: "- {name}: Send Reinforce at {send}!",
+        unitH: "h",
+        unitM: "m",
+        unitS: "s",
+        healPerHelpFmt: "{s}s ({m}m)",
+        healBatchTroopsFmt: "~{n} troops",
+        healBatchCountFmt: "{n} batches",
+        healValWarn: "⚠ Remaining time after helps (3) must be less than initial time (2).",
+        mC1Title: "⚙ Attack Setup (Rally Leaders & Target)",
+        mC1TargetLbl: "Attack Target",
+        mC1OptCastle: "Castle (Center)",
+        mC1OptNorth: "North Turret",
+        mC1OptSouth: "South Turret",
+        mC1OptEast: "East Turret",
+        mC1OptWest: "West Turret",
+        mC1RallyLbl: "Rally Duration",
+        mC1Rally5m: "5 min (Castle Standard)",
+        mC1Rally1m: "1 min",
+        mC1Rally10m: "10 min",
+        mC1AddBtn: "+ Add Rally Leader (Max 6)",
+        mC1ResetBtn: "Reset All Data",
+        mC1RowName: "Leader Name",
+        mC1RowMarch: "March Time",
+        mC1RowDelay: "Delay (s)",
+        mC2Title: "⚙ Defense Setup (Enemy Presets & Reinforce)",
+        mC2OffsetLbl: "Target Snipe Timing",
+        mC2Off1: "+1s after enemy hit (Instant refill, Rec)",
+        mC2Off2: "+2s after enemy hit (Safer)",
+        mC2OffM1: "-1s before enemy hit (Pre-hit)",
+        mC2Sec1: "1. Enemy Rally Leader Presets (Scouted, Max 5)",
+        mC2AddEnemyBtn: "+ Add Enemy Preset",
+        mC2Sec2: "2. Allied Defense Roster (Max 15, Auto-Sorted)",
+        mC2BulkTitle: "📋 Bulk Import from Chat (Max 15)",
+        mC2BulkHelp: "Paste one per line as \"Name MarchTime\" (e.g. <code>DefA 0:28</code> / <code>DefB 35</code> / <code>DefC 1:05</code>)",
+        mC2BulkPh: "DefA 0:28\nDefB 0:35\nDefC 0:45",
+        mC2BulkApplyBtn: "Bulk Import (Overwrite)",
+        mC2AddDefBtn: "+ Add Defense Member (Max 15)",
+        mC2EnemyName: "Enemy Leader Name",
+        mC2EnemyMarch: "Enemy March Time (Scouted)",
+        mC2DefName: "Defender Name",
+        mC2DefMarch: "Reinforce March Time to Castle",
+        btnDelete: "Delete",
+        confirmDelete: "Confirm?",
+        bulkErr: "No valid lines found (e.g. DefA 0:35)",
+        bulkOkFmt: "✓ Imported {n} members!",
+        defaultRallyPrefix: "Leader",
+        defaultEnemyPrefix: "Enemy",
+        defaultDefPrefix: "Defender"
       },
       ko: {
         manualBtn: "📖 설명서",
@@ -1859,6 +2446,9 @@
         defDock2: "② 인게임 남은 시간과 일치하는 순간 탭 (밀리초 동기화)",
         sync430: "남은 4:30", sync400: "남은 4:00", sync330: "남은 3:30", sync300: "남은 3:00",
         undoBtn: "↩ 되돌리기",
+        btnClear: "⏹ 초기화",
+        btnHealQuick: "🏥 치료",
+        btnClose: "닫기",
         copyBtn: "📋 채팅용 복사",
         healTitle: "치료: 10초 간단 설정 분할 치료 계산기",
         healSub: "버프 조회 불필요",
@@ -1875,7 +2465,107 @@
         healM4: "완치까지 필요 횟수",
         gpTitle: "고리폰 채널 (KingShot 공략・데이터 검증)",
         gpDesc: "왕성전 전략・영웅 평가・기댓값 검증 영상을 YouTube에서 확인하세요!",
-        gpBtn: "YouTube 공략 영상 보기"
+        gpBtn: "YouTube 공략 영상 보기",
+        pageTitle: "킹샷 왕성전 — 작전 콕핏 & 실전 3대 계산기 | 고리폰 채널",
+        heroBadge: "KINGSHOT TACTICAL COMMAND BOARD / 2화면 작전 대응",
+        audioResumeBanner: "⚠ 오디오가 일시정지되었습니다 (여기를 탭하여 음성 알림 재개)",
+        calTitle: "전체 UTC 시계 교정 & 오디오 선행 설정",
+        calSub: "게임 상단 UTC 시계와 차이가 있을 때만 조정하세요 (전체 계산기 반영).",
+        calMinus: "-1초",
+        calZero: "0으로",
+        calPlus: "+1초",
+        calLeadLabel: "오디오 비프 선행 보정 (반응 지연・블루투스 대비)",
+        leadStd: "표준",
+        leadRec: "권장",
+        leadBt: "BT용",
+        audioTestAtk: "🔊 공격음 테스트",
+        audioTestDef: "🔊 방어음 테스트",
+        audioTestPlaying: "🔊 재생 중...",
+        ptabAtk: "⚔ 공격",
+        ptabDef: "🛡 방어",
+        ptabHeal: "🏥 치료",
+        wakeUnsupported: "⚠ 화면유지 미지원",
+        wakeError: "⚠ 화면유지 차단됨",
+        wakeTitleOn: "화면 꺼짐 방지가 활성화되었습니다 (탭하여 해제)",
+        wakeTitleOff: "전투 중 화면 꺼짐 방지 (HTTPS 및 지원 브라우저 필요)",
+        wakeTitleUnsupported: "이 브라우저/OS는 Screen Wake Lock API를 지원하지 않습니다",
+        wakeTitleError: "절전 모드 또는 OS 설정으로 화면 유지를 시작할 수 없습니다",
+        filterMine: "★ 내 슬롯만",
+        filterAll: "🔊 전원 알림",
+        muteOn: "🔕 음소거",
+        muteOff: "🔔 소리 ON",
+        statusStandby: "대기",
+        statusWaiting: "대기 중",
+        unset: "미설정",
+        targetCastle: "왕성",
+        targetNorth: "북포탑",
+        targetSouth: "남포탑",
+        targetEast: "동포탑",
+        targetWest: "서포탑",
+        atkTargetFmt: "목표: {target} ({min}분 집결)",
+        lblMarch: "행군",
+        lblDelay: "차이",
+        lblStart: "시작",
+        lblHit: "착탄",
+        lblSend: "출정",
+        defTargetBadgeFmt: "대상: {name} ({march})",
+        defOffsetFmt: "끼워넣기: 적 착탄 {offset}초 ({count}명 등록)",
+        defManyRecommend: "7명 이상: ★내 슬롯만 알림 권장",
+        syncDoneFmt: "✓ {label} 동기화 완료",
+        enemyRemFmt: "(남은 {cd})",
+        copyDone: "✓ 복사 완료",
+        c1CopyHeaderFmt: "【{target} 집결 시작 지시 (UTC)】",
+        c1CopyLineFmt: "・{name}: {start} 시작 (착탄 {hit})",
+        c2CopyHeaderFmt: "【증원 끼워넣기 지시 (UTC / 대 {name})】",
+        c2CopySubFmt: "적 착탄 {enemyHit} → 목표 {targetHit} ({offset}초)",
+        c2CopyLineFmt: "・{name}: {send} 에 증원 출발!",
+        unitH: "시간",
+        unitM: "분",
+        unitS: "초",
+        healPerHelpFmt: "{s}초 ({m}분)",
+        healBatchTroopsFmt: "약 {n}명",
+        healBatchCountFmt: "{n}회",
+        healValWarn: "⚠ 지원 후 남은 시간(③)은 원래 치료 시간(②)보다 작아야 합니다.",
+        mC1Title: "⚙ 공격 사전 설정 (집결장・목표)",
+        mC1TargetLbl: "공격 목표",
+        mC1OptCastle: "왕성 (중앙)",
+        mC1OptNorth: "북포탑",
+        mC1OptSouth: "남포탑",
+        mC1OptEast: "동포탑",
+        mC1OptWest: "서포탑",
+        mC1RallyLbl: "집결 시간",
+        mC1Rally5m: "5분 (왕성전 표준)",
+        mC1Rally1m: "1분",
+        mC1Rally10m: "10분",
+        mC1AddBtn: "+ 집결장 추가 (최대 6명)",
+        mC1ResetBtn: "전체 데이터 초기화",
+        mC1RowName: "집결장 이름",
+        mC1RowMarch: "행군 시간",
+        mC1RowDelay: "지연(초)",
+        mC2Title: "⚙ 방어 사전 설정 (적 프리셋・아군 증원)",
+        mC2OffsetLbl: "목표 끼워넣기 타이밍",
+        mC2Off1: "적 착탄 +1초 후 (즉시 보충・권장)",
+        mC2Off2: "적 착탄 +2초 후 (안전)",
+        mC2OffM1: "적 착탄 -1초 전 (직전 합류)",
+        mC2Sec1: "① 적 집결장 프리셋 (정찰 측정・최대 5명)",
+        mC2AddEnemyBtn: "+ 적 프리셋 추가",
+        mC2Sec2: "② 아군 방어 멤버 (최대 15명・출정순 자동 정렬)",
+        mC2BulkTitle: "📋 채팅에서 일괄 등록 (최대 15명)",
+        mC2BulkHelp: "한 줄에 \"이름 행군시간\" 형식으로 붙여넣기 (예: <code>방어A 0:28</code> / <code>방어B 35</code>)",
+        mC2BulkPh: "방어A 0:28\n방어B 0:35\n방어C 0:45",
+        mC2BulkApplyBtn: "일괄 가져오기 (덮어쓰기)",
+        mC2AddDefBtn: "+ 방어 멤버 추가 (최대 15명)",
+        mC2EnemyName: "적 집결장 이름",
+        mC2EnemyMarch: "적 행군 시간 (정찰)",
+        mC2DefName: "방어 멤버 이름",
+        mC2DefMarch: "왕성까지 증원 행군 시간",
+        btnDelete: "삭제",
+        confirmDelete: "확인?",
+        bulkErr: "인식할 수 있는 줄이 없습니다 (예: 방어A 0:35)",
+        bulkOkFmt: "✓ {n}명을 일괄 등록했습니다!",
+        defaultRallyPrefix: "집결장",
+        defaultEnemyPrefix: "적 리더",
+        defaultDefPrefix: "방어"
       },
       zh: {
         manualBtn: "📖 說明書",
@@ -1909,6 +2599,9 @@
         defDock2: "② 對準敵方集結剩餘時間瞬間點擊（毫秒同步）",
         sync430: "剩餘 4:30", sync400: "剩餘 4:00", sync330: "剩餘 3:30", sync300: "剩餘 3:00",
         undoBtn: "↩ 復原同步",
+        btnClear: "⏹ 清除",
+        btnHealQuick: "🏥 治療",
+        btnClose: "關閉",
         copyBtn: "📋 複製聊天指令",
         healTitle: "治療：10秒快速校準「分批治療」計算機",
         healSub: "免查加成・自動相減",
@@ -1925,7 +2618,107 @@
         healM4: "全治預估次數",
         gpTitle: "Goripon 頻道（KingShot 攻略・數據實測）",
         gpDesc: "王城戰打法、英雄評測與機率實測影片持續於 YouTube 更新中！",
-        gpBtn: "前往 YouTube 觀看攻略"
+        gpBtn: "前往 YouTube 觀看攻略",
+        pageTitle: "KingShot 王城戰 — 作戰指揮盤＆實戰三大計算機｜Goripon頻道",
+        heroBadge: "KINGSHOT TACTICAL COMMAND BOARD / 雙螢幕作戰對應",
+        audioResumeBanner: "⚠ 語音已暫停（點擊此處恢復倒數語音提醒）",
+        calTitle: "全域 UTC 時鐘校準＆語音提前量設定",
+        calSub: "僅在與遊戲上方 UTC 時鐘有誤差時調整（套用至所有計算機）。",
+        calMinus: "-1秒",
+        calZero: "歸零",
+        calPlus: "+1秒",
+        calLeadLabel: "語音提示提前補償（反應延遲・藍牙對策）",
+        leadStd: "標準",
+        leadRec: "推薦",
+        leadBt: "藍牙",
+        audioTestAtk: "🔊 進攻音測試",
+        audioTestDef: "🔊 防守音測試",
+        audioTestPlaying: "🔊 播放中...",
+        ptabAtk: "⚔ 進攻",
+        ptabDef: "🛡 防守",
+        ptabHeal: "🏥 治療",
+        wakeUnsupported: "⚠ 不支援恆亮",
+        wakeError: "⚠ 恆亮受限",
+        wakeTitleOn: "已開啟螢幕恆亮（點擊關閉）",
+        wakeTitleOff: "防止作戰中螢幕休眠（需 HTTPS 與支援的瀏覽器）",
+        wakeTitleUnsupported: "此瀏覽器或系統不支援 Screen Wake Lock API",
+        wakeTitleError: "因省電模式或系統限制無法啟用螢幕恆亮",
+        filterMine: "★ 僅我的欄位",
+        filterAll: "🔊 全員提醒",
+        muteOn: "🔕 靜音中",
+        muteOff: "🔔 聲音 ON",
+        statusStandby: "待機",
+        statusWaiting: "待機中",
+        unset: "未設定",
+        targetCastle: "王城",
+        targetNorth: "北砲台",
+        targetSouth: "南砲台",
+        targetEast: "東砲台",
+        targetWest: "西砲台",
+        atkTargetFmt: "目標：{target}（{min}分集結）",
+        lblMarch: "行軍",
+        lblDelay: "間隔",
+        lblStart: "開始",
+        lblHit: "落地",
+        lblSend: "出發",
+        defTargetBadgeFmt: "目標: {name} ({march})",
+        defOffsetFmt: "插隊：敵落地 {offset}秒（已登錄{count}人）",
+        defManyRecommend: "7人以上：建議開啟 ★僅我的欄位",
+        syncDoneFmt: "✓ 已於 {label} 完成同步",
+        enemyRemFmt: "（剩餘 {cd}）",
+        copyDone: "✓ 已複製",
+        c1CopyHeaderFmt: "【{target} 集結開始指示（UTC）】",
+        c1CopyLineFmt: "・{name}：{start} 開始（落地 {hit}）",
+        c2CopyHeaderFmt: "【援軍插隊指示（UTC / 對{name}）】",
+        c2CopySubFmt: "敵落地 {enemyHit} → 目標 {targetHit}（{offset}秒）",
+        c2CopyLineFmt: "・{name}：{send} 點擊援軍！",
+        unitH: "時",
+        unitM: "分",
+        unitS: "秒",
+        healPerHelpFmt: "{s}秒（{m}分）",
+        healBatchTroopsFmt: "約 {n}人",
+        healBatchCountFmt: "{n}次",
+        healValWarn: "⚠ 受助後剩餘時間（③）必須小於原治療時間（②）。",
+        mC1Title: "⚙ 進攻預先設定（車頭・目標）",
+        mC1TargetLbl: "進攻目標",
+        mC1OptCastle: "王城（中央）",
+        mC1OptNorth: "北砲台",
+        mC1OptSouth: "南砲台",
+        mC1OptEast: "東砲台",
+        mC1OptWest: "西砲台",
+        mC1RallyLbl: "集結時間",
+        mC1Rally5m: "5分（王城戰標準）",
+        mC1Rally1m: "1分",
+        mC1Rally10m: "10分",
+        mC1AddBtn: "＋ 新增車頭（最多6人）",
+        mC1ResetBtn: "重設全部資料",
+        mC1RowName: "車頭名稱",
+        mC1RowMarch: "行軍時間",
+        mC1RowDelay: "間隔(秒)",
+        mC2Title: "⚙ 防守預先設定（敵方車頭・我方援軍）",
+        mC2OffsetLbl: "目標插隊時機",
+        mC2Off1: "敵落地 +1秒後（秒補空位・推薦）",
+        mC2Off2: "敵落地 +2秒後（較穩健）",
+        mC2OffM1: "敵落地 -1秒前（搶先駐守）",
+        mC2Sec1: "① 敵方車頭預設（斥候偵察・最多5人）",
+        mC2AddEnemyBtn: "＋ 新增敵方預設",
+        mC2Sec2: "② 我方防守成員（最多15人・依出發順序自動排序）",
+        mC2BulkTitle: "📋 從聊天室批次匯入（最多15人）",
+        mC2BulkHelp: "每行貼上「名稱 行軍時間」（例：<code>防守A 0:28</code> / <code>防守B 35</code> / <code>防守C 1分05秒</code>）",
+        mC2BulkPh: "防守A 0:28\n防守B 0:35\n防守C 0:45",
+        mC2BulkApplyBtn: "批次匯入（覆蓋）",
+        mC2AddDefBtn: "＋ 新增防守成員（最多15人）",
+        mC2EnemyName: "敵方車頭名稱",
+        mC2EnemyMarch: "敵方行軍時間（斥候偵察）",
+        mC2DefName: "防守成員名稱",
+        mC2DefMarch: "至王城援軍行軍時間",
+        btnDelete: "刪除",
+        confirmDelete: "確定?",
+        bulkErr: "找不到可讀取的資料行（例：防守A 0:35）",
+        bulkOkFmt: "✓ 已批次登錄 {n} 名成員！",
+        defaultRallyPrefix: "車頭",
+        defaultEnemyPrefix: "敵方",
+        defaultDefPrefix: "防守"
       },
       tr: {
         manualBtn: "📖 Kılavuz",
@@ -1959,6 +2752,9 @@
         defDock2: "2. Oyun İçi Kalan Süre Eşleştiği Anda Bas (Milisaniye Senkron)",
         sync430: "Kalan 4:30", sync400: "Kalan 4:00", sync330: "Kalan 3:30", sync300: "Kalan 3:00",
         undoBtn: "↩ Geri Al",
+        btnClear: "⏹ Temizle",
+        btnHealQuick: "🏥 İyileştirme",
+        btnClose: "Kapat",
         copyBtn: "📋 Sohbet İçin Kopyala",
         healTitle: "İyileştirme: 10sn Kalibrasyonlu Toplu İyileştirme",
         healSub: "Buff Aramaya Gerek Yok",
@@ -1975,7 +2771,107 @@
         healM4: "Tahmini Toplam Tur",
         gpTitle: "Goripon Kanalı (KingShot Rehber & Veri Analizi)",
         gpDesc: "Kale Savaşı taktikleri, kahraman analizleri ve matematiksel rehberler YouTube'da!",
-        gpBtn: "YouTube Rehberlerini İzle"
+        gpBtn: "YouTube Rehberlerini İzle",
+        pageTitle: "KingShot Kale Savaşı — Taktik Kokpit & 3 Hesaplayıcı | Goripon",
+        heroBadge: "KINGSHOT TACTICAL COMMAND BOARD / ÇİFT EKRAN MODU",
+        audioResumeBanner: "⚠ Ses tarayıcı tarafından duraklatıldı (Devam etmek için dokunun)",
+        calTitle: "Genel UTC Saat Kalibrasyonu & Ses Önceliği",
+        calSub: "Yalnızca oyun içi UTC saatiyle fark varsa ayarlayın (tüm panellere uygulanır).",
+        calMinus: "-1sn",
+        calZero: "Sıfırla",
+        calPlus: "+1sn",
+        calLeadLabel: "Sesli Uyarı Öncelik Telafisi (Tepki / Bluetooth)",
+        leadStd: "Std",
+        leadRec: "Önerilen",
+        leadBt: "BT",
+        audioTestAtk: "🔊 Saldırı Sesi",
+        audioTestDef: "🔊 Savunma Sesi",
+        audioTestPlaying: "🔊 Çalıyor...",
+        ptabAtk: "⚔ Saldırı",
+        ptabDef: "🛡 Savunma",
+        ptabHeal: "🏥 İyileştir",
+        wakeUnsupported: "⚠ Uyku Engeli Yok",
+        wakeError: "⚠ Ekran Kilidi Engelli",
+        wakeTitleOn: "Ekran açık tutma etkin (kapatmak için dokunun)",
+        wakeTitleOff: "Savaşta ekranın kapanmasını önler (HTTPS ve uyumlu tarayıcı gerekir)",
+        wakeTitleUnsupported: "Bu tarayıcı/işletim sistemi Screen Wake Lock API desteklemiyor",
+        wakeTitleError: "Güç tasarrufu veya sistem izni nedeniyle ekran açık tutulamadı",
+        filterMine: "★ Sadece Benimki",
+        filterAll: "🔊 Tümü",
+        muteOn: "🔕 Sessiz",
+        muteOff: "🔔 Ses AÇIK",
+        statusStandby: "Hazır",
+        statusWaiting: "Beklemede",
+        unset: "Ayarlı değil",
+        targetCastle: "Kale",
+        targetNorth: "Kuzey Kule",
+        targetSouth: "Güney Kule",
+        targetEast: "Doğu Kule",
+        targetWest: "Batı Kule",
+        atkTargetFmt: "Hedef: {target} ({min}dk ralli)",
+        lblMarch: "Yürüyüş",
+        lblDelay: "Fark",
+        lblStart: "Başla",
+        lblHit: "Vuruş",
+        lblSend: "Gönder",
+        defTargetBadgeFmt: "Hedef: {name} ({march})",
+        defOffsetFmt: "Araya girme: {offset}sn ({count} kayıtlı)",
+        defManyRecommend: "7+ üye: ★Sadece Benimki önerilir",
+        syncDoneFmt: "✓ {label} ile senkronize",
+        enemyRemFmt: "({cd} kaldı)",
+        copyDone: "✓ Kopyalandı",
+        c1CopyHeaderFmt: "[{target} Ralli Başlangıç Planı (UTC)]",
+        c1CopyLineFmt: "・{name}: {start} Başla (Vuruş {hit})",
+        c2CopyHeaderFmt: "[Takviye Araya Girme (UTC / Hedef: {name})]",
+        c2CopySubFmt: "Düşman {enemyHit} -> Hedef {targetHit} ({offset}sn)",
+        c2CopyLineFmt: "・{name}: {send} anında takviye gönder!",
+        unitH: "sa",
+        unitM: "dk",
+        unitS: "sn",
+        healPerHelpFmt: "{s}sn ({m}dk)",
+        healBatchTroopsFmt: "~{n} asker",
+        healBatchCountFmt: "{n} tur",
+        healValWarn: "⚠ Yardım sonrası kalan süre (3), ilk süreden (2) küçük olmalıdır.",
+        mC1Title: "⚙ Saldırı Ayarları (Liderler & Hedef)",
+        mC1TargetLbl: "Saldırı Hedefi",
+        mC1OptCastle: "Kale (Merkez)",
+        mC1OptNorth: "Kuzey Kule",
+        mC1OptSouth: "Güney Kule",
+        mC1OptEast: "Doğu Kule",
+        mC1OptWest: "Batı Kule",
+        mC1RallyLbl: "Ralli Süresi",
+        mC1Rally5m: "5 dk (Kale Standardı)",
+        mC1Rally1m: "1 dk",
+        mC1Rally10m: "10 dk",
+        mC1AddBtn: "+ Lider Ekle (Maks 6)",
+        mC1ResetBtn: "Tümünü Sıfırla",
+        mC1RowName: "Lider Adı",
+        mC1RowMarch: "Yürüyüş Süresi",
+        mC1RowDelay: "Gecikme (sn)",
+        mC2Title: "⚙ Savunma Ayarları (Düşman & Takviye)",
+        mC2OffsetLbl: "Hedef Araya Girme Zamanı",
+        mC2Off1: "Düşman vuruşundan +1sn sonra (Önerilen)",
+        mC2Off2: "Düşman vuruşundan +2sn sonra (Güvenli)",
+        mC2OffM1: "Düşman vuruşundan -1sn önce",
+        mC2Sec1: "1. Düşman Lider Şablonları (Gözcü, Maks 5)",
+        mC2AddEnemyBtn: "+ Düşman Ekle",
+        mC2Sec2: "2. Müttefik Savunma Kadrosu (Maks 15, Otomatik Sıra)",
+        mC2BulkTitle: "📋 Sohbetten Toplu İçe Aktar (Maks 15)",
+        mC2BulkHelp: "Her satıra \"İsim Süre\" yapıştırın (örn: <code>SavA 0:28</code> / <code>SavB 35</code>)",
+        mC2BulkPh: "SavA 0:28\nSavB 0:35\nSavC 0:45",
+        mC2BulkApplyBtn: "Toplu Aktar (Üzerine Yaz)",
+        mC2AddDefBtn: "+ Savunma Üyesi Ekle (Maks 15)",
+        mC2EnemyName: "Düşman Lider Adı",
+        mC2EnemyMarch: "Düşman Yürüyüşü (Gözcü)",
+        mC2DefName: "Savunmacı Adı",
+        mC2DefMarch: "Kaleye Takviye Yürüyüşü",
+        btnDelete: "Sil",
+        confirmDelete: "Onayla?",
+        bulkErr: "Geçerli satır bulunamadı (örn: SavA 0:35)",
+        bulkOkFmt: "✓ {n} üye içe aktarıldı!",
+        defaultRallyPrefix: "Lider",
+        defaultEnemyPrefix: "Düşman",
+        defaultDefPrefix: "Savunmacı"
       },
       ar: {
         manualBtn: "📖 الدليل",
@@ -2009,6 +2905,9 @@
         defDock2: "2. اضغط المزامنة فور تطابق مؤقت اللعبة بالضبط",
         sync430: "متبقي 4:30", sync400: "متبقي 4:00", sync330: "متبقي 3:30", sync300: "متبقي 3:00",
         undoBtn: "↩ تراجع",
+        btnClear: "⏹ مسح",
+        btnHealQuick: "🏥 علاج",
+        btnClose: "إغلاق",
         copyBtn: "📋 نسخ للدردشة",
         healTitle: "العلاج: حاسبة العلاج بالدفعات (معايرة 10 ثوانٍ)",
         healSub: "بدون البحث عن التعزيزات",
@@ -2025,19 +2924,138 @@
         healM4: "عدد الدفعات التقديري",
         gpTitle: "قناة Goripon (شروحات وتحليلات KingShot)",
         gpDesc: "استراتيجيات حرب القلعة وتقييم الأبطال وتحليلات الأرقام على YouTube!",
-        gpBtn: "شاهد الشروحات على YouTube"
+        gpBtn: "شاهد الشروحات على YouTube",
+        pageTitle: "حرب القلعة KingShot — لوحة القيادة و3 حاسبات تكتيكية | Goripon",
+        heroBadge: "KINGSHOT TACTICAL COMMAND BOARD / وضع الشاشتين",
+        audioResumeBanner: "⚠ تم إيقاف الصوت مؤقتاً (اضغط هنا لاستئناف التنبيهات الصوتية)",
+        calTitle: "معايرة ساعة UTC وتوقيت التنبيه الصوتي",
+        calSub: "اضبطه فقط إذا اختلف عن ساعة UTC داخل اللعبة (ينطبق على جميع اللوحات).",
+        calMinus: "-1ث",
+        calZero: "تصفير",
+        calPlus: "+1ث",
+        calLeadLabel: "تقديم التنبيه الصوتي (سرعة الاستجابة / بلوتوث)",
+        leadStd: "قياسي",
+        leadRec: "موصى",
+        leadBt: "بلوتوث",
+        audioTestAtk: "🔊 صوت الهجوم",
+        audioTestDef: "🔊 صوت الدفاع",
+        audioTestPlaying: "🔊 جاري التشغيل...",
+        ptabAtk: "⚔ هجوم",
+        ptabDef: "🛡 دفاع",
+        ptabHeal: "🏥 علاج",
+        wakeUnsupported: "⚠ غير مدعوم",
+        wakeError: "⚠ تعذر الإبقاء",
+        wakeTitleOn: "إبقاء الشاشة مضاءة مفعل (اضغط للإيقاف)",
+        wakeTitleOff: "منع إطفاء الشاشة أثناء المعركة (يتطلب HTTPS ومتصفحاً داعماً)",
+        wakeTitleUnsupported: "هذا المتصفح أو النظام لا يدعم واجهة Screen Wake Lock",
+        wakeTitleError: "تعذر تفعيل إبقاء الشاشة بسبب وضع توفير الطاقة أو قيود النظام",
+        filterMine: "★ خانتي فقط",
+        filterAll: "🔊 الجميع",
+        muteOn: "🔕 مكتوم",
+        muteOff: "🔔 الصوت مفعل",
+        statusStandby: "استعداد",
+        statusWaiting: "قيد الانتظار",
+        unset: "غير محدد",
+        targetCastle: "القلعة",
+        targetNorth: "البرج الشمالي",
+        targetSouth: "البرج الجنوبي",
+        targetEast: "البرج الشرقي",
+        targetWest: "البرج الغربي",
+        atkTargetFmt: "الهدف: {target} (حشد {min}د)",
+        lblMarch: "المسيرة",
+        lblDelay: "فارق",
+        lblStart: "البدء",
+        lblHit: "الوصول",
+        lblSend: "الإرسال",
+        defTargetBadgeFmt: "الهدف: {name} ({march})",
+        defOffsetFmt: "التدخل: {offset}ث من العدو ({count} مسجل)",
+        defManyRecommend: "7+ لاعبين: يُنصح بتفعيل ★خانتي فقط",
+        syncDoneFmt: "✓ تمت المزامنة عند {label}",
+        enemyRemFmt: "(بعد {cd})",
+        copyDone: "✓ تم النسخ",
+        c1CopyHeaderFmt: "[جدول بدء حشد {target} (UTC)]",
+        c1CopyLineFmt: "- {name}: بدء {start} (وصول {hit})",
+        c2CopyHeaderFmt: "[خطة إدخال التعزيزات (UTC / ضد {name})]",
+        c2CopySubFmt: "وصول العدو {enemyHit} ← الهدف {targetHit} ({offset}ث)",
+        c2CopyLineFmt: "- {name}: أرسل التعزيز عند {send}!",
+        unitH: "س",
+        unitM: "د",
+        unitS: "ث",
+        healPerHelpFmt: "{s}ث ({m}د)",
+        healBatchTroopsFmt: "~{n} جندي",
+        healBatchCountFmt: "{n} دفعة",
+        healValWarn: "⚠ يجب أن يكون الوقت المتبقي بعد المساعدات (3) أقل من الوقت الأصلي (2).",
+        mC1Title: "⚙ إعدادات الهجوم (قادة الحشد والهدف)",
+        mC1TargetLbl: "هدف الهجوم",
+        mC1OptCastle: "القلعة (الوسط)",
+        mC1OptNorth: "البرج الشمالي",
+        mC1OptSouth: "البرج الجنوبي",
+        mC1OptEast: "البرج الشرقي",
+        mC1OptWest: "البرج الغربي",
+        mC1RallyLbl: "مدة الحشد",
+        mC1Rally5m: "5 دقائق (القياسي)",
+        mC1Rally1m: "1 دقيقة",
+        mC1Rally10m: "10 دقائق",
+        mC1AddBtn: "+ إضافة قائد حشد (حد 6)",
+        mC1ResetBtn: "إعادة ضبط الكل",
+        mC1RowName: "اسم القائد",
+        mC1RowMarch: "وقت المسيرة",
+        mC1RowDelay: "التأخير (ث)",
+        mC2Title: "⚙ إعدادات الدفاع (الأعداء والتعزيزات)",
+        mC2OffsetLbl: "توقيت إدخال التعزيز",
+        mC2Off1: "+1ث بعد وصول العدو (موصى به)",
+        mC2Off2: "+2ث بعد وصول العدو (آمن)",
+        mC2OffM1: "-1ث قبل وصول العدو",
+        mC2Sec1: "1. قادة حشد العدو المرصودين (حد 5)",
+        mC2AddEnemyBtn: "+ إضافة عدو",
+        mC2Sec2: "2. قائمة المدافعين الحلفاء (حد 15، فرز تلقائي)",
+        mC2BulkTitle: "📋 استيراد جماعي من الدردشة (حد 15)",
+        mC2BulkHelp: "ألصق كل لاعب بسطر \"الاسم الوقت\" (مثال: <code>DefA 0:28</code> / <code>DefB 35</code>)",
+        mC2BulkPh: "DefA 0:28\nDefB 0:35\nDefC 0:45",
+        mC2BulkApplyBtn: "استيراد جماعي (استبدال)",
+        mC2AddDefBtn: "+ إضافة مدافع (حد 15)",
+        mC2EnemyName: "اسم قائد العدو",
+        mC2EnemyMarch: "مسيرة العدو (مرصودة)",
+        mC2DefName: "اسم المدافع",
+        mC2DefMarch: "مسيرة التعزيز للقلعة",
+        btnDelete: "حذف",
+        confirmDelete: "تأكيد؟",
+        bulkErr: "لم يتم العثور على أسطر صالحة (مثال: DefA 0:35)",
+        bulkOkFmt: "✓ تم استيراد {n} لاعباً!",
+        defaultRallyPrefix: "قائد",
+        defaultEnemyPrefix: "عدو",
+        defaultDefPrefix: "مدافع"
       }
     };
 
     let currentLang = localStorage.getItem(LANG_KEY) || "ja";
     if (!I18N[currentLang]) currentLang = "ja";
     function t(key) { return (I18N[currentLang] && I18N[currentLang][key]) || I18N.ja[key] || key; }
+    function tf(key, vars = {}) {
+      let str = t(key);
+      for (const [k, v] of Object.entries(vars)) {
+        str = str.replaceAll(`{${k}}`, String(v));
+      }
+      return str;
+    }
+
+    const TARGET_KEY_MAP = {
+      "王城": "targetCastle",
+      "北砲台": "targetNorth",
+      "南砲台": "targetSouth",
+      "東砲台": "targetEast",
+      "西砲台": "targetWest"
+    };
+    function targetLabel(val) {
+      return TARGET_KEY_MAP[val] ? t(TARGET_KEY_MAP[val]) : val;
+    }
 
     function applyLang(lang) {
       currentLang = I18N[lang] ? lang : "ja";
       localStorage.setItem(LANG_KEY, currentLang);
       document.documentElement.lang = currentLang === "zh" ? "zh-Hant" : currentLang;
       document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
+      document.title = t("pageTitle");
       const sel = document.getElementById("lang-select");
       if (sel) sel.value = currentLang;
       const mBtn = document.getElementById("btn-manual-link");
@@ -2046,10 +3064,22 @@
         const k = el.dataset.i18n;
         if (I18N[currentLang][k]) el.innerHTML = I18N[currentLang][k];
       });
+      document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+        const k = el.dataset.i18nPlaceholder;
+        if (I18N[currentLang][k]) el.placeholder = I18N[currentLang][k];
+      });
       if (typeof applyModeUI === "function") applyModeUI();
       if (typeof updateAudioUI === "function") updateAudioUI();
       if (typeof updateWakeLockUI === "function") updateWakeLockUI();
       if (typeof updateClockCalUI === "function") updateClockCalUI();
+      if (typeof renderAttackHUD === "function") renderAttackHUD();
+      if (typeof renderEnemyPresets === "function") renderEnemyPresets();
+      if (typeof renderDefenseHUD === "function") renderDefenseHUD();
+      if (typeof updateCalc3 === "function") updateCalc3();
+      const m1 = document.getElementById("modal-c1");
+      if (m1 && m1.classList.contains("open") && typeof renderModalC1 === "function") renderModalC1();
+      const m2 = document.getElementById("modal-c2");
+      if (m2 && m2.classList.contains("open") && typeof renderModalC2 === "function") renderModalC2();
     }
 
     const ATK_HERO_ICONS = ["amadeus.png", "helga.png", "jabel.png", "marlin.png", "petra.png", "yang.png"];
@@ -2086,7 +3116,10 @@
       const s = Math.max(0, Math.round(totalSec));
       const m = Math.floor(s / 60);
       const sec = s % 60;
-      return m > 0 ? `${m}分${String(sec).padStart(2, "0")}秒` : `${sec}秒`;
+      const uM = t("unitM");
+      const uS = t("unitS");
+      const sep = (currentLang === "ja" || currentLang === "zh") ? "" : " ";
+      return m > 0 ? `${m}${uM}${sep}${String(sec).padStart(2, "0")}${uS}` : `${sec}${uS}`;
     }
 
     function formatDuration(totalSec) {
@@ -2094,8 +3127,12 @@
       const h = Math.floor(s / 3600);
       const m = Math.floor((s % 3600) / 60);
       const sec = s % 60;
-      if (h > 0) return `${h}時間${String(m).padStart(2, "0")}分${String(sec).padStart(2, "0")}秒`;
-      return `${m}分${String(sec).padStart(2, "0")}秒`;
+      const uH = t("unitH");
+      const uM = t("unitM");
+      const uS = t("unitS");
+      const sep = (currentLang === "ja" || currentLang === "zh") ? "" : " ";
+      if (h > 0) return `${h}${uH}${sep}${String(m).padStart(2, "0")}${uM}${sep}${String(sec).padStart(2, "0")}${uS}`;
+      return `${m}${uM}${sep}${String(sec).padStart(2, "0")}${uS}`;
     }
 
     function formatCountdown(diffMs) {
@@ -2246,15 +3283,44 @@
       osc.stop(when + dur + 0.02);
     }
 
-    function scheduleCue(pane, markSec, delayFromNowMs, isMine = false) {
-      if (!audioEnabled || !audioCtx || audioCtx.state !== "running") return;
-      if (pane === "atk" && state.c1Muted) return;
-      if (pane === "def" && state.c2Muted) return;
+    const paneFlashTimers = { atk: [], def: [] };
 
+    function clearPaneFlash(pane) {
+      const timers = paneFlashTimers[pane];
+      if (timers) {
+        while (timers.length) clearTimeout(timers.pop());
+      }
+      const el = document.getElementById(`pane-${pane}`);
+      if (el) el.classList.remove(`pane-flash-${pane}`);
+    }
+
+    function triggerPaneFlash(pane, delayMs) {
+      const el = document.getElementById(`pane-${pane}`);
+      if (!el) return;
+      const cls = `pane-flash-${pane}`;
+      const startTid = setTimeout(() => {
+        el.classList.remove(cls);
+        void el.offsetWidth;
+        el.classList.add(cls);
+        const endTid = setTimeout(() => {
+          el.classList.remove(cls);
+        }, 350);
+        paneFlashTimers[pane].push(endTid);
+      }, Math.max(0, delayMs));
+      paneFlashTimers[pane].push(startTid);
+    }
+
+    function scheduleCue(pane, markSec, delayFromNowMs, isMine = false) {
       const nowPerf = performance.now();
       // Never throttle critical GO (0s) or user's own starred slot
       if (markSec !== 0 && !isMine && nowPerf - lastPanePlayMs[pane] < 300) return;
       lastPanePlayMs[pane] = nowPerf;
+
+      if (markSec <= 3) triggerPaneFlash(pane, delayFromNowMs);
+
+      if (!audioEnabled || !audioCtx || audioCtx.state !== "running") return;
+      if (pane === "atk" && state.c1Muted) return;
+      if (pane === "def" && state.c2Muted) return;
 
       const when = audioCtx.currentTime + Math.max(0.005, delayFromNowMs / 1000);
       if (pane === "atk") {
@@ -2270,16 +3336,19 @@
           playTone("triangle", 880.0, when, 0.22, 0.14);
         }
       } else {
-        // High crystal triangle cues
+        // High crystal double-pip cues
         if (markSec === 10) {
           playTone("triangle", 880, when, 0.065, 0.25);
           playTone("triangle", 1046.5, when + 0.12, 0.065, 0.25);
-        } else if (markSec === 3) playTone("triangle", 784.0, when, 0.075, 0.30);
-        else if (markSec === 2) playTone("triangle", 880.0, when, 0.075, 0.30);
-        else if (markSec === 1) playTone("triangle", 987.8, when, 0.075, 0.30);
-        else if (markSec === 0) {
-          playTone("triangle", 1318.5, when, 0.24, 0.42);
-          playTone("sine", 1975.5, when, 0.24, 0.20);
+        } else if (markSec === 3 || markSec === 2 || markSec === 1) {
+          const freq = markSec === 3 ? 784.0 : (markSec === 2 ? 880.0 : 987.8);
+          playTone("triangle", freq, when, 0.065, 0.30);
+          playTone("triangle", freq * 1.12, when + 0.065, 0.065, 0.28);
+        } else if (markSec === 0) {
+          playTone("triangle", 1318.5, when, 0.16, 0.40);
+          playTone("sine", 1975.5, when, 0.16, 0.20);
+          playTone("triangle", 1568.0, when + 0.11, 0.24, 0.42);
+          playTone("sine", 2349.3, when + 0.11, 0.24, 0.22);
         }
       }
     }
@@ -2296,57 +3365,96 @@
       initAudio();
     });
 
-    document.getElementById("btn-audio-test").addEventListener("click", () => {
+    let atkTestTimer = null;
+    document.getElementById("btn-audio-test-atk").addEventListener("click", () => {
       if (!audioEnabled) initAudio();
       if (!audioCtx) return;
-      const btn = document.getElementById("btn-audio-test");
+      const btn = document.getElementById("btn-audio-test-atk");
       const base = audioCtx.currentTime + 0.15;
-      // Preview: 10s cue at +0.15s, then 3-2-1-GO at +2.15s, +3.15s, +4.15s, +5.15s (compact 5.5s preview of full sequence)
+      playTone("sine", 440, base, 0.065, 0.25);
+      playTone("sine", 523.3, base + 0.12, 0.065, 0.25);
+      playTone("sine", 392.0, base + 2.0, 0.075, 0.30);
+      playTone("sine", 440.0, base + 3.0, 0.075, 0.30);
+      playTone("sine", 493.9, base + 4.0, 0.075, 0.30);
+      playTone("sine", 587.3, base + 5.0, 0.22, 0.40);
+      playTone("triangle", 880.0, base + 5.0, 0.22, 0.14);
+      btn.textContent = t("audioTestPlaying");
+      clearTimeout(atkTestTimer);
+      atkTestTimer = setTimeout(() => { btn.textContent = t("audioTestAtk"); }, 5600);
+    });
+
+    let defTestTimer = null;
+    document.getElementById("btn-audio-test-def").addEventListener("click", () => {
+      if (!audioEnabled) initAudio();
+      if (!audioCtx) return;
+      const btn = document.getElementById("btn-audio-test-def");
+      const base = audioCtx.currentTime + 0.15;
       playTone("triangle", 880, base, 0.065, 0.25);
       playTone("triangle", 1046.5, base + 0.12, 0.065, 0.25);
-      playTone("triangle", 784.0, base + 2.0, 0.075, 0.30);
-      playTone("triangle", 880.0, base + 3.0, 0.075, 0.30);
-      playTone("triangle", 987.8, base + 4.0, 0.075, 0.30);
-      playTone("triangle", 1318.5, base + 5.0, 0.24, 0.42);
-      playTone("sine", 1975.5, base + 5.0, 0.24, 0.20);
-      btn.textContent = "🔊 再生中 (10s→3-2-1→GO)";
-      setTimeout(() => { btn.textContent = "🔊 音声テスト再生"; }, 5600);
+      playTone("triangle", 784.0, base + 2.0, 0.065, 0.30);
+      playTone("triangle", 784.0 * 1.12, base + 2.065, 0.065, 0.28);
+      playTone("triangle", 880.0, base + 3.0, 0.065, 0.30);
+      playTone("triangle", 880.0 * 1.12, base + 3.065, 0.065, 0.28);
+      playTone("triangle", 987.8, base + 4.0, 0.065, 0.30);
+      playTone("triangle", 987.8 * 1.12, base + 4.065, 0.065, 0.28);
+      playTone("triangle", 1318.5, base + 5.0, 0.16, 0.40);
+      playTone("sine", 1975.5, base + 5.0, 0.16, 0.20);
+      playTone("triangle", 1568.0, base + 5.11, 0.24, 0.42);
+      playTone("sine", 2349.3, base + 5.11, 0.24, 0.22);
+      btn.textContent = t("audioTestPlaying");
+      clearTimeout(defTestTimer);
+      defTestTimer = setTimeout(() => { btn.textContent = t("audioTestDef"); }, 5600);
     });
 
     // ===== Wake Lock API (Honest Status + Auto Re-acquire) =====
     let wakeLockSentinel = null;
     let wakeLockWanted = false;
+    let wakeLockStatus = "off";
 
     async function requestWakeLock() {
-      const btn = document.getElementById("btn-wakelock");
       if (!("wakeLock" in navigator)) {
-        btn.textContent = "⚠ スリープ防止不可";
-        btn.className = "hdr-btn warn-pill";
+        wakeLockStatus = "unsupported";
         wakeLockWanted = false;
+        updateWakeLockUI();
         return;
       }
       try {
         wakeLockSentinel = await navigator.wakeLock.request("screen");
+        wakeLockStatus = "on";
         wakeLockSentinel.addEventListener("release", () => {
           wakeLockSentinel = null;
+          if (wakeLockStatus === "on") wakeLockStatus = "off";
           updateWakeLockUI();
         });
         updateWakeLockUI();
       } catch {
         wakeLockSentinel = null;
-        btn.textContent = "⚠ 点灯維持不可(設定要)";
-        btn.className = "hdr-btn warn-pill";
+        wakeLockStatus = "error";
+        updateWakeLockUI();
       }
     }
 
     function updateWakeLockUI() {
       const btn = document.getElementById("btn-wakelock");
+      if (!btn) return;
       if (wakeLockSentinel) {
+        wakeLockStatus = "on";
         btn.textContent = t("wakeOn");
         btn.className = "hdr-btn active-on";
+        btn.title = t("wakeTitleOn");
+      } else if (wakeLockStatus === "unsupported") {
+        btn.textContent = t("wakeUnsupported");
+        btn.className = "hdr-btn warn-pill";
+        btn.title = t("wakeTitleUnsupported");
+      } else if (wakeLockStatus === "error") {
+        btn.textContent = t("wakeError");
+        btn.className = "hdr-btn warn-pill";
+        btn.title = t("wakeTitleError");
       } else {
+        wakeLockStatus = "off";
         btn.textContent = t("wakeOff");
         btn.className = "hdr-btn";
+        btn.title = t("wakeTitleOff");
       }
     }
 
@@ -2355,6 +3463,7 @@
         wakeLockWanted = false;
         await wakeLockSentinel.release();
         wakeLockSentinel = null;
+        wakeLockStatus = "off";
         updateWakeLockUI();
       } else {
         wakeLockWanted = true;
@@ -2370,6 +3479,32 @@
     });
 
     // ===== Mode & Portrait Tabs =====
+    function closeClockPopover() {
+      const pop = document.getElementById("clock-popover");
+      if (pop) pop.classList.remove("open");
+    }
+
+    function closeHealModal() {
+      const pane = document.getElementById("pane-heal");
+      const backdrop = document.getElementById("heal-modal-backdrop");
+      const btn = document.getElementById("btn-heal-modal");
+      if (pane) pane.classList.remove("heal-modal-open");
+      if (backdrop) backdrop.classList.remove("open");
+      if (btn) btn.classList.remove("active-on");
+    }
+
+    function toggleHealModal() {
+      const pane = document.getElementById("pane-heal");
+      const backdrop = document.getElementById("heal-modal-backdrop");
+      const btn = document.getElementById("btn-heal-modal");
+      if (!pane || !backdrop) return;
+      const opening = !pane.classList.contains("heal-modal-open");
+      if (opening) closeClockPopover();
+      pane.classList.toggle("heal-modal-open", opening);
+      backdrop.classList.toggle("open", opening);
+      if (btn) btn.classList.toggle("active-on", opening);
+    }
+
     function applyModeUI() {
       document.body.classList.toggle("cockpit-mode", state.cockpitMode);
       const btn = document.getElementById("btn-mode-toggle");
@@ -2379,8 +3514,38 @@
       } else {
         btn.textContent = t("modeCockpit");
         btn.classList.remove("active-mode");
+        closeHealModal();
       }
       applyPortraitTab();
+    }
+
+    document.getElementById("btn-heal-modal").addEventListener("click", toggleHealModal);
+    document.getElementById("btn-heal-close").addEventListener("click", closeHealModal);
+    document.getElementById("heal-modal-backdrop").addEventListener("click", closeHealModal);
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        closeClockPopover();
+        closeHealModal();
+        document.getElementById("modal-c1").classList.remove("open");
+        document.getElementById("modal-c2").classList.remove("open");
+      }
+    });
+    document.addEventListener("click", e => {
+      const pop = document.getElementById("clock-popover");
+      const calBtn = document.getElementById("btn-clock-cal");
+      if (pop && pop.classList.contains("open")) {
+        if (!pop.contains(e.target) && (!calBtn || !calBtn.contains(e.target))) {
+          closeClockPopover();
+        }
+      }
+    });
+    if (window.matchMedia) {
+      const landscapeQuery = window.matchMedia("(min-width: 900px) and (orientation: landscape)");
+      const onViewportChange = e => {
+        if (!e.matches) closeHealModal();
+      };
+      if (landscapeQuery.addEventListener) landscapeQuery.addEventListener("change", onViewportChange);
+      else if (landscapeQuery.addListener) landscapeQuery.addListener(onViewportChange);
     }
 
     function applyPortraitTab() {
@@ -2465,10 +3630,15 @@
     let c1Computed = [];
 
     function renderAttackHUD() {
-      document.getElementById("c1-target-label").textContent = `目標：${state.c1Target}（${Math.round(state.c1RallySec / 60)}分集結）`;
-      document.getElementById("c1-filter-mine").textContent = state.c1OnlyMineAudio ? "★ 自枠のみ鳴動" : "🔊 全員鳴動";
+      document.getElementById("c1-target-label").textContent = tf("atkTargetFmt", {
+        target: targetLabel(state.c1Target),
+        min: Math.round(state.c1RallySec / 60)
+      });
+      document.getElementById("c1-filter-mine").textContent = state.c1OnlyMineAudio ? t("filterMine") : t("filterAll");
       document.getElementById("c1-filter-mine").classList.toggle("on", state.c1OnlyMineAudio);
-      document.getElementById("c1-mute").textContent = state.c1Muted ? "🔕 消音中" : "🔔 音ON";
+      document.getElementById("c1-mute").textContent = state.c1Muted ? t("muteOn") : t("muteOff");
+      const c1ClearBtn = document.getElementById("c1-clear");
+      if (c1ClearBtn) c1ClearBtn.disabled = !state.c1BaseStartMs;
 
       const listEl = document.getElementById("c1-hud-list");
       listEl.innerHTML = "";
@@ -2487,10 +3657,10 @@
               ${heroImgTag(ATK_HERO_ICONS[idx % ATK_HERO_ICONS.length])}
               <div class="hud-info">
                 <div class="hud-name">${isMine ? "★ " : ""}${esc(m.name)}</div>
-                <div class="hud-sub">行軍 ${formatMS(m.m * 60 + m.s)} / ズレ +${m.delay}s</div>
+                <div class="hud-sub">${esc(t("lblMarch"))} ${formatMS(m.m * 60 + m.s)} / ${esc(t("lblDelay"))} +${m.delay}s</div>
               </div>
             </div>
-            <div class="hud-cd">待機</div>
+            <div class="hud-cd">${esc(t("statusStandby"))}</div>
           `;
           listEl.appendChild(div);
         });
@@ -2523,7 +3693,7 @@
             ${heroImgTag(ATK_HERO_ICONS[idx % ATK_HERO_ICONS.length])}
             <div class="hud-info">
               <div class="hud-name">${isMine ? "★ " : ""}${esc(m.name)}</div>
-              <div class="hud-sub">開始 ${formatHMSFromMs(startMs)} / 着弾 ${formatHMSFromMs(hitMs)}</div>
+              <div class="hud-sub">${esc(t("lblStart"))} ${formatHMSFromMs(startMs)} / ${esc(t("lblHit"))} ${formatHMSFromMs(hitMs)}</div>
             </div>
           </div>
           <div class="hud-cd" id="c1-cd-${idx}">--</div>
@@ -2565,11 +3735,28 @@
       saveState();
       renderAttackHUD();
     });
+    function clearAttackTimer() {
+      state.c1BaseStartMs = null;
+      c1PrevStartMs = null;
+      clearTimeout(c1UndoTimer);
+      document.getElementById("c1-undo").classList.remove("visible");
+      c1Computed = [];
+      scheduledMarks.atk.clear();
+      lastPanePlayMs.atk = 0;
+      clearPaneFlash("atk");
+      saveState();
+      renderAttackHUD();
+      tickLoop();
+    }
+
+    document.getElementById("c1-clear").addEventListener("click", clearAttackTimer);
+
     document.getElementById("c1-undo").addEventListener("click", () => {
       if (!c1PrevStartMs) return;
       state.c1BaseStartMs = c1PrevStartMs;
       c1PrevStartMs = null;
       document.getElementById("c1-undo").classList.remove("visible");
+      scheduledMarks.atk.clear();
       saveState();
       renderAttackHUD();
     });
@@ -2585,15 +3772,20 @@
     });
     document.getElementById("c1-copy").addEventListener("click", () => {
       if (c1Computed.length === 0) return;
-      const lines = [`【${state.c1Target} 集結開始指示（UTC）】`];
+      const lines = [tf("c1CopyHeaderFmt", { target: targetLabel(state.c1Target) })];
       c1Computed.forEach(c => {
-        lines.push(`・${c.name}：${formatHMSFromMs(c.startMs)} 開始（着弾 ${formatHMSFromMs(c.hitMs)}）`);
+        lines.push(tf("c1CopyLineFmt", {
+          name: c.name,
+          start: formatHMSFromMs(c.startMs),
+          hit: formatHMSFromMs(c.hitMs)
+        }));
       });
       copyText(lines.join("\n"), "c1-copy");
     });
 
     // ===== Pane 2 (Defense Sniping) Logic =====
     let c2Computed = [];
+    let c2LastSyncKey = null;
 
     function renderEnemyPresets() {
       const box = document.getElementById("c2-enemy-presets");
@@ -2623,18 +3815,34 @@
     }
 
     function renderDefenseHUD() {
-      const ep = state.enemyPresets[state.c2SelectedEnemyIdx] || { name: "未設定", m: 0, s: 40 };
+      const ep = state.enemyPresets[state.c2SelectedEnemyIdx] || { name: t("unset"), m: 0, s: 40 };
       const enemyMarchSec = ep.m * 60 + ep.s;
       if (state.c2MineIdx >= state.defMembers.length) state.c2MineIdx = 0;
 
-      document.getElementById("c2-active-enemy-badge").textContent = `対象: ${ep.name} (${formatMS(enemyMarchSec)})`;
-      document.getElementById("c2-offset-badge").textContent = `差し込み: 敵着弾の ${state.c2OffsetSec >= 0 ? "+" : ""}${state.c2OffsetSec}秒（${state.defMembers.length}名登録）`;
-      document.getElementById("c2-filter-mine").textContent = state.c2OnlyMineAudio ? "★ 自枠のみ鳴動" : "🔊 全員鳴動";
+      document.getElementById("c2-active-enemy-badge").textContent = tf("defTargetBadgeFmt", {
+        name: ep.name,
+        march: formatMS(enemyMarchSec)
+      });
+      document.getElementById("c2-offset-badge").textContent = tf("defOffsetFmt", {
+        offset: `${state.c2OffsetSec >= 0 ? "+" : ""}${state.c2OffsetSec}`,
+        count: state.defMembers.length
+      });
+      document.getElementById("c2-filter-mine").textContent = state.c2OnlyMineAudio ? t("filterMine") : t("filterAll");
       document.getElementById("c2-filter-mine").classList.toggle("on", state.c2OnlyMineAudio);
-      document.getElementById("c2-mute").textContent = state.c2Muted ? "🔕 消音中" : "🔔 音ON";
+      document.getElementById("c2-mute").textContent = state.c2Muted ? t("muteOn") : t("muteOff");
+      const c2ClearBtn = document.getElementById("c2-clear");
+      if (c2ClearBtn) c2ClearBtn.disabled = !state.c2EnemyDepartMs;
 
-      if (state.defMembers.length >= 7 && !state.c2OnlyMineAudio && !state.c2EnemyDepartMs) {
-        document.getElementById("c2-sync-status").textContent = "7名以上：★自枠のみ鳴動がおすすめ";
+      const syncStatusEl = document.getElementById("c2-sync-status");
+      if (syncStatusEl) {
+        if (state.c2EnemyDepartMs) {
+          const syncLabel = c2LastSyncKey ? t(c2LastSyncKey) : formatHMSFromMs(state.c2EnemyDepartMs);
+          syncStatusEl.textContent = tf("syncDoneFmt", { label: syncLabel });
+        } else if (state.defMembers.length >= 7 && !state.c2OnlyMineAudio) {
+          syncStatusEl.textContent = t("defManyRecommend");
+        } else {
+          syncStatusEl.textContent = t("statusWaiting");
+        }
       }
 
       const listEl = document.getElementById("c2-hud-list");
@@ -2662,8 +3870,8 @@
         div.id = `c2-strip-${item.idx}`;
         div.dataset.mineC2 = item.idx;
         const subTxt = synced
-          ? `出征 ${formatHMSFromMs(item.sendMs)} / ${formatMS(item.marchSec)}`
-          : `行軍 ${formatMS(item.marchSec)}`;
+          ? `${esc(t("lblSend"))} ${formatHMSFromMs(item.sendMs)} / ${formatMS(item.marchSec)}`
+          : `${esc(t("lblMarch"))} ${formatMS(item.marchSec)}`;
         div.innerHTML = `
           <div class="hud-left">
             ${heroImgTag(DEF_HERO_ICONS[item.idx % DEF_HERO_ICONS.length])}
@@ -2672,7 +3880,7 @@
               <div class="hud-sub">${subTxt}</div>
             </div>
           </div>
-          <div class="hud-cd" id="c2-cd-${item.idx}">${synced ? "--" : "待機"}</div>
+          <div class="hud-cd" id="c2-cd-${item.idx}">${synced ? "--" : esc(t("statusStandby"))}</div>
         `;
         return div;
       };
@@ -2711,9 +3919,10 @@
           showUndo("c2-undo", "c2");
         }
         state.c2EnemyDepartMs = getNowMs() + remSec * 1000;
+        c2LastSyncKey = e.currentTarget.dataset.i18n || null;
         scheduledMarks.def.clear();
         saveState();
-        document.getElementById("c2-sync-status").textContent = `✓ ${e.currentTarget.textContent} で同期完了`;
+        document.getElementById("c2-sync-status").textContent = tf("syncDoneFmt", { label: e.currentTarget.textContent });
         renderDefenseHUD();
       });
     });
@@ -2732,11 +3941,30 @@
       saveState();
       renderDefenseHUD();
     });
+    function clearDefenseTimer() {
+      state.c2EnemyDepartMs = null;
+      c2PrevDepartMs = null;
+      c2LastSyncKey = null;
+      clearTimeout(c2UndoTimer);
+      document.getElementById("c2-undo").classList.remove("visible");
+      c2Computed = [];
+      scheduledMarks.def.clear();
+      lastPanePlayMs.def = 0;
+      clearPaneFlash("def");
+      document.getElementById("c2-sync-status").textContent = t("statusWaiting");
+      saveState();
+      renderDefenseHUD();
+      tickLoop();
+    }
+
+    document.getElementById("c2-clear").addEventListener("click", clearDefenseTimer);
+
     document.getElementById("c2-undo").addEventListener("click", () => {
       if (!c2PrevDepartMs) return;
       state.c2EnemyDepartMs = c2PrevDepartMs;
       c2PrevDepartMs = null;
       document.getElementById("c2-undo").classList.remove("visible");
+      scheduledMarks.def.clear();
       saveState();
       renderDefenseHUD();
     });
@@ -2757,11 +3985,15 @@
       const enemyHitMs = state.c2EnemyDepartMs + (ep.m * 60 + ep.s) * 1000;
       const targetHitMs = enemyHitMs + state.c2OffsetSec * 1000;
       const lines = [
-        `【援軍差し込み指示（UTC / 対${ep.name}）】`,
-        `敵着弾 ${formatHMSFromMs(enemyHitMs)} → 目標 ${formatHMSFromMs(targetHitMs)}（${state.c2OffsetSec >= 0 ? "+" : ""}${state.c2OffsetSec}秒）`
+        tf("c2CopyHeaderFmt", { name: ep.name }),
+        tf("c2CopySubFmt", {
+          enemyHit: formatHMSFromMs(enemyHitMs),
+          targetHit: formatHMSFromMs(targetHitMs),
+          offset: `${state.c2OffsetSec >= 0 ? "+" : ""}${state.c2OffsetSec}`
+        })
       ];
       const sortedCopy = [...c2Computed].sort((a, b) => a.sendMs - b.sendMs);
-      sortedCopy.forEach(c => lines.push(`・${c.name}：${formatHMSFromMs(c.sendMs)} に援軍ボタン！`));
+      sortedCopy.forEach(c => lines.push(tf("c2CopyLineFmt", { name: c.name, send: formatHMSFromMs(c.sendMs) })));
       copyText(lines.join("\n"), "c2-copy");
     });
 
@@ -2800,10 +4032,10 @@
         const btn = document.getElementById(btnId);
         if (!btn) return;
         if (!btn.dataset.origText) btn.dataset.origText = btn.textContent;
-        btn.textContent = "✓ コピー完了";
+        btn.textContent = t("copyDone");
         clearTimeout(copyTimers[btnId]);
         copyTimers[btnId] = setTimeout(() => {
-          btn.textContent = btn.dataset.origText;
+          btn.textContent = btn.dataset.i18n ? t(btn.dataset.i18n) : btn.dataset.origText;
         }, 1500);
       };
       const fallback = () => {
@@ -2889,7 +4121,7 @@
         if (state.c2EnemyDepartMs && state.enemyPresets[state.c2SelectedEnemyIdx]) {
           const ep = state.enemyPresets[state.c2SelectedEnemyIdx];
           const enemyHitMs = state.c2EnemyDepartMs + (ep.m * 60 + ep.s) * 1000;
-          const remTxt = `（あと ${formatCountdown(enemyHitMs - nowMs)}）`;
+          const remTxt = tf("enemyRemFmt", { cd: formatCountdown(enemyHitMs - nowMs) });
           if (enemyRemEl.textContent !== remTxt) enemyRemEl.textContent = remTxt;
         } else if (enemyRemEl.textContent !== "") {
           enemyRemEl.textContent = "";
@@ -2923,16 +4155,37 @@
       state.c3Wounded = Math.max(0, Number(document.getElementById("c3-wounded").value) || 0);
       saveState();
 
+      const warnEl = document.getElementById("c3-val-warn");
+      if (state.c3AfterMin >= state.c3OrigMin) {
+        if (warnEl) {
+          warnEl.textContent = t("healValWarn");
+          warnEl.classList.add("visible");
+        }
+        document.getElementById("c3-per-help").textContent = "--";
+        document.getElementById("c3-free-time").textContent = "--";
+        document.getElementById("c3-batch-troops").textContent = "--";
+        document.getElementById("c3-batch-count").textContent = "--";
+        return;
+      }
+      if (warnEl) warnEl.classList.remove("visible");
+
       const secPerTroop = (state.c3OrigMin * 60) / state.c3SampleN;
       const cutMin = Math.max(0.5, state.c3OrigMin - state.c3AfterMin);
       const secPerHelp = (cutMin * 60) / state.c3HelpGot;
       const freeBatchSec = secPerHelp * state.c3ActiveAllies;
       const batchTroops = Math.max(1, Math.floor(freeBatchSec / secPerTroop));
 
-      document.getElementById("c3-per-help").textContent = `${Math.round(secPerHelp)}秒（${(secPerHelp / 60).toFixed(1)}分）`;
+      document.getElementById("c3-per-help").textContent = tf("healPerHelpFmt", {
+        s: Math.round(secPerHelp),
+        m: (secPerHelp / 60).toFixed(1)
+      });
       document.getElementById("c3-free-time").textContent = formatDuration(freeBatchSec);
-      document.getElementById("c3-batch-troops").textContent = `約 ${batchTroops.toLocaleString()}人`;
-      document.getElementById("c3-batch-count").textContent = `${state.c3Wounded > 0 ? Math.ceil(state.c3Wounded / batchTroops) : 0}回`;
+      document.getElementById("c3-batch-troops").textContent = tf("healBatchTroopsFmt", {
+        n: batchTroops.toLocaleString()
+      });
+      document.getElementById("c3-batch-count").textContent = tf("healBatchCountFmt", {
+        n: state.c3Wounded > 0 ? Math.ceil(state.c3Wounded / batchTroops) : 0
+      });
     }
 
     [
@@ -2948,13 +4201,13 @@
       const disarm = () => {
         armed = false;
         btn.classList.remove("armed");
-        btn.textContent = origText;
+        btn.textContent = btn.dataset.i18n ? t(btn.dataset.i18n) : origText;
       };
       btn.addEventListener("click", () => {
         if (!armed) {
           armed = true;
           btn.classList.add("armed");
-          btn.textContent = "確定?";
+          btn.textContent = t("confirmDelete");
           timer = setTimeout(disarm, 3000);
         } else {
           clearTimeout(timer);
@@ -2973,15 +4226,15 @@
         const row = document.createElement("div");
         row.className = "edit-row";
         row.innerHTML = `
-          <div class="field"><label>集結主名</label><input type="text" value="${esc(m.name)}" data-k="name" /></div>
-          <div class="field"><label>行軍時間</label>
+          <div class="field"><label>${esc(t("mC1RowName"))}</label><input type="text" value="${esc(m.name)}" data-k="name" /></div>
+          <div class="field"><label>${esc(t("mC1RowMarch"))}</label>
             <div class="ms-pair">
-              <input type="number" value="${m.m}" min="0" data-k="m" /><span class="ms-unit">分</span>
-              <input type="number" value="${m.s}" min="0" max="59" data-k="s" /><span class="ms-unit">秒</span>
+              <input type="number" value="${m.m}" min="0" data-k="m" /><span class="ms-unit">${esc(t("unitM"))}</span>
+              <input type="number" value="${m.s}" min="0" max="59" data-k="s" /><span class="ms-unit">${esc(t("unitS"))}</span>
             </div>
           </div>
-          <div class="field"><label>ズレ(秒)</label><input type="number" value="${m.delay}" min="0" data-k="delay" /></div>
-          <button type="button" class="del-2step">削除</button>
+          <div class="field"><label>${esc(t("mC1RowDelay"))}</label><input type="number" value="${m.delay}" min="0" data-k="delay" /></div>
+          <button type="button" class="del-2step" data-i18n="btnDelete">${esc(t("btnDelete"))}</button>
         `;
         row.querySelectorAll("input").forEach(inp => {
           inp.addEventListener("input", () => {
@@ -3011,14 +4264,14 @@
         const row = document.createElement("div");
         row.className = "edit-row cols-3";
         row.innerHTML = `
-          <div class="field"><label>敵集結主名</label><input type="text" value="${esc(ep.name)}" data-k="name" /></div>
-          <div class="field"><label>敵行軍時間（スポットマン調査）</label>
+          <div class="field"><label>${esc(t("mC2EnemyName"))}</label><input type="text" value="${esc(ep.name)}" data-k="name" /></div>
+          <div class="field"><label>${esc(t("mC2EnemyMarch"))}</label>
             <div class="ms-pair">
-              <input type="number" value="${ep.m}" min="0" data-k="m" /><span class="ms-unit">分</span>
-              <input type="number" value="${ep.s}" min="0" max="59" data-k="s" /><span class="ms-unit">秒</span>
+              <input type="number" value="${ep.m}" min="0" data-k="m" /><span class="ms-unit">${esc(t("unitM"))}</span>
+              <input type="number" value="${ep.s}" min="0" max="59" data-k="s" /><span class="ms-unit">${esc(t("unitS"))}</span>
             </div>
           </div>
-          <button type="button" class="del-2step">削除</button>
+          <button type="button" class="del-2step" data-i18n="btnDelete">${esc(t("btnDelete"))}</button>
         `;
         row.querySelectorAll("input").forEach(inp => {
           inp.addEventListener("input", () => {
@@ -3047,14 +4300,14 @@
         const row = document.createElement("div");
         row.className = "edit-row cols-3";
         row.innerHTML = `
-          <div class="field"><label>防衛メンバー名</label><input type="text" value="${esc(m.name)}" data-k="name" /></div>
-          <div class="field"><label>王城までの援軍行軍時間</label>
+          <div class="field"><label>${esc(t("mC2DefName"))}</label><input type="text" value="${esc(m.name)}" data-k="name" /></div>
+          <div class="field"><label>${esc(t("mC2DefMarch"))}</label>
             <div class="ms-pair">
-              <input type="number" value="${m.m}" min="0" data-k="m" /><span class="ms-unit">分</span>
-              <input type="number" value="${m.s}" min="0" max="59" data-k="s" /><span class="ms-unit">秒</span>
+              <input type="number" value="${m.m}" min="0" data-k="m" /><span class="ms-unit">${esc(t("unitM"))}</span>
+              <input type="number" value="${m.s}" min="0" max="59" data-k="s" /><span class="ms-unit">${esc(t("unitS"))}</span>
             </div>
           </div>
-          <button type="button" class="del-2step">削除</button>
+          <button type="button" class="del-2step" data-i18n="btnDelete">${esc(t("btnDelete"))}</button>
         `;
         row.querySelectorAll("input").forEach(inp => {
           inp.addEventListener("input", () => {
@@ -3077,10 +4330,12 @@
     }
 
     document.getElementById("c1-open-setup").addEventListener("click", () => {
+      closeClockPopover();
       renderModalC1();
       document.getElementById("modal-c1").classList.add("open");
     });
     document.getElementById("c2-open-setup").addEventListener("click", () => {
+      closeClockPopover();
       renderModalC2();
       document.getElementById("modal-c2").classList.add("open");
     });
@@ -3101,7 +4356,7 @@
     });
     document.getElementById("m-c1-add").addEventListener("click", () => {
       if (state.rallyMembers.length >= 6) return;
-      state.rallyMembers.push({ name: `集結主${state.rallyMembers.length + 1}`, m: 0, s: 35, delay: 0 });
+      state.rallyMembers.push({ name: `${t("defaultRallyPrefix")}${state.rallyMembers.length + 1}`, m: 0, s: 35, delay: 0 });
       saveState();
       renderModalC1();
       renderAttackHUD();
@@ -3113,7 +4368,7 @@
     });
     document.getElementById("m-c2-add-enemy").addEventListener("click", () => {
       if (state.enemyPresets.length >= 5) return;
-      state.enemyPresets.push({ name: `敵リーダー${state.enemyPresets.length + 1}`, m: 0, s: 40 });
+      state.enemyPresets.push({ name: `${t("defaultEnemyPrefix")}${state.enemyPresets.length + 1}`, m: 0, s: 40 });
       saveState();
       renderModalC2();
       renderEnemyPresets();
@@ -3121,7 +4376,7 @@
     });
     document.getElementById("m-c2-add-def").addEventListener("click", () => {
       if (state.defMembers.length >= 15) return;
-      state.defMembers.push({ name: `防衛メンバー${state.defMembers.length + 1}`, m: 0, s: 32 });
+      state.defMembers.push({ name: `${t("defaultDefPrefix")}${state.defMembers.length + 1}`, m: 0, s: 32 });
       saveState();
       renderModalC2();
       renderDefenseHUD();
@@ -3150,7 +4405,7 @@
 
       if (parsed.length === 0) {
         msgEl.style.color = "var(--enemy)";
-        msgEl.textContent = "読み取れる行がありませんでした（例：防衛A 0:35）";
+        msgEl.textContent = t("bulkErr");
         return;
       }
 
@@ -3160,7 +4415,7 @@
       renderModalC2();
       renderDefenseHUD();
       msgEl.style.color = "var(--def)";
-      msgEl.textContent = `✓ ${parsed.length}名を一括登録しました！`;
+      msgEl.textContent = tf("bulkOkFmt", { n: parsed.length });
     });
 
     make2StepDelete(document.getElementById("btn-reset-all"), () => {
@@ -3168,11 +4423,14 @@
       state = structuredClone(DEFAULT_STATE);
       c1PrevStartMs = null;
       c2PrevDepartMs = null;
+      c2LastSyncKey = null;
       clearTimeout(c1UndoTimer);
       clearTimeout(c2UndoTimer);
       document.getElementById("c1-undo").classList.remove("visible");
       document.getElementById("c2-undo").classList.remove("visible");
       clearAllMarks();
+      clearPaneFlash("atk");
+      clearPaneFlash("def");
       document.getElementById("modal-c1").classList.remove("open");
       initAll();
     });
@@ -3182,16 +4440,8 @@
     });
 
     function initAll() {
-      applyLang(currentLang);
-      applyModeUI();
-      updateClockCalUI();
-      updateAudioUI();
-      updateWakeLockUI();
-      renderAttackHUD();
-      renderEnemyPresets();
-      renderDefenseHUD();
       applyHealToDOM();
-      updateCalc3();
+      applyLang(currentLang);
       tickLoop();
     }
 
