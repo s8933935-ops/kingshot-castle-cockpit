@@ -3612,6 +3612,11 @@
         const staleCutoff = Date.now() - 2 * 3600 * 1000;
         if (merged.c1BaseStartMs && merged.c1BaseStartMs < staleCutoff) merged.c1BaseStartMs = null;
         if (merged.c2EnemyDepartMs && merged.c2EnemyDepartMs < staleCutoff) merged.c2EnemyDepartMs = null;
+        if (merged.c1BaseStartMs) merged.c1BaseStartMs = Math.floor(merged.c1BaseStartMs / 1000) * 1000;
+        if (merged.c2EnemyDepartMs) merged.c2EnemyDepartMs = Math.floor(merged.c2EnemyDepartMs / 1000) * 1000;
+        if (typeof merged.globalOffsetMs === "number") {
+          merged.globalOffsetMs = Math.round(merged.globalOffsetMs / 1000) * 1000;
+        }
         return merged;
       } catch {
         return structuredClone(DEFAULT_STATE);
@@ -3624,6 +3629,14 @@
 
     function getNowMs() {
       return Date.now() + state.globalOffsetMs;
+    }
+
+    function floorToSecMs(ms) {
+      return Math.floor(ms / 1000) * 1000;
+    }
+
+    function getNowSecMs() {
+      return floorToSecMs(getNowMs());
     }
 
     // ===== Web Audio Lookahead Engine =====
@@ -4133,10 +4146,11 @@
         c1PrevStartMs = state.c1BaseStartMs;
         showUndo("c1-undo", "c1");
       }
-      state.c1BaseStartMs = newMs;
+      state.c1BaseStartMs = floorToSecMs(newMs);
       scheduledMarks.atk.clear();
       saveState();
       renderAttackHUD();
+      tickLoop();
     }
 
     function updateDispModeButtons() {
@@ -4206,27 +4220,29 @@
       }
     });
 
-    document.getElementById("c1-quick-30s").addEventListener("pointerdown", () => setC1BaseStart(getNowMs() + 30000));
-    document.getElementById("c1-quick-60s").addEventListener("pointerdown", () => setC1BaseStart(getNowMs() + 60000));
-    document.getElementById("c1-quick-90s").addEventListener("pointerdown", () => setC1BaseStart(getNowMs() + 90000));
+    document.getElementById("c1-quick-30s").addEventListener("pointerdown", () => setC1BaseStart(getNowSecMs() + 30000));
+    document.getElementById("c1-quick-60s").addEventListener("pointerdown", () => setC1BaseStart(getNowSecMs() + 60000));
+    document.getElementById("c1-quick-90s").addEventListener("pointerdown", () => setC1BaseStart(getNowSecMs() + 90000));
     document.getElementById("c1-quick-nextmin").addEventListener("pointerdown", () => {
-      const now = getNowMs();
-      const nextMin = Math.ceil((now + 30000) / 60000) * 60000;
+      const nowSec = getNowSecMs();
+      const nextMin = Math.ceil((nowSec + 30000) / 60000) * 60000;
       setC1BaseStart(nextMin);
     });
     document.getElementById("c1-nudge-m").addEventListener("click", () => {
       if (!state.c1BaseStartMs) return;
-      state.c1BaseStartMs -= 1000;
+      state.c1BaseStartMs = floorToSecMs(state.c1BaseStartMs) - 1000;
       scheduledMarks.atk.clear();
       saveState();
       renderAttackHUD();
+      tickLoop();
     });
     document.getElementById("c1-nudge-p").addEventListener("click", () => {
       if (!state.c1BaseStartMs) return;
-      state.c1BaseStartMs += 1000;
+      state.c1BaseStartMs = floorToSecMs(state.c1BaseStartMs) + 1000;
       scheduledMarks.atk.clear();
       saveState();
       renderAttackHUD();
+      tickLoop();
     });
     function clearAttackTimer() {
       state.c1BaseStartMs = null;
@@ -4443,28 +4459,31 @@
           c2PrevDepartMs = state.c2EnemyDepartMs;
           showUndo("c2-undo", "c2");
         }
-        state.c2EnemyDepartMs = getNowMs() + remSec * 1000;
+        state.c2EnemyDepartMs = getNowSecMs() + remSec * 1000;
         c2LastSyncKey = e.currentTarget.dataset.i18n || null;
         scheduledMarks.def.clear();
         saveState();
         document.getElementById("c2-sync-status").textContent = tf("syncDoneFmt", { label: e.currentTarget.textContent });
         renderDefenseHUD();
+        tickLoop();
       });
     });
 
     document.getElementById("c2-nudge-m").addEventListener("click", () => {
       if (!state.c2EnemyDepartMs) return;
-      state.c2EnemyDepartMs -= 1000;
+      state.c2EnemyDepartMs = floorToSecMs(state.c2EnemyDepartMs) - 1000;
       scheduledMarks.def.clear();
       saveState();
       renderDefenseHUD();
+      tickLoop();
     });
     document.getElementById("c2-nudge-p").addEventListener("click", () => {
       if (!state.c2EnemyDepartMs) return;
-      state.c2EnemyDepartMs += 1000;
+      state.c2EnemyDepartMs = floorToSecMs(state.c2EnemyDepartMs) + 1000;
       scheduledMarks.def.clear();
       saveState();
       renderDefenseHUD();
+      tickLoop();
     });
     function clearDefenseTimer() {
       state.c2EnemyDepartMs = null;
@@ -4657,11 +4676,11 @@
             CUE_MARKS.forEach(mark => {
               const cueAtMs = targetMs - mark * 1000 - state.audioLeadMs;
               const untilCueMs = cueAtMs - nowMs;
-              if (untilCueMs >= 0 && untilCueMs <= 150) {
+              if (untilCueMs >= -50 && untilCueMs <= 150) {
                 const key = `${item.idx}-${targetMs}-${mark}`;
                 if (!scheduledMarks[pane].has(key)) {
                   scheduledMarks[pane].add(key);
-                  scheduleCue(pane, mark, untilCueMs, item.isMine);
+                  scheduleCue(pane, mark, Math.max(0, untilCueMs), item.isMine);
                 }
               }
             });
@@ -4706,7 +4725,7 @@
     window.addEventListener("load", syncHeaderHeight);
     setTimeout(syncHeaderHeight, 50);
 
-    setInterval(tickLoop, 100);
+    setInterval(tickLoop, 50);
 
     // ===== Pane 3: Batch Healing (Single-Test Unified Calibration) =====
     function applyHealToDOM() {
