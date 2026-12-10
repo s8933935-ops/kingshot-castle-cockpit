@@ -2450,6 +2450,38 @@
       border-color: #d97706;
       color: #92400e;
     }
+
+    /* Audio Enabled Toast Notification (v5.5) */
+    .audio-toast {
+      position: fixed;
+      top: calc(var(--header-h) + 10px);
+      left: 50%;
+      transform: translateX(-50%) translateY(-8px);
+      z-index: 950;
+      background: rgba(15, 23, 42, 0.96);
+      color: #6ee7b7;
+      border: 1px solid #10b981;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      max-width: min(92vw, 460px);
+      text-align: center;
+    }
+    .audio-toast.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    body[data-theme="white"] .audio-toast,
+    body[data-theme="parchment"] .audio-toast {
+      background: #065f46;
+      color: #ffffff;
+      border-color: #047857;
+    }
   </style>
 </head>
 <body>
@@ -2488,6 +2520,7 @@
   <div class="alert-banner" id="audio-resume-banner" data-i18n="audioResumeBanner">
     ⚠ 音声が停止しました（ここをタップして音声アラートを再開してください）
   </div>
+  <div class="audio-toast" id="audio-toast" role="status" aria-live="polite"></div>
 
   <!-- Global Clock Calibration Popover -->
   <div class="popover" id="clock-popover">
@@ -2922,6 +2955,7 @@
         lblNowUtc: "🕒 現在時刻 (UTC)",
         copyPreviewLabel: "📋 チャット共有プレビュー（タップでコピー）",
         copyPreviewEmpty: "時刻をセットすると、ここにチャット共有用テキストが表示されます",
+        audioEnabledToast: "🔊 音声ON：残り10秒・3・2・1・GOで鳴ります（鳴らない場合は端末の消音スイッチOFF）",
         atk30s: "30秒後に開始",
         atk60s: "60秒後に開始",
         atk90s: "90秒後に開始",
@@ -3091,6 +3125,7 @@
         themeWhite: "☀ White",
         themeParchment: "📜 Parchment",
         baseTagPrefix: "Base",
+        audioEnabledToast: "🔊 Audio ON: Beeps at 10s, 3, 2, 1, GO (check silent switch if muted)",
         atk30s: "Start in 30s",
         atk60s: "Start in 60s",
         atk90s: "Start in 90s",
@@ -3260,6 +3295,7 @@
         themeWhite: "☀ 화이트",
         themeParchment: "📜 양피지",
         baseTagPrefix: "기준",
+        audioEnabledToast: "🔊 음성 ON: 남은 10초・3・2・1・GO에 울립니다 (무음 스위치 확인)",
         atk30s: "30초 후 시작",
         atk60s: "60초 후 시작",
         atk90s: "90초 후 시작",
@@ -3429,6 +3465,7 @@
         themeWhite: "☀ 亮白",
         themeParchment: "📜 羊皮紙",
         baseTagPrefix: "基準",
+        audioEnabledToast: "🔊 語音 ON：倒數 10秒・3・2・1・GO 時響鈴（請確認手機未靜音）",
         atk30s: "30秒後開始",
         atk60s: "60秒後開始",
         atk90s: "90秒後開始",
@@ -3598,6 +3635,7 @@
         themeWhite: "☀ Beyaz",
         themeParchment: "📜 Parşömen",
         baseTagPrefix: "Baz",
+        audioEnabledToast: "🔊 Ses AÇIK: 10sn, 3, 2, 1, GO'da çalar (sessiz anahtarını kontrol edin)",
         atk30s: "30sn Sonra",
         atk60s: "60sn Sonra",
         atk90s: "90sn Sonra",
@@ -3767,6 +3805,7 @@
         themeWhite: "☀ أبيض",
         themeParchment: "📜 رق",
         baseTagPrefix: "أساس",
+        audioEnabledToast: "🔊 الصوت مفعل: تنبيه عند 10ث و3 و2 و1 وGO (تحقق من وضع الصامت)",
         atk30s: "بعد 30ث",
         atk60s: "بعد 60ث",
         atk90s: "بعد 90ث",
@@ -4161,18 +4200,46 @@
     let audioCtx = null;
     let masterComp = null;
     let audioEnabled = false;
+    let iosUnlockEl = null;
+    let audioToastTimer = null;
+    const SILENT_WAV_DATA_URI = "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
     const scheduledMarks = { atk: new Set(), def: new Set() };
     const lastPanePlayMs = { atk: 0, def: 0 };
+
+    function showAudioToast(msg) {
+      const el = document.getElementById("audio-toast");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add("visible");
+      clearTimeout(audioToastTimer);
+      audioToastTimer = setTimeout(() => el.classList.remove("visible"), 4000);
+    }
+
+    function unlockIosMediaChannel() {
+      try {
+        if (!iosUnlockEl) {
+          iosUnlockEl = document.createElement("audio");
+          iosUnlockEl.src = SILENT_WAV_DATA_URI;
+          iosUnlockEl.setAttribute("playsinline", "");
+          iosUnlockEl.preload = "auto";
+        }
+        iosUnlockEl.currentTime = 0;
+        const p = iosUnlockEl.play();
+        if (p && typeof p.catch === "function") p.catch(() => {});
+      } catch {}
+    }
 
     function clearAllMarks() {
       scheduledMarks.atk.clear();
       scheduledMarks.def.clear();
     }
 
-    function initAudio() {
+    async function initAudio() {
       try {
         if (navigator.audioSession) navigator.audioSession.type = "playback";
       } catch {}
+      unlockIosMediaChannel();
+
       if (!audioCtx) {
         const Ctx = window.AudioContext || window.webkitAudioContext;
         if (!Ctx) return false;
@@ -4181,21 +4248,42 @@
         masterComp.connect(audioCtx.destination);
         audioCtx.onstatechange = checkAudioHealth;
       }
+
       if (audioCtx.state === "suspended" || audioCtx.state === "interrupted") {
-        audioCtx.resume();
+        try { await audioCtx.resume(); } catch {}
       }
-      // 1-sample silent unlock for iOS Safari
-      const buf = audioCtx.createBuffer(1, 1, 22050);
-      const src = audioCtx.createBufferSource();
-      src.buffer = buf;
-      src.connect(masterComp);
-      src.start(0);
+
+      // 1-sample silent buffer unlock for Web Audio
+      try {
+        const buf = audioCtx.createBuffer(1, 1, 22050);
+        const src = audioCtx.createBufferSource();
+        src.buffer = buf;
+        src.connect(masterComp);
+        src.start(0);
+      } catch {}
 
       audioEnabled = true;
       updateAudioUI();
-      playTone("sine", 587.3, audioCtx.currentTime + 0.02, 0.12, 0.22);
+
+      // Play crisp 2-note confirmation chime after resume settles
+      const t0 = audioCtx.currentTime + 0.03;
+      playTone("sine", 587.3, t0, 0.11, 0.28);
+      playTone("triangle", 880.0, t0 + 0.12, 0.14, 0.24);
+      showAudioToast(t("audioEnabledToast"));
       return true;
     }
+
+    function autoRecoverAudio() {
+      if (!audioEnabled || !audioCtx) return;
+      if (audioCtx.state === "suspended" || audioCtx.state === "interrupted") {
+        unlockIosMediaChannel();
+        audioCtx.resume().then(checkAudioHealth).catch(() => {});
+      }
+    }
+    document.addEventListener("pointerdown", autoRecoverAudio, { passive: true });
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") autoRecoverAudio();
+    });
 
     function checkAudioHealth() {
       const banner = document.getElementById("audio-resume-banner");
@@ -4220,6 +4308,9 @@
 
     function playTone(type, freq, when, dur, gainVal) {
       if (!audioCtx || !masterComp) return;
+      if (audioCtx.state !== "running") {
+        try { audioCtx.resume(); } catch {}
+      }
       const osc = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
       osc.type = type;
