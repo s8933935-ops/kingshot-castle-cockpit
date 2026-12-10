@@ -2959,7 +2959,7 @@
           </div>
           <div class="manual-time-row">
             <input type="text" class="manual-time-input" id="c1-manual-time" inputmode="text" autocomplete="off" placeholder="例: 1200 / 12:00:30" data-i18n-placeholder="atkManualPh" aria-label="UTC time" />
-            <button type="button" class="sync-btn manual-set-btn" id="c1-manual-start" data-i18n="atkManualStart">発進でセット</button>
+            <button type="button" class="sync-btn manual-set-btn" id="c1-manual-start" data-i18n="atkManualStart">集結開始でセット</button>
             <button type="button" class="sync-btn manual-hit-btn" id="c1-manual-hit" data-i18n="atkManualHit">着弾で逆算</button>
           </div>
           <div class="manual-time-err" id="c1-manual-err" role="alert"></div>
@@ -3373,7 +3373,7 @@
         atkDockHint: "ワンタップ開始時刻セット（下のボタンで即カウントダウン開始）",
         atkManualLabel: "時刻指定で瞬時計算（UTC・コロン省略可：1200 / 12:00:30）",
         atkManualPh: "例: 1200 / 12:00:30",
-        atkManualStart: "発進でセット",
+        atkManualStart: "集結開始でセット",
         atkManualHit: "着弾で逆算",
         atkManualErr: "時刻は 1200 / 12:00 / 120030 / 12:00:30 の形式で入力してください",
         dispModeTime: "🕒 時刻優先",
@@ -3501,6 +3501,8 @@
         copyDone: "✓ コピー完了",
         c1CopyHeaderFmt: "【{target} 集結開始指示（UTC）】",
         c1CopyLineFmt: "・{name}：{start} 開始（着弾 {hit}）",
+        c1CopyLineBaseFmt: "・{name}：{start} 集結開始（基準）",
+        c1CopyLineOffsetFmt: "・{name}：{start} 集結開始（+{offset}秒後）",
         c2CopyHeaderFmt: "【援軍差し込み指示（UTC / 対{name}）】",
         c2CopySubFmt: "敵着弾 {enemyHit} → 目標 {targetHit}（{offset}秒）",
         c2CopyLineFmt: "・{name}：{send} に援軍ボタン！",
@@ -3574,7 +3576,7 @@
         atkDockHint: "One-Tap Launch Time (Starts Countdown Immediately)",
         atkManualLabel: "Manual UTC Time (colons optional: 1200 / 12:00:30)",
         atkManualPh: "e.g. 1200 / 12:00:30",
-        atkManualStart: "Set Launch",
+        atkManualStart: "Set Rally Start",
         atkManualHit: "Calc from Hit",
         atkManualErr: "Enter time as 1200, 12:00, 120030, or 12:00:30",
         dispModeTime: "🕒 Clock First",
@@ -3706,6 +3708,8 @@
         copyDone: "✓ Copied!",
         c1CopyHeaderFmt: "[{target} Rally Launch Schedule (UTC)]",
         c1CopyLineFmt: "- {name}: Start {start} (Hit {hit})",
+        c1CopyLineBaseFmt: "- {name}: {start} Rally Start (Base)",
+        c1CopyLineOffsetFmt: "- {name}: {start} Rally Start (+{offset}s)",
         c2CopyHeaderFmt: "[Reinforce Snipe Plan (UTC / vs {name})]",
         c2CopySubFmt: "Enemy Hit {enemyHit} -> Target {targetHit} ({offset}s)",
         c2CopyLineFmt: "- {name}: Send Reinforce at {send}!",
@@ -3779,7 +3783,7 @@
         atkDockHint: "원탭 시작 시각 설정 (즉시 카운트다운)",
         atkManualLabel: "UTC 시각 직접 입력 (콜론 생략 가능: 1200 / 12:00:30)",
         atkManualPh: "예: 1200 / 12:00:30",
-        atkManualStart: "출발 시각 설정",
+        atkManualStart: "집결 시작으로 설정",
         atkManualHit: "착탄 역산",
         atkManualErr: "1200 / 12:00 / 120030 / 12:00:30 형식으로 입력하세요",
         dispModeTime: "🕒 시각 우선",
@@ -3911,6 +3915,8 @@
         copyDone: "✓ 복사 완료",
         c1CopyHeaderFmt: "【{target} 집결 시작 지시 (UTC)】",
         c1CopyLineFmt: "・{name}: {start} 시작 (착탄 {hit})",
+        c1CopyLineBaseFmt: "・{name}: {start} 집결 시작 (기준)",
+        c1CopyLineOffsetFmt: "・{name}: {start} 집결 시작 (+{offset}초 후)",
         c2CopyHeaderFmt: "【증원 끼워넣기 지시 (UTC / 대 {name})】",
         c2CopySubFmt: "적 착탄 {enemyHit} → 목표 {targetHit} ({offset}초)",
         c2CopyLineFmt: "・{name}: {send} 에 증원 출발!",
@@ -3984,7 +3990,7 @@
         atkDockHint: "一鍵設定開始時刻（立即開始倒數）",
         atkManualLabel: "指定 UTC 時間即時計算（可省略冒號：1200 / 12:00:30）",
         atkManualPh: "例: 1200 / 12:00:30",
-        atkManualStart: "以發起時間設定",
+        atkManualStart: "以集結開始設定",
         atkManualHit: "以到達時間反推",
         atkManualErr: "請輸入 1200 / 12:00 / 120030 / 12:00:30 格式",
         dispModeTime: "🕒 時刻優先",
@@ -4116,6 +4122,8 @@
         copyDone: "✓ 已複製",
         c1CopyHeaderFmt: "【{target} 集結開始指示（UTC）】",
         c1CopyLineFmt: "・{name}：{start} 開始（落地 {hit}）",
+        c1CopyLineBaseFmt: "・{name}：{start} 集結開始（基準）",
+        c1CopyLineOffsetFmt: "・{name}：{start} 集結開始（+{offset}秒後）",
         c2CopyHeaderFmt: "【援軍插隊指示（UTC / 對{name}）】",
         c2CopySubFmt: "敵落地 {enemyHit} → 目標 {targetHit}（{offset}秒）",
         c2CopyLineFmt: "・{name}：{send} 點擊援軍！",
@@ -4189,7 +4197,7 @@
         atkDockHint: "Tek Dokunuşla Başlat (Anında Geri Sayım)",
         atkManualLabel: "Manuel UTC Saati (iki nokta isteğe bağlı: 1200 / 12:00:30)",
         atkManualPh: "örn: 1200 / 12:00:30",
-        atkManualStart: "Başlangıç Ayarla",
+        atkManualStart: "Ralli Başlangıcı",
         atkManualHit: "Vuruştan Hesapla",
         atkManualErr: "1200, 12:00, 120030 veya 12:00:30 formatında girin",
         dispModeTime: "🕒 Saat Öncelikli",
@@ -4321,6 +4329,8 @@
         copyDone: "✓ Kopyalandı",
         c1CopyHeaderFmt: "[{target} Ralli Başlangıç Planı (UTC)]",
         c1CopyLineFmt: "・{name}: {start} Başla (Vuruş {hit})",
+        c1CopyLineBaseFmt: "・{name}: {start} Ralli Başlat (Baz)",
+        c1CopyLineOffsetFmt: "・{name}: {start} Ralli Başlat (+{offset}sn)",
         c2CopyHeaderFmt: "[Takviye Araya Girme (UTC / Hedef: {name})]",
         c2CopySubFmt: "Düşman {enemyHit} -> Hedef {targetHit} ({offset}sn)",
         c2CopyLineFmt: "・{name}: {send} anında takviye gönder!",
@@ -4394,7 +4404,7 @@
         atkDockHint: "بدء بلمسة واحدة (عد تنازلي فوري)",
         atkManualLabel: "إدخال وقت UTC يدويًا (بدون أو مع نقطتين: 1200 / 12:00:30)",
         atkManualPh: "مثال: 1200 / 12:00:30",
-        atkManualStart: "ضبط وقت الإطلاق",
+        atkManualStart: "ضبط بدء الحشد",
         atkManualHit: "حساب من الوصول",
         atkManualErr: "أدخل الوقت بصيغة 1200 أو 12:00 أو 12:00:30",
         dispModeTime: "🕒 الوقت أولاً",
@@ -4526,6 +4536,8 @@
         copyDone: "✓ تم النسخ",
         c1CopyHeaderFmt: "[جدول بدء حشد {target} (UTC)]",
         c1CopyLineFmt: "- {name}: بدء {start} (وصول {hit})",
+        c1CopyLineBaseFmt: "- {name}: {start} بدء الحشد (المرجع)",
+        c1CopyLineOffsetFmt: "- {name}: {start} بدء الحشد (+{offset}ث)",
         c2CopyHeaderFmt: "[خطة إدخال التعزيزات (UTC / ضد {name})]",
         c2CopySubFmt: "وصول العدو {enemyHit} ← الهدف {targetHit} ({offset}ث)",
         c2CopyLineFmt: "- {name}: أرسل التعزيز عند {send}!",
@@ -5710,11 +5722,16 @@
     });
     function buildAttackCopyText() {
       if (c1Computed.length === 0) return "";
+      const sorted = [...c1Computed].sort((a, b) => a.startMs - b.startMs);
+      const baseMs = sorted[0].startMs;
       const lines = [tf("c1CopyHeaderFmt", { target: targetLabel(state.c1Target) })];
-      c1Computed.forEach(c => {
-        lines.push(tf("c1CopyLineFmt", {
+      sorted.forEach(c => {
+        const offsetSec = Math.max(0, Math.round((c.startMs - baseMs) / 1000));
+        const fmtKey = offsetSec === 0 ? "c1CopyLineBaseFmt" : "c1CopyLineOffsetFmt";
+        lines.push(tf(fmtKey, {
           name: c.name,
           start: formatHMSFromMs(c.startMs),
+          offset: offsetSec,
           hit: formatHMSFromMs(c.hitMs)
         }));
       });
