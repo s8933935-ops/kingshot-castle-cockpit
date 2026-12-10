@@ -2145,6 +2145,23 @@
       border-color: #94a3b8;
       color: #334155;
     }
+    body[data-theme="white"] .lead-btn,
+    body[data-theme="parchment"] .lead-btn {
+      background: #e2e8f0;
+      border-color: #94a3b8;
+      color: #0f172a;
+    }
+    body[data-theme="parchment"] .lead-btn {
+      background: #e9dcc2;
+      border-color: #b89f74;
+      color: #2c2114;
+    }
+    body[data-theme="white"] .lead-btn.active,
+    body[data-theme="parchment"] .lead-btn.active {
+      background: linear-gradient(180deg, #0284c7 0%, #0369a1 100%);
+      border-color: #075985;
+      color: #ffffff;
+    }
     body[data-theme="white"] .hud-strip.is-mine .cd-sub-rem,
     body[data-theme="parchment"] .hud-strip.is-mine .cd-sub-rem {
       color: #1e293b;
@@ -2558,7 +2575,7 @@
     <div class="header-right">
       <div class="utc-wrap">
         <span class="giant-utc" id="global-utc-wrap"><span class="utc-badge">UTC</span><span id="global-utc-clock">--:--:--</span></span>
-        <button type="button" class="hdr-btn" id="btn-clock-cal">時計校正 +0s</button>
+        <button type="button" class="hdr-btn" id="btn-clock-cal">⚙ 時計・音 +0s</button>
       </div>
     </div>
   </header>
@@ -2587,6 +2604,14 @@
       <button type="button" class="lead-btn" data-lead="0">0ms<br><span data-i18n="leadStd">標準</span></button>
       <button type="button" class="lead-btn active" data-lead="200">-200ms<br><span data-i18n="leadRec">推奨</span></button>
       <button type="button" class="lead-btn" data-lead="400">-400ms<br><span data-i18n="leadBt">BT用</span></button>
+    </div>
+    <div style="font-size:0.8rem; color:var(--muted); font-weight:700; margin-top:10px;" data-i18n="calSoundTypeLabel">
+      カウントダウン音声タイプ（英語アナウンサー / 電子音）
+    </div>
+    <div class="lead-row">
+      <button type="button" class="lead-btn sound-type-btn active" data-sound-type="voice_beep">🗣＋🔔<br><span data-i18n="sndVoiceBeep">声＋電子音</span></button>
+      <button type="button" class="lead-btn sound-type-btn" data-sound-type="voice">🗣<br><span data-i18n="sndVoiceOnly">英語声のみ</span></button>
+      <button type="button" class="lead-btn sound-type-btn" data-sound-type="beep">🔔<br><span data-i18n="sndBeepOnly">電子音のみ</span></button>
     </div>
     <div style="font-size:0.8rem; color:var(--muted); font-weight:700; margin-top:10px;" data-i18n="calCuePatLabel">
       カウントダウン音声パターン
@@ -2983,7 +3008,7 @@
         audioOn: "🔊 音声ON",
         wakeOn: "☀ 点灯維持 ON",
         wakeOff: "🌙 点灯維持 OFF",
-        clockCal: "時計校正",
+        clockCal: "⚙ 時計・音",
         heroH1: "【キングショット王城戦】課金額より「計算」で勝つ！実戦3大計算機",
         heroP: "スマホで王城戦をプレイしながら、スタンドに置いたタブレットで<strong>「①同時着弾・連撃」「②援軍の差し込み」「③加速ゼロの小分け治療」</strong>をリアルタイム運用できる計算機です。<br />本番が始まったら左上の <strong>「🎛 本番コックピット」</strong> を押すと、解説が隠れて<strong>攻撃・防衛の2画面計器＋音声カウントダウン</strong>に切り替わります。",
         heroCta: "🎛 3タブ画面（本番コックピット）を開く",
@@ -3012,6 +3037,11 @@
         copyPreviewEmpty: "時刻をセットすると、ここにチャット共有用テキストが表示されます",
         audioEnabledToastFmt: "🔊 音声ON：残り {pat} で鳴ります（鳴らない場合は消音スイッチOFF）",
         calCuePatLabel: "カウントダウン音声パターン",
+        calSoundTypeLabel: "カウントダウン音声タイプ（英語アナウンサー / 電子音）",
+        sndVoiceBeep: "声＋電子音",
+        sndVoiceOnly: "英語声のみ",
+        sndBeepOnly: "電子音のみ",
+        audioTestVoiceToast: "🗣 英語カウントテストを再生しました（3 → 2 → 1 → Zero!）",
         cuePatStd: "推奨",
         cuePatShort: "簡潔",
         cuePatLast5: "直前",
@@ -3188,6 +3218,11 @@
         baseTagPrefix: "Base",
         audioEnabledToastFmt: "🔊 Audio ON: Beeps at {pat} (check silent switch if muted)",
         calCuePatLabel: "Countdown Audio Pattern",
+        calSoundTypeLabel: "Countdown Sound Type (English Voice / Beep)",
+        sndVoiceBeep: "Voice+Beep",
+        sndVoiceOnly: "Voice Only",
+        sndBeepOnly: "Beep Only",
+        audioTestVoiceToast: "🗣 Playing English countdown test (3 → 2 → 1 → Zero!)",
         cuePatStd: "Rec",
         cuePatShort: "Short",
         cuePatLast5: "Last 5s",
@@ -3364,6 +3399,11 @@
         baseTagPrefix: "기준",
         audioEnabledToastFmt: "🔊 음성 ON: 남은 {pat}에 울립니다 (무음 스위치 확인)",
         calCuePatLabel: "카운트다운 음성 패턴",
+        calSoundTypeLabel: "카운트다운 소리 유형 (영어 아나운서 / 비프음)",
+        sndVoiceBeep: "음성+비프",
+        sndVoiceOnly: "영어 음성만",
+        sndBeepOnly: "비프음만",
+        audioTestVoiceToast: "🗣 영어 카운트다운 테스트 재생 (3 → 2 → 1 → Zero!)",
         cuePatStd: "추천",
         cuePatShort: "간결",
         cuePatLast5: "직전 5초",
@@ -3540,6 +3580,11 @@
         baseTagPrefix: "基準",
         audioEnabledToastFmt: "🔊 語音 ON：倒數 {pat} 時響鈴（請確認手機未靜音）",
         calCuePatLabel: "倒數語音模式",
+        calSoundTypeLabel: "倒數音效類型（英語播報 / 電子音）",
+        sndVoiceBeep: "語音+電子音",
+        sndVoiceOnly: "僅英語語音",
+        sndBeepOnly: "僅電子音",
+        audioTestVoiceToast: "🗣 已播放英語倒數測試（3 → 2 → 1 → Zero!）",
         cuePatStd: "推薦",
         cuePatShort: "精簡",
         cuePatLast5: "最後5秒",
@@ -3716,6 +3761,11 @@
         baseTagPrefix: "Baz",
         audioEnabledToastFmt: "🔊 Ses AÇIK: {pat} zamanında çalar (sessiz anahtarını kontrol edin)",
         calCuePatLabel: "Geri Sayım Ses Düzeni",
+        calSoundTypeLabel: "Geri Sayım Ses Tipi (İngilizce Ses / Bip)",
+        sndVoiceBeep: "Ses + Bip",
+        sndVoiceOnly: "Sadece Ses",
+        sndBeepOnly: "Sadece Bip",
+        audioTestVoiceToast: "🗣 İngilizce geri sayım testi çalındı (3 → 2 → 1 → Zero!)",
         cuePatStd: "Önerilen",
         cuePatShort: "Kısa",
         cuePatLast5: "Son 5sn",
@@ -3892,6 +3942,11 @@
         baseTagPrefix: "أساس",
         audioEnabledToastFmt: "🔊 الصوت مفعل: تنبيه عند {pat} (تحقق من وضع الصامت)",
         calCuePatLabel: "نمط صوت العد التنازلي",
+        calSoundTypeLabel: "نوع صوت العد التنازلي (صوت إنجليزي / نغمة)",
+        sndVoiceBeep: "صوت + نغمة",
+        sndVoiceOnly: "صوت فقط",
+        sndBeepOnly: "نغمة فقط",
+        audioTestVoiceToast: "🗣 تم تشغيل اختبار العد التنازلي (3 ← 2 ← 1 ← Zero!)",
         cuePatStd: "موصى به",
         cuePatShort: "مختصر",
         cuePatLast5: "آخر 5ث",
@@ -4214,6 +4269,7 @@
       globalOffsetMs: 0,
       audioLeadMs: 200,
       audioCuePattern: "10-5",
+      audioSoundType: "voice_beep",
       c1Target: "王城",
       c1RallySec: 300,
       c1BaseStartMs: null,
@@ -4295,8 +4351,48 @@
     let iosUnlockEl = null;
     let audioToastTimer = null;
     const SILENT_WAV_DATA_URI = "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
+    const VOICE_CLIP_MARKS = [10, 5, 4, 3, 2, 1, 0];
+    const voiceBuffers = new Map();
+    let voiceLoadPromise = null;
     const scheduledMarks = { atk: new Set(), def: new Set() };
     const lastPanePlayMs = { atk: 0, def: 0 };
+
+    function preloadVoiceClips() {
+      if (!audioCtx) return Promise.resolve();
+      if (voiceBuffers.size === VOICE_CLIP_MARKS.length) return Promise.resolve();
+      if (voiceLoadPromise) return voiceLoadPromise;
+      voiceLoadPromise = Promise.all(
+        VOICE_CLIP_MARKS.map(async mark => {
+          try {
+            const res = await fetch(`./assets/audio/${mark}.mp3`, { cache: "force-cache" });
+            if (!res.ok) return;
+            const arrBuf = await res.arrayBuffer();
+            const decoded = await audioCtx.decodeAudioData(arrBuf.slice(0));
+            voiceBuffers.set(mark, decoded);
+          } catch {}
+        })
+      ).finally(() => {
+        if (voiceBuffers.size < VOICE_CLIP_MARKS.length) voiceLoadPromise = null;
+      });
+      return voiceLoadPromise;
+    }
+
+    function playVoiceClip(markSec, when, gainVal = 1.0) {
+      if (!audioCtx || !masterComp) return false;
+      const buf = voiceBuffers.get(markSec);
+      if (!buf) return false;
+      if (audioCtx.state !== "running") {
+        try { audioCtx.resume(); } catch {}
+      }
+      const src = audioCtx.createBufferSource();
+      const gain = audioCtx.createGain();
+      src.buffer = buf;
+      gain.gain.setValueAtTime(gainVal, when);
+      src.connect(gain);
+      gain.connect(masterComp);
+      src.start(when);
+      return true;
+    }
 
     function showAudioToast(msg) {
       const el = document.getElementById("audio-toast");
@@ -4356,6 +4452,7 @@
 
       audioEnabled = true;
       updateAudioUI();
+      await preloadVoiceClips();
 
       // Play crisp 2-note confirmation chime after resume settles
       const t0 = audioCtx.currentTime + 0.03;
@@ -4456,35 +4553,43 @@
       if (pane === "def" && state.c2Muted) return;
 
       const when = audioCtx.currentTime + Math.max(0.005, delayFromNowMs / 1000);
+      const soundType = state.audioSoundType || "voice_beep";
+      let voicePlayed = false;
+      if (soundType === "voice_beep" || soundType === "voice") {
+        voicePlayed = playVoiceClip(markSec, when, markSec === 0 ? 1.15 : 0.95);
+      }
+      if (soundType === "voice" && voicePlayed) return;
+
+      const beepScale = (soundType === "voice_beep" && voicePlayed) ? 0.45 : 1.0;
       if (pane === "atk") {
-        // Low warm sine cues (ascending 5 -> 4 -> 3 -> 2 -> 1 -> GO)
+        // Low warm sine cues (ascending 5 -> 4 -> 3 -> 2 -> 1 -> Zero)
         if (markSec === 10) {
-          playTone("sine", 440, when, 0.065, 0.25);
-          playTone("sine", 523.3, when + 0.12, 0.065, 0.25);
-        } else if (markSec === 5) playTone("sine", 329.6, when, 0.07, 0.26);
-        else if (markSec === 4) playTone("sine", 349.2, when, 0.07, 0.28);
-        else if (markSec === 3) playTone("sine", 392.0, when, 0.075, 0.30);
-        else if (markSec === 2) playTone("sine", 440.0, when, 0.075, 0.30);
-        else if (markSec === 1) playTone("sine", 493.9, when, 0.075, 0.32);
+          playTone("sine", 440, when, 0.065, 0.25 * beepScale);
+          playTone("sine", 523.3, when + 0.12, 0.065, 0.25 * beepScale);
+        } else if (markSec === 5) playTone("sine", 329.6, when, 0.07, 0.26 * beepScale);
+        else if (markSec === 4) playTone("sine", 349.2, when, 0.07, 0.28 * beepScale);
+        else if (markSec === 3) playTone("sine", 392.0, when, 0.075, 0.30 * beepScale);
+        else if (markSec === 2) playTone("sine", 440.0, when, 0.075, 0.30 * beepScale);
+        else if (markSec === 1) playTone("sine", 493.9, when, 0.075, 0.32 * beepScale);
         else if (markSec === 0) {
-          playTone("sine", 587.3, when, 0.22, 0.40);
-          playTone("triangle", 880.0, when, 0.22, 0.14);
+          playTone("sine", 587.3, when, 0.22, 0.40 * beepScale);
+          playTone("triangle", 880.0, when, 0.22, 0.14 * beepScale);
         }
       } else {
-        // High crystal double-pip cues (ascending 5 -> 4 -> 3 -> 2 -> 1 -> GO)
+        // High crystal double-pip cues (ascending 5 -> 4 -> 3 -> 2 -> 1 -> Zero)
         if (markSec === 10) {
-          playTone("triangle", 880, when, 0.065, 0.25);
-          playTone("triangle", 1046.5, when + 0.12, 0.065, 0.25);
+          playTone("triangle", 880, when, 0.065, 0.25 * beepScale);
+          playTone("triangle", 1046.5, when + 0.12, 0.065, 0.25 * beepScale);
         } else if (markSec === 5 || markSec === 4 || markSec === 3 || markSec === 2 || markSec === 1) {
           const freqMap = { 5: 659.3, 4: 698.5, 3: 784.0, 2: 880.0, 1: 987.8 };
           const freq = freqMap[markSec];
-          playTone("triangle", freq, when, 0.065, 0.28);
-          playTone("triangle", freq * 1.12, when + 0.065, 0.065, 0.26);
+          playTone("triangle", freq, when, 0.065, 0.28 * beepScale);
+          playTone("triangle", freq * 1.12, when + 0.065, 0.065, 0.26 * beepScale);
         } else if (markSec === 0) {
-          playTone("triangle", 1318.5, when, 0.16, 0.40);
-          playTone("sine", 1975.5, when, 0.16, 0.20);
-          playTone("triangle", 1568.0, when + 0.11, 0.24, 0.42);
-          playTone("sine", 2349.3, when + 0.11, 0.24, 0.22);
+          playTone("triangle", 1318.5, when, 0.16, 0.40 * beepScale);
+          playTone("sine", 1975.5, when, 0.16, 0.20 * beepScale);
+          playTone("triangle", 1568.0, when + 0.11, 0.24, 0.42 * beepScale);
+          playTone("sine", 2349.3, when + 0.11, 0.24, 0.22 * beepScale);
         }
       }
     }
@@ -4500,16 +4605,30 @@
     document.getElementById("btn-audio-test-quick").addEventListener("click", async () => {
       if (!audioEnabled || !audioCtx || audioCtx.state !== "running") {
         await initAudio();
+      } else {
+        await preloadVoiceClips();
       }
       if (!audioCtx) return;
-      const t0 = audioCtx.currentTime + 0.04;
-      // Attack warm low chime
-      playTone("sine", 587.3, t0, 0.16, 0.36);
-      playTone("triangle", 880.0, t0, 0.16, 0.14);
-      // Defense crystal double-pip
-      playTone("triangle", 1318.5, t0 + 0.30, 0.12, 0.36);
-      playTone("triangle", 1568.0, t0 + 0.42, 0.18, 0.38);
-      showAudioToast(t("audioTestToast"));
+      const t0 = audioCtx.currentTime + 0.05;
+      const soundType = state.audioSoundType || "voice_beep";
+      if (soundType === "voice" || soundType === "voice_beep") {
+        [3, 2, 1, 0].forEach((mark, i) => {
+          const at = t0 + i * 0.65;
+          const ok = playVoiceClip(mark, at, mark === 0 ? 1.15 : 0.95);
+          if (soundType === "voice_beep" || !ok) {
+            playTone("sine", mark === 0 ? 587.3 : 392 + (3 - mark) * 50, at, mark === 0 ? 0.18 : 0.07, 0.16);
+          }
+        });
+        showAudioToast(t("audioTestVoiceToast"));
+      } else {
+        // Attack warm low chime
+        playTone("sine", 587.3, t0, 0.16, 0.36);
+        playTone("triangle", 880.0, t0, 0.16, 0.14);
+        // Defense crystal double-pip
+        playTone("triangle", 1318.5, t0 + 0.30, 0.12, 0.36);
+        playTone("triangle", 1568.0, t0 + 0.42, 0.18, 0.38);
+        showAudioToast(t("audioTestToast"));
+      }
     });
 
     document.getElementById("audio-resume-banner").addEventListener("click", () => {
@@ -4742,6 +4861,9 @@
       document.querySelectorAll(".lead-btn[data-lead]").forEach(b => {
         b.classList.toggle("active", Number(b.dataset.lead) === state.audioLeadMs);
       });
+      document.querySelectorAll(".sound-type-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.soundType === (state.audioSoundType || "voice_beep"));
+      });
       document.querySelectorAll(".cue-pat-btn").forEach(b => {
         b.classList.toggle("active", b.dataset.cuePat === (state.audioCuePattern || "10-5"));
       });
@@ -4777,6 +4899,20 @@
         clearAllMarks();
         saveState();
         updateClockCalUI();
+      });
+    });
+    document.querySelectorAll(".sound-type-btn").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        state.audioSoundType = btn.dataset.soundType || "voice_beep";
+        clearAllMarks();
+        saveState();
+        updateClockCalUI();
+        if (audioEnabled && audioCtx) {
+          await preloadVoiceClips();
+          const t0 = audioCtx.currentTime + 0.04;
+          if (state.audioSoundType !== "beep") playVoiceClip(0, t0, 1.0);
+          if (state.audioSoundType !== "voice") playTone("sine", 587.3, t0, 0.14, 0.24);
+        }
       });
     });
     document.querySelectorAll(".cue-pat-btn").forEach(btn => {
@@ -5405,7 +5541,7 @@
       return AUDIO_CUE_PATTERNS[state.audioCuePattern] || AUDIO_CUE_PATTERNS["10-5"];
     }
     function formatActiveCuePatternLabel() {
-      return getActiveCueMarks().map(m => (m === 0 ? "GO" : String(m))).join("・");
+      return getActiveCueMarks().map(m => String(m)).join("・");
     }
 
     function tickLoop() {
