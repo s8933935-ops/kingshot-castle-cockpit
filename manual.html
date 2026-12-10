@@ -21,6 +21,7 @@
       --muted: #a3aab8;
       --atk: #38bdf8;
       --def: #34d399;
+      --ref: #c084fc;
       --enemy: #fb7185;
       --warn: #fbbf24;
       --serif: "Cinzel", "Noto Serif JP", "Yu Mincho", "Hiragino Mincho ProN", serif;
@@ -124,6 +125,8 @@
 
     .card.atk { border-top-color: var(--atk); }
     .card.def { border-top-color: var(--def); }
+    .card.ref { border-top-color: var(--ref); }
+    .tip-box.purple { border-left-color: var(--ref); background: rgba(192, 132, 252, 0.12); }
     .card.heal { border-top-color: var(--warn); }
 
     h1, h2, h3 {
@@ -278,21 +281,22 @@
         スマホでゲーム本体を操作し、スタンドに置いたタブレット（またはPC）で本ツールをサブモニターとして使う「2画面運用」に特化した公式マニュアルです。
       </p>
       <nav class="toc">
-        <a href="#setup" data-i18n="toc1">1. 事前準備（2画面・音声・時計校正）</a>
+        <a href="#setup" data-i18n="toc1">1. 事前準備（4タブ・テーマ・音声・時計校正）</a>
         <a href="#atk" data-i18n="toc2">2. 攻撃：同時着弾・1秒差連撃の使い方</a>
         <a href="#def" data-i18n="toc3">3. 防衛：援軍差し込み（最大15名）の使い方</a>
-        <a href="#heal" data-i18n="toc4">4. 継戦：10秒設定「小分け治療」の使い方</a>
-        <a href="#faq" data-i18n="toc5">5. よくある質問・トラブル対策</a>
+        <a href="#ref" data-i18n="tocRef">4. 補充：敵連撃1発目直後の着弾逆算の使い方</a>
+        <a href="#heal" data-i18n="toc4">5. 継戦：10秒設定「小分け治療」の使い方</a>
+        <a href="#faq" data-i18n="toc5">6. よくある質問・トラブル対策</a>
       </nav>
     </section>
 
     <section class="card" id="setup">
       <h2 data-i18n="s1Title">1. 事前準備（本番前1分で完了）</h2>
       <ol>
-        <li data-i18n="s1Step1"><strong>「🎛 本番コックピット」をONにする：</strong> 横画面タブレットでは左に「攻撃」、右に「防衛」が1画面同時表示され、ヘッダーの<strong>「🏥 治療」</strong>ボタンからスクロールなしで小分け治療モーダルを開けます。縦画面では大型タブで切り替えられます。</li>
-        <li data-i18n="s1Step2"><strong>「🔇 音声タップ有効化」を押す：</strong> ブラウザの仕様上、最初に1回タップして音声を解放する必要があります。ONにすると確認チャイムが鳴ります。</li>
-        <li data-i18n="s1Step3"><strong>「🌙 点灯維持」をONにする：</strong> 5時間の王城戦中にタブレットが自動スリープするのを防ぎます。</li>
-        <li data-i18n="s1Step4"><strong>「時計校正」でゲーム内UTCと合わせる：</strong> 画面右上の巨大UTC時計とゲーム画面上部のUTC時計を見比べ、ズレがあれば <code>-1秒 / +1秒</code> で補正します。また、人間の反応遅延を吸収するため音声先読みは <strong>-200ms（推奨）</strong>、Bluetoothイヤホン使用時は <strong>-400ms</strong> を選び、ポップオーバー内の<strong>「🔊 攻撃音テスト」「🔊 防衛音テスト」</strong>で事前に音を聴き分けられます。</li>
+        <li data-i18n="s1Step1"><strong>4タブ本番コックピット＆3色テーマ：</strong> 初期状態で本番用の4タブ画面（⚔攻撃／🛡防衛／🔄補充／🏥治療）が開きます。横画面PC・タブレットでは左に「攻撃」、右に「防衛⇔補充」切替が同時表示され、ヘッダーの<strong>「🏥 治療」</strong>ボタンからモーダルを開けます。ヘッダー右上のテーマ切替から <strong>🌑ダーク／☀白背景／📜羊皮紙</strong> もお好みで選べます。</li>
+        <li data-i18n="s1Step2"><strong>「🔊 音テスト」で音声を解放＆事前チェック：</strong> ブラウザの仕様上、最初に1回タップして音声を解放する必要があります。ヘッダーの<strong>「🔊 音テスト」</strong>を押すと英語女性アナウンサーの <code>3 → 2 → 1 → Zero!</code> が再生され、スマホ・iPhoneでも確実に音が鳴る状態になります。</li>
+        <li data-i18n="s1Step3"><strong>「🌙 点灯維持」をONにする：</strong> 5時間の王城戦中にスマホやタブレットが自動スリープするのを防ぎます。</li>
+        <li data-i18n="s1Step4"><strong>「⚙ 時計・音」でUTC校正＆音声設定：</strong> 巨大UTC時計とゲーム画面上部のUTC時計を見比べ、ズレがあれば <code>-1秒 / +1秒</code> で補正します。同じポップオーバー内で<strong>音声タイプ（英語音声＋電子音／英語音声のみ／電子音のみ）</strong>、<strong>カウントダウンパターン（10・5・4・3・2・1・0 等）</strong>、および音声先読み（<strong>-200ms推奨</strong>／Bluetooth時は<strong>-400ms</strong>）を設定できます。</li>
       </ol>
 
       <h3 data-i18n="s1ColorTitle">周辺視野だけで分かるカウントダウン色ルール</h3>
@@ -307,9 +311,9 @@
     <section class="card atk" id="atk">
       <h2 data-i18n="s2Title">2. 攻撃：同時着弾・1秒差連撃の使い方</h2>
       <ol>
-        <li data-i18n="s2Step1"><strong>「⚙ 編成・設定」を開く：</strong> 攻撃目標（王城・各砲台）と集結時間（標準5分）を選び、集結主メンバーの「名前」「目標までの行軍時間（分・秒）」「着弾ズレ（同時なら0秒、2発目連撃なら1秒）」を入力します。</li>
-        <li data-i18n="s2Step2"><strong>自分の行をタップして「★自枠」にする：</strong> 自分の行が大きく表示されます。ペイン上部の「★自枠のみ鳴動」をONにすると、自分の番だけ低音チャイムで通知されます。</li>
-        <li data-i18n="s2Step3"><strong>時刻手入力 or ワンタップ開始：</strong> <code>1200</code> や <code>12:00:30</code>（コロンあり／なし両対応）を入力して「発進でセット」「着弾で逆算」を押せば、全員の時差発進時刻を事前に一発計算できます。画面下部のプレビュー枠にチャット共有テキストが即時表示され、タップでコピーも可能。「⏹ クリア」で即座に待機へ戻せます。</li>
+        <li data-i18n="s2Step1"><strong>「⚙ 編成・設定」を開く：</strong> 攻撃目標（王城・各砲台）と集結時間（標準5分）を選び、集結主メンバーの「名前」「目標までの行軍時間（分・秒）」「着弾ズレ（同時なら0秒、2発目連撃なら1秒）」を入力します。英雄アイコンの下に基準点との差（<code>50s</code> / <code>基準+12s</code>）が一覧表示されます。</li>
+        <li data-i18n="s2Step2"><strong>自分の行をタップして「★自枠」にする：</strong> 自分の行が大きく表示されます。ペイン上部の「★自枠のみ鳴動」をONにすると、自分の番だけ音声・チャイムで通知されます。</li>
+        <li data-i18n="s2Step3"><strong>時刻手入力 or ワンタップ開始＆コピペ：</strong> <code>1200</code> や <code>12:00:30</code>（コロン省略OK）を入力して<strong>「集結開始でセット」「着弾で逆算」</strong>を押すか、ワンタップ（<code>30秒後 / 60秒後 / 90秒後 / 次の00秒(30s+)</code>）で即セットできます。下部のプレビュー枠には<strong>「基準の集結開始時刻 ＋ 他の人は +●秒後」</strong>のシンプル形式で即時表示され、タップでコピーできます。</li>
       </ol>
       <div class="tip-box" data-i18n="s2Tip">
         <strong>💡 安全設計：</strong>「次の00秒 (30s+)」は残り30秒未満のときに自動的にその次の00秒へ飛ばすため、チャット共有前に開始してしまう事故を防ぎます。
@@ -322,16 +326,28 @@
         <li data-i18n="s3Step1"><strong>「⚙ 編成・敵登録」で事前登録：</strong> 偵察役（スポットマン）が調べた敵集結主の行軍時間（最大5名）と、味方防衛メンバー（最大15名）を登録します。</li>
         <li data-i18n="s3Step2"><strong>チャットから一括登録も可能：</strong> 同盟チャットで集めた行軍リストを下の形式で貼り付けて「一括取り込み」を押せば、15名を一瞬で登録できます。</li>
         <li data-i18n="s3Step3"><strong>本番は2タップ（2秒）で同期：</strong> 敵が5分集結を立てたら、①下の<strong>敵プリセットチップ</strong>をタップ → ②ゲーム画面の敵集結残り時間がちょうど <strong>4:30 / 4:00 / 3:30 / 3:00</strong> になった瞬間に<strong>同期ボタン</strong>を1タップ！</li>
-        <li data-i18n="s3Step4"><strong>出発時刻（何分何秒）と高音チャイムで出征：</strong> 同期した瞬間に各メンバーが<strong>「何分何秒（UTC）に出発するか」</strong>が大きく表示されます（右上の「🕒 時刻優先／⏱ 残り秒優先」で切替可能）。「★自枠」は最上部に大きく固定され、押し間違えても10秒間は「↩ 同期を戻す」、敵集結が解散した時は<strong>「⏹ クリア」</strong>で即リセットできます。</li>
+        <li data-i18n="s3Step4"><strong>発進時刻（何分何秒）と基準差で迷わず出征：</strong> 同期した瞬間に各メンバーが<strong>「何分何秒（UTC）に発進するか」</strong>が大きく表示され（右上の「🕒 時刻優先／⏱ 残り秒優先」で切替可能）、英雄アイコン下には基準差も表示されます（コピペ文面には含まれません）。「★自枠」は最上部に固定され、押し間違えても10秒間は「↩ 同期を戻す」、敵集結が解散した時は<strong>「⏹ クリア」</strong>で即リセットできます。</li>
       </ol>
       <div class="code-sample">防衛A 0:28<br />防衛B 0:35<br />防衛C 1分05秒</div>
       <div class="tip-box green" data-i18n="s3Tip">
-        <strong>🔊 耳で攻撃と聴き分け：</strong> 攻撃は「低音シングルピッ（ウォーム音）」、防衛は「高音ダブルピッ（クリスタル音）」に分離しているため、スマホ画面から目を離さずにどちらの合図か判別できます。7名以上登録するときは「★自枠のみ鳴動」がおすすめです。
+        <strong>🔊 耳で攻撃と聴き分け：</strong> 英語女性アナウンサー音声（10・5・4・3・2・1・Zero）に加え、電子音は攻撃＝低音ウォーム音、防衛・補充＝高音クリスタル音に分離しています。7名以上登録するときは「★自枠のみ鳴動」がおすすめです。
+      </div>
+    </section>
+
+    <section class="card ref" id="ref">
+      <h2 data-i18n="sRefTitle">4. 補充：敵連撃1発目直後の着弾逆算の使い方</h2>
+      <ol>
+        <li data-i18n="sRefStep1"><strong>敵1発目の着弾時刻を手入力（または1タップ取込）：</strong> 敵の連続集結に対して、1発目の着弾時刻（<code>1420</code> / <code>14:20:00</code> などコロン省略OK）を入力して<strong>「🎯 着弾で逆算」</strong>を押すだけ！防衛タブで同期済みなら<strong>「🛡 防衛の敵着弾を取込」</strong>、味方奪取直後の補充なら<strong>「⚔ 攻撃の着弾を取込」</strong>で1タップ反映もできます。</li>
+        <li data-i18n="sRefStep2"><strong>着弾オフセットを選ぶ（既定 +1秒）：</strong> 1発目の何秒後に補充を着弾させるかを <code>+0s(同時) / +1s(推奨) / +2s / +3s / +5s</code> からワンタップで選べます（防衛タブとは独立して保存）。</li>
+        <li data-i18n="sRefStep3"><strong>今回発進する補充要員だけON/OFF＆コピペ：</strong> 防衛タブとメンバー行軍時間を共有するため二重登録は不要です。下のチップで今回出さない人だけOFFにし、<strong>「📋 補充用コピー」</strong>（またはプレビュー枠タップ）で <code>【補充】</code> ヘッダー付きの発進指示をそのままチャットへ貼れます。</li>
+      </ol>
+      <div class="tip-box purple" data-i18n="sRefTip">
+        <strong>💡 防衛タブと分けた理由：</strong> 敵集結の残り時間タップ同期（防衛タブ）と、既知の着弾時刻からの事前逆算（補充タブ）を分離することで、戦闘のヤマ場で同期済みタイマーを誤タップで壊す事故を防ぎ、補充係への役割分担もしやすくなります。
       </div>
     </section>
 
     <section class="card heal" id="heal">
-      <h2 data-i18n="s4Title">4. 継戦：10秒カンタン初期設定「小分け治療」の使い方</h2>
+      <h2 data-i18n="s4Title">5. 継戦：10秒カンタン初期設定「小分け治療」の使い方</h2>
       <p data-i18n="s4Lead">バフや大使館レベルを調べる必要はありません。目安2,000〜3,000人のテスト治療1回だけで、加速ゼロの最適人数が一発で出ます。</p>
       <ol>
         <li data-i18n="s4Step1"><strong>テスト治療を出す：</strong> 病院で目安 <strong>2,000〜3,000人</strong>（30〜60分前後）を選び、「テストに出した人数」と「開始前の元の時間（分）」を入力して治療を開始します。</li>
@@ -341,9 +357,9 @@
     </section>
 
     <section class="card" id="faq">
-      <h2 data-i18n="s5Title">5. よくある質問・トラブル対策</h2>
+      <h2 data-i18n="s5Title">6. よくある質問・トラブル対策</h2>
       <ul>
-        <li data-i18n="faq1"><strong>Q. iPadで音が鳴らない / 途中で止まった：</strong> まずヘッダーの「音声タップ有効化」を押してください。Discordなど別アプリに切り替えて戻ったときに音声が止まった場合は、画面上部にオレンジの再開バナーが出るのでタップしてください。</li>
+        <li data-i18n="faq1"><strong>Q. スマホ/iPadで音が鳴らない / 途中で止まった：</strong> まずヘッダーの<strong>「🔊 音テスト」</strong>（または「音声タップ有効化」）を押してメディアチャンネルを解放してください。別アプリから戻った際も画面タップで自動復帰します（停止バナーが出た場合はタップしてください）。</li>
         <li data-i18n="faq2"><strong>Q. ブラウザを閉じたら入力が消えますか？：</strong> いいえ、すべての入力データは端末に自動保存されます。初期化したい場合は攻撃側の「⚙ 編成・設定」内にある「全データ初期化」を2回タップしてください。</li>
         <li data-i18n="faq3"><strong>Q. 点灯維持（スリープ防止）が使えないと出た：</strong> ファイルを直接開いた環境や省電力モードではOS制限で無効になる場合があります。その際はタブレット本体の「自動ロック：なし」を一時的に設定してください。</li>
       </ul>
@@ -369,39 +385,45 @@
         backBtn: "🎛 コックピットへ戻る",
         heroTitle: "キングショット王城戦 作戦コックピット 取扱説明書",
         heroLead: "スマホでゲーム本体を操作し、スタンドに置いたタブレット（またはPC）で本ツールをサブモニターとして使う「2画面運用」に特化した公式マニュアルです。",
-        toc1: "1. 事前準備（2画面・音声・時計校正）",
+        toc1: "1. 事前準備（4タブ・テーマ・音声・時計校正）",
         toc2: "2. 攻撃：同時着弾・1秒差連撃の使い方",
         toc3: "3. 防衛：援軍差し込み（最大15名）の使い方",
-        toc4: "4. 継戦：10秒設定「小分け治療」の使い方",
-        toc5: "5. よくある質問・トラブル対策",
+        tocRef: "4. 補充：敵連撃1発目直後の着弾逆算の使い方",
+        toc4: "5. 継戦：10秒設定「小分け治療」の使い方",
+        toc5: "6. よくある質問・トラブル対策",
         s1Title: "1. 事前準備（本番前1分で完了）",
-        s1Step1: "<strong>「🎛 本番コックピット」をONにする：</strong> 横画面タブレットでは左に「攻撃」、右に「防衛」が1画面同時表示され、ヘッダーの<strong>「🏥 治療」</strong>ボタンからスクロールなしで小分け治療モーダルを開けます。縦画面では大型タブで切り替えられます。",
-        s1Step2: "<strong>「🔇 音声タップ有効化」を押す：</strong> ブラウザの仕様上、最初に1回タップして音声を解放する必要があります。ONにすると確認チャイムが鳴ります。",
-        s1Step3: "<strong>「🌙 点灯維持」をONにする：</strong> 5時間の王城戦中にタブレットが自動スリープするのを防ぎます。",
-        s1Step4: "<strong>「時計校正」でゲーム内UTCと合わせる：</strong> 画面右上の巨大UTC時計とゲーム画面上部のUTC時計を見比べ、ズレがあれば -1秒 / +1秒 で補正します。音声先読みは -200ms（推奨）、Bluetoothイヤホン使用時は -400ms を選び、ポップオーバー内の<strong>「🔊 攻撃音テスト」「🔊 防衛音テスト」</strong>で事前に音を聴き分けられます。",
+        s1Step1: "<strong>4タブ本番コックピット＆3色テーマ：</strong> 初期状態で本番用の4タブ画面（⚔攻撃／🛡防衛／🔄補充／🏥治療）が開きます。横画面PC・タブレットでは左に「攻撃」、右に「防衛⇔補充」切替が同時表示され、ヘッダーの<strong>「🏥 治療」</strong>ボタンからモーダルを開けます。ヘッダー右上のテーマ切替から <strong>🌑ダーク／☀白背景／📜羊皮紙</strong> もお好みで選べます。",
+        s1Step2: "<strong>「🔊 音テスト」で音声を解放＆事前チェック：</strong> ブラウザの仕様上、最初に1回タップして音声を解放する必要があります。ヘッダーの<strong>「🔊 音テスト」</strong>を押すと英語女性アナウンサーの <code>3 → 2 → 1 → Zero!</code> が再生され、スマホ・iPhoneでも確実に音が鳴る状態になります。",
+        s1Step3: "<strong>「🌙 点灯維持」をONにする：</strong> 5時間の王城戦中にスマホやタブレットが自動スリープするのを防ぎます。",
+        s1Step4: "<strong>「⚙ 時計・音」でUTC校正＆音声設定：</strong> 巨大UTC時計とゲーム画面上部のUTC時計を見比べ、ズレがあれば <code>-1秒 / +1秒</code> で補正します。同じポップオーバー内で<strong>音声タイプ（英語音声＋電子音／英語音声のみ／電子音のみ）</strong>、<strong>カウントダウンパターン（10・5・4・3・2・1・0 等）</strong>、および音声先読み（<strong>-200ms推奨</strong>／Bluetooth時は<strong>-400ms</strong>）を設定できます。",
         s1ColorTitle: "周辺視野だけで分かるカウントダウン色ルール",
         lgWarn: "10秒〜4秒：黄枠（準備）",
         lgUrg: "3秒〜1秒：暗橙点灯（直前）",
         lgGo: "0秒：緑全面反転（GO!!）",
         lgPass: "通過後：減光",
         s2Title: "2. 攻撃：同時着弾・1秒差連撃の使い方",
-        s2Step1: "<strong>「⚙ 編成・設定」を開く：</strong> 攻撃目標（王城・各砲台）と集結時間（標準5分）を選び、集結主メンバーの名前・行軍時間（分・秒）・着弾ズレ（同時=0秒、連撃=+1秒）を入力します。",
-        s2Step2: "<strong>自分の行をタップして「★自枠」にする：</strong> 自分の行が大きく表示されます。「★自枠のみ鳴動」をONにすると、自分の番だけ低音チャイムで通知されます。",
-        s2Step3: "<strong>時刻手入力 or ワンタップ開始：</strong> <code>1200</code> や <code>12:00:30</code>（コロンあり／なし両対応）を入力して「発進でセット」「着弾で逆算」を押せば、全員の時差発進時刻を事前に一発計算できます。画面下部のプレビュー枠にチャット共有テキストが即時表示され、タップでコピーも可能。「⏹ クリア」で即座に待機へ戻せます。",
+        s2Step1: "<strong>「⚙ 編成・設定」を開く：</strong> 攻撃目標（王城・各砲台）と集結時間（標準5分）を選び、集結主メンバーの名前・行軍時間（分・秒）・着弾ズレ（同時=0秒、連撃=+1秒）を入力します。英雄アイコンの下に基準点との差（<code>50s</code> / <code>基準+12s</code>）が一覧表示されます。",
+        s2Step2: "<strong>自分の行をタップして「★自枠」にする：</strong> 自分の行が大きく表示されます。「★自枠のみ鳴動」をONにすると、自分の番だけ音声・チャイムで通知されます。",
+        s2Step3: "<strong>時刻手入力 or ワンタップ開始＆コピペ：</strong> <code>1200</code> や <code>12:00:30</code>（コロン省略OK）を入力して<strong>「集結開始でセット」「着弾で逆算」</strong>を押すか、ワンタップ（<code>30秒後 / 60秒後 / 90秒後 / 次の00秒(30s+)</code>）で即セットできます。下部のプレビュー枠には<strong>「基準の集結開始時刻 ＋ 他の人は +●秒後」</strong>のシンプル形式で即時表示され、タップでコピーできます。",
         s2Tip: "<strong>💡 安全設計：</strong>「次の00秒 (30s+)」は残り30秒未満のときに自動的にその次の00秒へ飛ばすため、チャット共有前に開始してしまう事故を防ぎます。",
         s3Title: "3. 防衛：援軍差し込み（最大15名）の使い方",
         s3Step1: "<strong>「⚙ 編成・敵登録」で事前登録：</strong> 偵察役（スポットマン）が調べた敵集結主の行軍時間（最大5名）と、味方防衛メンバー（最大15名）を登録します。",
         s3Step2: "<strong>チャットから一括登録も可能：</strong> 同盟チャットで集めた行軍リストを下の形式で貼り付けて「一括取り込み」を押せば、15名を一瞬で登録できます。",
         s3Step3: "<strong>本番は2タップ（2秒）で同期：</strong> 敵が5分集結を立てたら、①下の敵プリセットをタップ → ②ゲーム画面の敵集結残り時間がちょうど 4:30 / 4:00 / 3:30 / 3:00 になった瞬間に同期ボタンを1タップ！",
-        s3Step4: "<strong>出発時刻（何分何秒）と高音チャイムで出征：</strong> 同期した瞬間に各メンバーが<strong>「何分何秒（UTC）に出発するか」</strong>が大きく表示されます（右上の「🕒 時刻優先／⏱ 残り秒優先」で切替可能）。「★自枠」は最上部に大きく固定され、押し間違えても10秒間は「↩ 同期を戻す」、敵集結が解散した時は<strong>「⏹ クリア」</strong>で即リセットできます。",
-        s3Tip: "<strong>🔊 耳で攻撃と聴き分け：</strong> 攻撃は「低音シングルピッ（ウォーム音）」、防衛は「高音ダブルピッ（クリスタル音）」に分離しているため、スマホ画面から目を離さずにどちらの合図か判別できます。7名以上登録するときは「★自枠のみ鳴動」がおすすめです。",
-        s4Title: "4. 継戦：10秒カンタン初期設定「小分け治療」の使い方",
+        s3Step4: "<strong>発進時刻（何分何秒）と基準差で迷わず出征：</strong> 同期した瞬間に各メンバーが<strong>「何分何秒（UTC）に発進するか」</strong>が大きく表示され（右上の「🕒 時刻優先／⏱ 残り秒優先」で切替可能）、英雄アイコン下には基準差も表示されます（コピペ文面には含まれません）。「★自枠」は最上部に固定され、押し間違えても10秒間は「↩ 同期を戻す」、敵集結が解散した時は<strong>「⏹ クリア」</strong>で即リセットできます。",
+        s3Tip: "<strong>🔊 耳で攻撃と聴き分け：</strong> 英語女性アナウンサー音声（10・5・4・3・2・1・Zero）に加え、電子音は攻撃＝低音ウォーム音、防衛・補充＝高音クリスタル音に分離しています。7名以上登録するときは「★自枠のみ鳴動」がおすすめです。",
+        sRefTitle: "4. 補充：敵連撃1発目直後の着弾逆算の使い方",
+        sRefStep1: "<strong>敵1発目の着弾時刻を手入力（または1タップ取込）：</strong> 敵の連続集結に対して、1発目の着弾時刻（<code>1420</code> / <code>14:20:00</code> などコロン省略OK）を入力して<strong>「🎯 着弾で逆算」</strong>を押すだけ！防衛タブで同期済みなら<strong>「🛡 防衛の敵着弾を取込」</strong>、味方奪取直後の補充なら<strong>「⚔ 攻撃の着弾を取込」</strong>で1タップ反映もできます。",
+        sRefStep2: "<strong>着弾オフセットを選ぶ（既定 +1秒）：</strong> 1発目の何秒後に補充を着弾させるかを <code>+0s(同時) / +1s(推奨) / +2s / +3s / +5s</code> からワンタップで選べます（防衛タブとは独立して保存）。",
+        sRefStep3: "<strong>今回発進する補充要員だけON/OFF＆コピペ：</strong> 防衛タブとメンバー行軍時間を共有するため二重登録は不要です。下のチップで今回出さない人だけOFFにし、<strong>「📋 補充用コピー」</strong>（またはプレビュー枠タップ）で <code>【補充】</code> ヘッダー付きの発進指示をそのままチャットへ貼れます。",
+        sRefTip: "<strong>💡 防衛タブと分けた理由：</strong> 敵集結の残り時間タップ同期（防衛タブ）と、既知の着弾時刻からの事前逆算（補充タブ）を分離することで、戦闘のヤマ場で同期済みタイマーを誤タップで壊す事故を防ぎ、補充係への役割分担もしやすくなります。",
+        s4Title: "5. 継戦：10秒カンタン初期設定「小分け治療」の使い方",
         s4Lead: "バフや大使館レベルを調べる必要はありません。目安2,000〜3,000人のテスト治療1回だけで、加速ゼロの最適人数が一発で出ます。",
         s4Step1: "<strong>テスト治療を出す：</strong> 病院で目安 2,000〜3,000人（30〜60分前後）を選び、「出した人数」と「開始前の元の時間（分）」を入力して治療を開始します。",
         s4Step2: "<strong>援助の効き目を計測：</strong> 同盟援助が数回ついたタイミングで「援助後の残り時間（分）」と「ついた援助回数」を入れると、援助1人あたりの短縮秒数が自動逆算されます。",
         s4Step3: "<strong>キャンセルして小分け回復へ：</strong> 計測ができたらテスト治療をキャンセル（またはそのまま完了）し、算出された最適人数でポチポチ小分け回復を始めましょう！",
-        s5Title: "5. よくある質問・トラブル対策",
-        faq1: "<strong>Q. iPadで音が鳴らない / 途中で止まった：</strong> まずヘッダーの「音声タップ有効化」を押してください。別アプリから戻った際に止まった場合は、画面上部のオレンジ再開バナーをタップしてください。",
+        s5Title: "6. よくある質問・トラブル対策",
+        faq1: "<strong>Q. スマホ/iPadで音が鳴らない / 途中で止まった：</strong> まずヘッダーの<strong>「🔊 音テスト」</strong>（または「音声タップ有効化」）を押してメディアチャンネルを解放してください。別アプリから戻った際も画面タップで自動復帰します（停止バナーが出た場合はタップしてください）。",
         faq2: "<strong>Q. ブラウザを閉じたら入力が消えますか？：</strong> いいえ、すべて自動保存されます。初期化したい場合は攻撃側の「⚙ 編成・設定」内の「全データ初期化」を2回タップしてください。",
         faq3: "<strong>Q. 点灯維持が使えないと出た：</strong> ローカル直開きや省電力モードではOS制限で無効になる場合があります。その際はタブレット本体の自動ロックを一時的にオフにしてください。",
         gpTitle: "ゴリポンチャンネル（KingShot 攻略・データ検証）",
@@ -413,39 +435,45 @@
         backBtn: "🎛 Back to Cockpit",
         heroTitle: "KingShot Castle Battle Cockpit — Official User Manual",
         heroLead: "Designed for dual-screen warfare: play KingShot on your phone while keeping this tactical command board on your tablet or PC.",
-        toc1: "1. Pre-Battle Setup (Dual-Screen, Audio, UTC)",
+        toc1: "1. Pre-Battle Setup (4 Tabs, Themes, Voice & UTC)",
         toc2: "2. Attack: Synchronized & 1s-Chain Rallies",
         toc3: "3. Defense: Reinforce Sniping (Up to 15 Members)",
-        toc4: "4. Sustain: 10-Sec Calibrated Batch Healing",
-        toc5: "5. FAQ & Troubleshooting",
+        tocRef: "4. Refill: Post-1st-Hit Reverse Calculator",
+        toc4: "5. Sustain: 10-Sec Calibrated Batch Healing",
+        toc5: "6. FAQ & Troubleshooting",
         s1Title: "1. Pre-Battle Setup (Takes 1 Minute)",
-        s1Step1: "<strong>Toggle Cockpit Mode:</strong> On landscape tablets, Attack (left) and Defense (right) fit side by side on one screen, and the header <strong>'🏥 Heal'</strong> button opens batch healing in a modal without scrolling. Portrait screens switch to large tabs.",
-        s1Step2: "<strong>Tap to Enable Audio:</strong> Mobile browsers require one tap to unlock Web Audio. You will hear a confirmation chime once active.",
-        s1Step3: "<strong>Enable Keep Awake:</strong> Prevents your tablet screen from sleeping during the 5-hour Castle Battle.",
-        s1Step4: "<strong>Calibrate UTC & Test Audio:</strong> Match the giant UTC clock to the in-game UTC clock using -1s / +1s. Set Audio Lead Time to -200ms (recommended) or -400ms for Bluetooth headphones, and use <strong>'🔊 Test Attack'</strong> / <strong>'🔊 Test Defense'</strong> inside the Clock Calibration popover to verify both cues.",
+        s1Step1: "<strong>4-Tab Cockpit & 3 Color Themes:</strong> Opens directly in 4-tab Cockpit Mode (⚔ Attack / 🛡 Defense / 🔄 Refill / 🏥 Heal). On landscape PC/tablets, Attack (left) and Defense⇔Refill switcher (right) display side by side, with <strong>'🏥 Heal'</strong> in a modal. Switch between <strong>🌑 Dark / ☀ White / 📜 Parchment</strong> themes in the header.",
+        s1Step2: "<strong>Tap '🔊 Test Sound' to Unlock & Verify Audio:</strong> Mobile browsers require one tap to unlock Web Audio. Tapping <strong>'🔊 Test Sound'</strong> plays the English female announcer <code>3 → 2 → 1 → Zero!</code> and unlocks the iOS/mobile media channel reliably.",
+        s1Step3: "<strong>Enable Keep Awake:</strong> Prevents your phone or tablet screen from sleeping during the 5-hour Castle Battle.",
+        s1Step4: "<strong>UTC Calibration & Audio Settings ('⚙ Clock & Sound'):</strong> Match the giant UTC clock to the in-game UTC clock using <code>-1s / +1s</code>. Inside the same popover, select <strong>Sound Type (Voice + Beep / Voice Only / Beep Only)</strong>, <strong>Countdown Pattern (10·5·4·3·2·1·0, etc.)</strong>, and Audio Lead Time (<strong>-200ms</strong> recommended, <strong>-400ms</strong> for Bluetooth).",
         s1ColorTitle: "Peripheral Vision Countdown Color Guide",
         lgWarn: "10s–4s: Amber Border (Ready)",
         lgUrg: "3s–1s: Solid Burnt Orange",
         lgGo: "0s: Full Lime Flash (GO!!)",
         lgPass: "Passed: Dimmed",
         s2Title: "2. Attack: Synchronized & Chain Rallies",
-        s2Step1: "<strong>Open Setup (⚙):</strong> Select the target (Castle / Turrets), rally duration (5m default), and enter each rally leader's march time (min/sec) and arrival delay (0s = simultaneous, +1s = chain).",
-        s2Step2: "<strong>Tap Your Row for ★ My Slot:</strong> Highlights your countdown in extra-large digits. Toggle '★ My Slot Only' to hear low warm chimes only for your own launch.",
-        s2Step3: "<strong>Manual UTC Time or One-Tap Launch:</strong> Type a UTC time like <code>1200</code> or <code>12:00:30</code> (colons optional) and tap 'Set Launch' or 'Calc from Hit' to compute staggered launch times instantly. One-tap buttons ('Start in 20s / 30s / Next :00'), '📋 Copy for Chat', and <strong>'⏹ Clear'</strong> are also ready anytime.",
+        s2Step1: "<strong>Open Setup (⚙):</strong> Select the target (Castle / Turrets), rally duration (5m default), and enter each rally leader's march time (min/sec) and arrival delay (0s = simultaneous, +1s = chain). Base-offset tags (<code>50s</code> / <code>Base+12s</code>) appear under each hero icon.",
+        s2Step2: "<strong>Tap Your Row for ★ My Slot:</strong> Highlights your countdown in extra-large digits. Toggle '★ My Slot Only' to hear voice/chime cues only for your own rally.",
+        s2Step3: "<strong>Manual UTC Input or One-Tap Launch & Copy:</strong> Enter a UTC time like <code>1200</code> or <code>12:00:30</code> (colons optional) and tap <strong>'Set Rally Start'</strong> or <strong>'Calc from Hit'</strong>, or use one-tap buttons (<code>30s / 60s / 90s / Next :00 (30s+)</code>). The live preview outputs a clean <strong>Base Rally Start + '+Ns'</strong> schedule ready for 1-tap copy.",
         s2Tip: "<strong>💡 Safety Buffer:</strong> 'Next :00 (30s+)' skips to the following minute when less than 30s remain, preventing accidental launches before sharing.",
         s3Title: "3. Defense: Reinforce Sniping (Up to 15 Members)",
         s3Step1: "<strong>Pre-Register in Setup (⚙):</strong> Enter scouted enemy rally leaders (up to 5) and alliance defenders (up to 15).",
         s3Step2: "<strong>Bulk Paste Import:</strong> Paste march times collected from Discord/chat in the format below to import up to 15 defenders instantly.",
         s3Step3: "<strong>2-Tap Live Sync:</strong> When an enemy starts a 5m rally, (1) tap the enemy preset chip, then (2) tap the matching remaining-time button (4:30 / 4:00 / 3:30 / 3:00) the exact instant the in-game timer hits it.",
-        s3Step4: "<strong>Departure Clock Focus, Undo & Clear:</strong> Once synced, each member's exact departure clock time (<code>MM:SS</code> UTC) is highlighted prominently (toggle '🕒 Clock First' / '⏱ Countdown' anytime). ★ My Slot stays pinned on top, '↩ Undo' restores mistakes within 10s, and <strong>'⏹ Clear'</strong> resets immediately.",
-        s3Tip: "<strong>🔊 Audio Separation:</strong> Attack uses a low single-pip warm tone while Defense uses a high double-pip crystal tone—so you never have to take your eyes off your phone. With 7+ defenders, '★ My Slot Only' is recommended.",
-        s4Title: "4. Sustain: 10-Sec Calibrated Batch Healing",
+        s3Step4: "<strong>Departure Clock Focus, Undo & Clear:</strong> Once synced, each member's exact departure clock time (<code>MM:SS</code> UTC) is highlighted prominently (toggle '🕒 Clock First' / '⏱ Countdown' anytime) with base-offset tags under hero icons (excluded from copy text). ★ My Slot stays pinned on top, '↩ Undo' restores mistakes within 10s, and <strong>'⏹ Clear'</strong> resets immediately.",
+        s3Tip: "<strong>🔊 Voice & Tone Separation:</strong> Features recorded English female announcer countdown (10·5·4·3·2·1·Zero) plus distinct beeps (low warm tone for Attack, high crystal tone for Defense/Refill). With 7+ members, '★ My Slot Only' is recommended.",
+        sRefTitle: "4. Refill: Post-1st-Hit Reverse Calculator",
+        sRefStep1: "<strong>Enter 1st Enemy Hit Time (or 1-Tap Import):</strong> For enemy double/triple rallies, type the 1st hit UTC time (<code>1420</code> / <code>14:20:00</code>, colons optional) and tap <strong>'🎯 Calc from Hit'</strong>. You can also import directly with <strong>'🛡 Import Defense Hit'</strong> or <strong>'⚔ Import Attack Hit'</strong>.",
+        sRefStep2: "<strong>Choose Landing Offset (Default +1s):</strong> Pick how many seconds after the 1st hit refills should land (<code>+0s / +1s / +2s / +3s / +5s</code>), saved independently from Defense.",
+        sRefStep3: "<strong>Toggle Active Refill Members & Copy:</strong> Shares march times with Defense (no double entry). Tap member chips to toggle who launches this wave, then tap <strong>'📋 Copy Refill Plan'</strong> for a <code>[REFILL]</code>-tagged chat schedule with voice countdown.",
+        sRefTip: "<strong>💡 Why a Separate Tab?</strong> Keeping live enemy-timer syncing (Defense) separate from known-hit reverse calculation (Refill) prevents accidentally overwriting an active defense timer and lets a refill coordinator run this tab independently.",
+        s4Title: "5. Sustain: 10-Sec Calibrated Batch Healing",
         s4Lead: "No buff lookup needed. One quick test heal of ~2,000–3,000 troops calculates everything at once.",
         s4Step1: "<strong>Start 1 Test Heal:</strong> Select ~2,000–3,000 troops (30–60 min) in the Infirmary, enter the Troop Count and Original Time (min), and start healing.",
         s4Step2: "<strong>Measure Helps:</strong> Once a few alliance helps arrive, enter Remaining Time (min) and Helps Received to auto-calculate seconds saved per help.",
         s4Step3: "<strong>Cancel & Start Batch Healing:</strong> Once measured, cancel (or finish) the test heal and start tapping small batches at the calculated optimal troop count!",
-        s5Title: "5. FAQ & Troubleshooting",
-        faq1: "<strong>Q. No sound on iPad / audio stopped:</strong> Tap 'Enable Audio' in the top bar first. If switching apps (e.g., Discord) pauses audio, tap the orange resume banner at the top.",
+        s5Title: "6. FAQ & Troubleshooting",
+        faq1: "<strong>Q. No sound on iPhone/iPad / audio stopped:</strong> Tap <strong>'🔊 Test Sound'</strong> in the top bar first to unlock the media channel. Returning from another app auto-recovers on tap (or tap the orange resume banner if shown).",
         faq2: "<strong>Q. Will closing the browser erase my data?</strong> No, all inputs auto-save locally. To reset, open Attack Setup (⚙) and double-tap Reset All.",
         faq3: "<strong>Q. Keep Awake unavailable:</strong> Low-power mode or local file:// mode may restrict Wake Lock. Temporarily set tablet Auto-Lock to Never.",
         gpTitle: "Goripon Channel (KingShot Strategy & Data Analysis)",
@@ -457,39 +485,45 @@
         backBtn: "🎛 콕핏으로 돌아가기",
         heroTitle: "킹샷 왕성전 작전 콕핏 공식 사용설명서",
         heroLead: "스마트폰으로 게임을 플레이하고, 거치대의 태블릿(또는 PC)을 보조 모니터로 사용하는 '2화면 운용' 전용 매뉴얼입니다.",
-        toc1: "1. 사전 준비 (2화면・음성・UTC 교정)",
+        toc1: "1. 사전 준비 (4탭・테마・음성・UTC 교정)",
         toc2: "2. 공격: 동시 착탄 및 1초 연격 사용법",
         toc3: "3. 방어: 증원 끼워넣기 (최대 15명) 사용법",
-        toc4: "4. 치료: 10초 간단 설정 분할 치료 계산기",
-        toc5: "5. 자주 묻는 질문 및 문제 해결",
+        tocRef: "4. 보충: 적 연타 1타 직후 착탄 역산",
+        toc4: "5. 치료: 10초 간단 설정 분할 치료 계산기",
+        toc5: "6. 자주 묻는 질문 및 문제 해결",
         s1Title: "1. 사전 준비 (전투 전 1분 완료)",
-        s1Step1: "<strong>「🎛 실전 콕핏」 ON:</strong> 가로 태블릿에서는 왼쪽 '공격', 오른쪽 '방어'가 한 화면에 동시 표시되며, 상단 <strong>'🏥 치료'</strong> 버튼으로 스크롤 없이 분할 치료 모달을 바로 열 수 있습니다. 세로 화면은 대형 탭으로 자동 전환됩니다.",
-        s1Step2: "<strong>「🔇 음성 활성화」 탭:</strong> 브라우저 정책상 최초 1회 탭하여 소리를 켜야 합니다. 켜지면 확인음이 울립니다.",
-        s1Step3: "<strong>「🌙 화면 유지」 ON:</strong> 5시간 왕성전 동안 태블릿 화면이 꺼지지 않도록 유지합니다.",
-        s1Step4: "<strong>「시계 교정」으로 인게임 UTC 일치 및 음향 테스트:</strong> 우측 상단 UTC 시계와 게임 상단 UTC가 다르면 -1초/+1초로 보정하세요. 음성 선행 보정은 -200ms(권장), 블루투스는 -400ms를 선택하고 시계 교정 팝오버의 <strong>'🔊 공격음 테스트' / '🔊 방어음 테스트'</strong>로 소리를 미리 확인하세요.",
+        s1Step1: "<strong>4탭 실전 콕핏 & 3종 테마:</strong> 기본으로 4탭(⚔공격/🛡방어/🔄보충/🏥치료) 화면이 열립니다. 가로 태블릿·PC에서는 좌측 공격, 우측 방어⇔보충 전환이 동시에 표시되며, 상단에서 <strong>🌑다크/☀화이트/📜양피지</strong> 테마를 선택할 수 있습니다.",
+        s1Step2: "<strong>「🔊 음향 테스트」로 음성 활성화:</strong> 상단 <strong>'🔊 음향 테스트'</strong>를 탭하면 영어 여성 아나운서의 <code>3 → 2 → 1 → Zero!</code>가 재생되며 모바일/iOS 오디오가 확실히 활성화됩니다.",
+        s1Step3: "<strong>「🌙 화면 유지」 ON:</strong> 5시간 왕성전 동안 화면이 꺼지지 않도록 유지합니다.",
+        s1Step4: "<strong>「⚙ 시계·음향」에서 UTC 교정 & 음성 설정:</strong> 인게임 UTC와 -1초/+1초로 맞추고, <strong>음성 타입(영어 음성+전자음/음성만/전자음만)</strong>, <strong>카운트다운 패턴(10·5·4·3·2·1·0 등)</strong>, 선행 보정(-200ms 권장 / BT -400ms)을 설정하세요.",
         s1ColorTitle: "주변 시야로 즉시 파악하는 카운트다운 색상 규칙",
         lgWarn: "10~4초: 노랑 테두리 (준비)",
         lgUrg: "3~1초: 주황 점등 (직전)",
         lgGo: "0초: 라임 전체 반전 (GO!!)",
         lgPass: "경과 후: 어둡게 처리",
         s2Title: "2. 공격: 동시 착탄・1초 연격 사용법",
-        s2Step1: "<strong>「⚙ 편성・설정」 열기:</strong> 목표(왕성/포대)와 집결 시간(기본 5분)을 고르고 집결장의 이름・행군 시간(분/초)・착탄 간격(동시=0초, 연격=+1초)을 입력합니다.",
-        s2Step2: "<strong>내 줄을 탭하여 「★내 슬롯」 지정:</strong> 내 카운트다운이 크게 표시됩니다. '★내 슬롯만 알림'을 켜면 내 차례에만 저음 차임이 울립니다.",
-        s2Step3: "<strong>하단 버튼 1탭 시작・복사・초기화:</strong> '20초 후 / 30초 후 / 다음 00초(15s+)'를 누르면 즉시 카운트다운 시작. '📋 채팅 복사'로 연맹 채팅에 공유하고, 집결이 취소되면 <strong>'⏹ 초기화'</strong>로 즉시 멈추고 대기 상태로 돌릴 수 있습니다.",
-        s2Tip: "<strong>💡 안전 설계:</strong> '다음 00초(15s+)'는 남은 시간이 15초 미만이면 자동으로 다음 분 00초로 넘겨 공유 전 시작되는 사고를 막아줍니다.",
+        s2Step1: "<strong>「⚙ 편성・설정」 열기:</strong> 목표(왕성/포대)와 집결 시간(기본 5분)을 고르고 집결장의 이름・행군 시간(분/초)・착탄 간격(동시=0초, 연격=+1초)을 입력합니다. 영웅 아이콘 아래에 기준차(<code>50s</code> / <code>기준+12s</code>)가 표시됩니다.",
+        s2Step2: "<strong>내 줄을 탭하여 「★내 슬롯」 지정:</strong> 내 카운트다운이 크게 표시됩니다. '★내 슬롯만 알림'을 켜면 내 차례에만 알림이 울립니다.",
+        s2Step3: "<strong>UTC 직접 입력 또는 1탭 시작 & 복사:</strong> <code>1200</code> / <code>12:00:30</code>(콜론 생략 가능)을 입력해 <strong>'집결 시작으로 설정' / '착탄 역산'</strong>하거나 <code>30초/60초/90초/다음 00초(30s+)</code>로 바로 시작하세요. 미리보기에는 <strong>'기준 집결 시작 + N초 후'</strong> 형식으로 자동 표시됩니다.",
+        s2Tip: "<strong>💡 안전 설계:</strong> '다음 00초(30s+)'는 남은 시간이 30초 미만이면 자동으로 다음 분 00초로 넘겨 공유 전 시작되는 사고를 막아줍니다.",
         s3Title: "3. 방어: 증원 끼워넣기 (최대 15명) 사용법",
         s3Step1: "<strong>「⚙ 편성・적 등록」 사전 등록:</strong> 정찰병이 조사한 적 집결장(최대 5명)과 아군 방어 멤버(최대 15명)를 등록합니다.",
         s3Step2: "<strong>채팅 일괄 붙여넣기 지원:</strong> 아래 형식으로 붙여넣어 최대 15명을 한 번에 등록할 수 있습니다.",
         s3Step3: "<strong>실전 2탭(2초) 동기화:</strong> 적이 5분 집결을 열면 ①하단 적 프리셋 탭 → ②인게임 집결 남은 시간이 정확히 4:30 / 4:00 / 3:30 / 3:00일 때 동기화 버튼 1탭!",
-        s3Step4: "<strong>자동 정렬 HUD・되돌리기・초기화:</strong> ★내 슬롯은 상단에 크게 고정되고 나머지는 2열 컴팩트 목록(먼저 누를 순서)으로 정렬됩니다. 잘못 눌렀다면 10초 내 '↩ 되돌리기'로 복구하고, 적 집결이 취소되면 <strong>'⏹ 초기화'</strong>로 즉시 정지・리셋하세요.",
-        s3Tip: "<strong>🔊 청각 분리:</strong> 공격은 '저음 단일 핍(웜 톤)', 방어는 '고음 더블 핍(크리스탈 톤)'으로 구분되어 스마트폰 화면에서 눈을 떼지 않고도 구별할 수 있습니다.",
-        s4Title: "4. 치료: 10초 간단 설정 분할 치료 계산기",
+        s3Step4: "<strong>발진 시각 우선 표시・되돌리기・초기화:</strong> 동기화 즉시 각 멤버의 발진 시각(UTC)이 크게 표시되며('🕒 시각 우선/⏱ 남은 초' 전환 가능), 영웅 아이콘 아래 기준차가 표시됩니다(복사문 제외). 잘못 눌렀다면 10초 내 '↩ 되돌리기'로 복구하세요.",
+        s3Tip: "<strong>🔊 영어 음성 & 음색 분리:</strong> 영어 여성 아나운서 카운트다운과 함께 전자음은 공격=저음 웜 톤, 방어/보충=고음 크리스탈 톤으로 구분됩니다.",
+        sRefTitle: "4. 보충: 적 연타 1타 직후 착탄 역산 사용법",
+        sRefStep1: "<strong>적 1타 착탄 시각 입력(또는 1탭 가져오기):</strong> 적 연속 집결의 1타 착탄 시각(<code>1420</code> / <code>14:20:00</code>)을 입력해 <strong>'🎯 착탄 역산'</strong>을 누르세요. <strong>'🛡 방어 적 착탄 가져오기'</strong> / <strong>'⚔ 공격 착탄 가져오기'</strong>도 지원합니다.",
+        sRefStep2: "<strong>착탄 오프셋 선택(기본 +1초):</strong> 1타 후 몇 초 뒤에 보충이 착탄할지 <code>+0s / +1s / +2s / +3s / +5s</code> 중 1탭 선택.",
+        sRefStep3: "<strong>보충 인원 ON/OFF & 복사:</strong> 방어 탭과 행군 명단을 공유하며, 아래 칩에서 이번 인원만 켜고 <strong>'📋 보충용 복사'</strong>로 <code>【보충】</code> 지시문을 즉시 복사할 수 있습니다.",
+        sRefTip: "<strong>💡 탭 분리 이유:</strong> 실시간 적 타이머 동기화(방어)와 사전 착탄 역산(보충)을 분리해 실수로 동기화를 덮어쓰는 사고를 원천 차단합니다.",
+        s4Title: "5. 치료: 10초 간단 설정 분할 치료 계산기",
         s4Lead: "버프 조회 없이 약 2,000~3,000명 테스트 치료 1회만으로 가속 0원 최적 인원을 한 번에 계산합니다.",
         s4Step1: "<strong>테스트 치료 시작:</strong> 병원에서 약 2,000~3,000명(30~60분)을 선택하고 인원과 원래 시간(분)을 입력한 뒤 치료를 시작합니다.",
         s4Step2: "<strong>지원 효과 측정:</strong> 연맹 지원이 몇 번 붙었을 때 남은 시간(분)과 지원 횟수를 입력하면 1인당 단축 초가 자동 계산됩니다.",
         s4Step3: "<strong>취소 후 분할 치료 시작:</strong> 측정이 끝나면 테스트 치료를 취소(또는 완료)하고 계산된 최적 인원으로 소량 분할 치료를 시작하세요!",
-        s5Title: "5. 자주 묻는 질문 및 문제 해결",
-        faq1: "<strong>Q. iPad에서 소리가 안 나요:</strong> 상단 '음성 활성화'를 먼저 눌러주세요. 다른 앱 전환 후 멈춘 경우 상단 주황 배너를 탭하면 재개됩니다.",
+        s5Title: "6. 자주 묻는 질문 및 문제 해결",
+        faq1: "<strong>Q. 스마트폰/iPad에서 소리가 안 나요:</strong> 상단 <strong>'🔊 음향 테스트'</strong>를 먼저 눌러 미디어 채널을 열어주세요. 다른 앱에서 복귀 시 화면을 탭하면 자동 재개됩니다.",
         faq2: "<strong>Q. 브라우저를 닫으면 초기화되나요?</strong> 아니요, 자동 저장됩니다. 초기화는 공격 설정(⚙)의 '전체 초기화'를 2번 탭하세요.",
         faq3: "<strong>Q. 화면 유지가 안 돼요:</strong> 절전 모드나 로컬 파일 실행 시 OS 제한이 있을 수 있습니다. 태블릿 자동 잠금을 잠시 꺼주세요.",
         gpTitle: "고리폰 채널 (KingShot 공략・데이터 검증)",
@@ -501,39 +535,45 @@
         backBtn: "🎛 返回作戰駕駛艙",
         heroTitle: "KingShot 王城戰作戰駕駛艙 官方使用說明書",
         heroLead: "專為「手機玩遊戲本體 ＋ 平板（或電腦）當副螢幕監控」雙螢幕作戰設計的完整指南。",
-        toc1: "1. 戰前準備（雙螢幕・語音・UTC校準）",
+        toc1: "1. 戰前準備（4分頁・主題・語音・UTC校準）",
         toc2: "2. 進攻：同時集結・1秒連擊用法",
         toc3: "3. 防守：援軍插隊補兵（最多15人）用法",
-        toc4: "4. 治療：10秒快速校準「分批治療」計算機",
-        toc5: "5. 常見問題與疑難排解",
+        tocRef: "4. 補充：敵連擊第1擊後落地反推",
+        toc4: "5. 治療：10秒快速校準「分批治療」計算機",
+        toc5: "6. 常見問題與疑難排解",
         s1Title: "1. 戰前準備（1分鐘完成）",
-        s1Step1: "<strong>開啟「🎛 實戰駕駛艙」：</strong> 橫向平板會在一畫面同時顯示左「進攻」、右「防守」，並可點擊頂部<strong>「🏥 治療」</strong>按鈕免捲動直接開啟分批治療視窗；直向螢幕會自動切換為大型分頁。",
-        s1Step2: "<strong>點擊「🔇 點擊啟用語音」：</strong> 瀏覽器規定需先點擊一次解鎖音效，啟用後會播放確認提示音。",
-        s1Step3: "<strong>開啟「🌙 保持亮屏」：</strong> 防止5小時王城戰期間平板自動休眠。",
-        s1Step4: "<strong>校準遊戲內 UTC 時鐘與測試音效：</strong> 比對右上角 UTC 與遊戲畫面上方 UTC，若有誤差請用 -1秒/+1秒 調整。語音提前補償建議 -200ms，藍牙耳機選 -400ms，並可在時鐘校準彈窗內點擊<strong>「🔊 進攻音測試」/「🔊 防守音測試」</strong>預先試聽區分。",
+        s1Step1: "<strong>4分頁實戰駕駛艙＆3色主題：</strong> 預設開啟4分頁模式（⚔進攻／🛡防守／🔄補充／🏥治療）。橫向平板／電腦左側顯示進攻、右側切換防守⇔補充，並可在頂部選擇 <strong>🌑深色／☀白底／📜羊皮紙</strong> 主題。",
+        s1Step2: "<strong>點擊「🔊 音效測試」解鎖並試聽語音：</strong> 點擊頂部<strong>「🔊 音效測試」</strong>即可播放英文女聲 <code>3 → 2 → 1 → Zero!</code>，並可靠解鎖手機／iOS 媒體聲道。",
+        s1Step3: "<strong>開啟「🌙 保持亮屏」：</strong> 防止5小時王城戰期間裝置自動休眠。",
+        s1Step4: "<strong>於「⚙ 時鐘·音效」校準 UTC 與語音：</strong> 使用 <code>-1秒/+1秒</code> 對齊遊戲內 UTC，並可設定<strong>語音類型（英文語音+電子音／僅語音／僅電子音）</strong>、<strong>倒數模式（10·5·4·3·2·1·0 等）</strong>及提前補償（建議 -200ms／藍牙 -400ms）。",
         s1ColorTitle: "餘光即可判讀的倒數顏色規則",
         lgWarn: "10~4秒：黃框（準備）",
         lgUrg: "3~1秒：亮橘常亮（倒數）",
         lgGo: "0秒：全綠反白（GO!!）",
         lgPass: "已過：變暗淡出",
         s2Title: "2. 進攻：同時集結・1秒連擊用法",
-        s2Step1: "<strong>開啟「⚙ 編隊設定」：</strong> 選擇目標（王城/砲台）與集結時間（預設5分鐘），填入各車頭名稱、行軍時間（分/秒）與落地間隔（同時=0秒、連擊=+1秒）。",
-        s2Step2: "<strong>點擊自己的欄位設為「★我的欄位」：</strong> 倒數數字會放大顯示；開啟「★僅提醒我的欄位」即可只在輪到自己時播放低音提示。",
-        s2Step3: "<strong>一鍵開始、複製與清除：</strong> 按下「20秒後 / 30秒後 / 下個00秒(15s+)」立即開始倒數，並用「📋 複製聊天指令」貼到聯盟頻道；若集結取消，按<strong>「⏹ 清除」</strong>即可立即停止並重設回待機狀態。",
-        s2Tip: "<strong>💡 防呆設計：</strong>「下個00秒(15s+)」在距離整分不足15秒時會自動跳至下一個整分，避免還沒複製發群就開始。",
+        s2Step1: "<strong>開啟「⚙ 編隊設定」：</strong> 選擇目標與集結時間（預設5分鐘），填入車頭名稱、行軍時間與落地間隔。英雄頭像下方會顯示基準差（<code>50s</code> / <code>基準+12s</code>）。",
+        s2Step2: "<strong>點擊自己的欄位設為「★我的欄位」：</strong> 倒數數字會放大顯示；開啟「★僅提醒我的欄位」即可只在輪到自己時提醒。",
+        s2Step3: "<strong>UTC 手動輸入或一鍵開始＆複製：</strong> 輸入 <code>1200</code> / <code>12:00:30</code>（免冒號）點擊<strong>「以集結開始設定」／「落地反推」</strong>，或使用 <code>30秒/60秒/90秒/下個00秒(30s+)</code>。下方預覽會以<strong>「基準集結開始 ＋ +●秒後」</strong>簡潔格式即時呈現。",
+        s2Tip: "<strong>💡 防呆設計：</strong>「下個00秒(30s+)」在距離整分不足30秒時會自動跳至下一個整分，避免還沒複製發群就開始。",
         s3Title: "3. 防守：援軍插隊補兵（最多15人）用法",
         s3Step1: "<strong>於「⚙ 編隊・敵方登錄」預先登錄：</strong> 填入斥候測得的敵方車頭行軍時間（最多5名）與我方防守成員（最多15名）。",
         s3Step2: "<strong>支援聊天紀錄批次匯入：</strong> 依下方格式貼上名單，一鍵匯入最多15名防守成員。",
         s3Step3: "<strong>實戰2鍵（2秒）同步：</strong> 敵方開5分集結時，①點選下方敵方預設 → ②盯著遊戲內集結剩餘時間，剛好跳到 4:30 / 4:00 / 3:30 / 3:00 的瞬間點擊同步按鈕！",
-        s3Step4: "<strong>自動排序、復原與清除：</strong> ★我的欄位固定在最上方放大顯示，其餘成員以2欄緊湊清單依出兵順序排列。按錯可在10秒內按「↩ 復原同步」；若敵方撤軍取消，按<strong>「⏹ 清除」</strong>即可立即停止並歸零待機。",
-        s3Tip: "<strong>🔊 聽聲辨位：</strong> 進攻為「低音單響（溫暖音色）」，防守為「高音雙響（清脆晶音）」，雙眼緊盯手機也能立刻分辨。登錄7人以上建議開啟「★僅提醒我的欄位」。",
-        s4Title: "4. 治療：10秒快速校準「分批治療」計算機",
+        s3Step4: "<strong>出發時刻優先、基準差與復原：</strong> 同步後會醒目顯示各成員出發時刻（UTC，可切換「🕒 時刻優先／⏱ 剩餘秒」），頭像下方顯示基準差（不混入複製文）。按錯可在10秒內按「↩ 復原同步」。",
+        s3Tip: "<strong>🔊 語音與聽聲辨位：</strong> 內建英文女聲倒數（10·5·4·3·2·1·Zero），電子音分為進攻低音與防守／補充高音清脆晶音。",
+        sRefTitle: "4. 補充：敵連擊第1擊後落地反推用法",
+        sRefStep1: "<strong>輸入敵第1擊落地時間（或一鍵匯入）：</strong> 針對敵方連續集結，輸入第1擊落地時間（<code>1420</code> / <code>14:20:00</code>）按<strong>「🎯 落地反推」</strong>即可，也可一鍵按<strong>「🛡 匯入防守敵落地」</strong>或<strong>「⚔ 匯入攻擊落地」</strong>。",
+        sRefStep2: "<strong>選擇落地間隔（預設 +1秒）：</strong> 一鍵切換 <code>+0s / +1s / +2s / +3s / +5s</code>（與防守分頁獨立保存）。",
+        sRefStep3: "<strong>開關本次補充人員＆複製：</strong> 與防守共用行軍名單無需重複登錄；點擊下方標籤開關出兵人員，再點<strong>「📋 複製補充排程」</strong>即可貼出附 <code>【補充】</code> 標題的指令。",
+        sRefTip: "<strong>💡 為何獨立分頁？</strong> 將即時敵計時同步（防守）與已知落地反推（補充）分離，可避免激戰時誤觸覆蓋防守同步狀態。",
+        s4Title: "5. 治療：10秒快速校準「分批治療」計算機",
         s4Lead: "無須查詢加成，只需1次約 2,000～3,000 人的測試治療即可一次算出零加速最佳人數。",
         s4Step1: "<strong>發起測試治療：</strong> 在醫院拉選約 2,000～3,000人（30～60分），輸入人數與原時間（分）後開始治療。",
         s4Step2: "<strong>測量幫助效果：</strong> 收到幾次聯盟幫助後輸入剩餘時間（分）與幫助次數，系統會自動反推每人縮短秒數。",
         s4Step3: "<strong>取消並開始分批治療：</strong> 測完即可取消測試治療（或直接完成），改用算出的最佳人數開始點點分批秒治！",
-        s5Title: "5. 常見問題與疑難排解",
-        faq1: "<strong>Q. iPad 沒有聲音或中途停止：</strong> 請先點擊頂部「點擊啟用語音」。切換至 Discord 等 App 返回後若聲音暫停，點擊上方橘色恢復橫幅即可。",
+        s5Title: "6. 常見問題與疑難排解",
+        faq1: "<strong>Q. 手機／iPad 沒有聲音或中途停止：</strong> 請先點擊頂部<strong>「🔊 音效測試」</strong>解鎖聲道；切換 App 返回後點擊畫面即可自動恢復。",
         faq2: "<strong>Q. 關閉瀏覽器資料會消失嗎？</strong> 不會，所有設定皆自動保存在本機。如需重置請至進攻設定(⚙)連點兩次「全部初始化」。",
         faq3: "<strong>Q. 無法啟用保持亮屏：</strong> 省電模式或直接開啟本機檔案可能受系統限制，請暫時將平板自動鎖定設為永不。",
         gpTitle: "Goripon 頻道（KingShot 攻略・數據實測）",
@@ -545,39 +585,45 @@
         backBtn: "🎛 Kokpite Dön",
         heroTitle: "KingShot Kale Savaşı Kokpiti — Resmi Kullanım Kılavuzu",
         heroLead: "Çift ekranlı savaş için tasarlandı: telefonda KingShot oynarken tablet veya bilgisayarda bu taktik panoyu yardımcı ekran olarak kullanın.",
-        toc1: "1. Savaş Öncesi Hazırlık (Çift Ekran, Ses, UTC)",
+        toc1: "1. Savaş Öncesi Hazırlık (4 Sekme, Tema, Ses & UTC)",
         toc2: "2. Saldırı: Eşzamanlı & 1sn Zincir Ralli",
         toc3: "3. Savunma: Takviye Araya Girme (Maks 15)",
-        toc4: "4. İyileştirme: 10sn Kalibrasyonlu Toplu İyileştirme",
-        toc5: "5. SSS ve Sorun Giderme",
+        tocRef: "4. Takviye: 1. Vuruş Sonrası Ters Hesap",
+        toc4: "5. İyileştirme: 10sn Kalibrasyonlu Toplu İyileştirme",
+        toc5: "6. SSS ve Sorun Giderme",
         s1Title: "1. Savaş Öncesi Hazırlık (1 Dakika)",
-        s1Step1: "<strong>「🎛 Kokpit Modu」 Açın:</strong> Yatay tablette Saldırı (sol) ve Savunma (sağ) tek ekrana sığar; üstteki <strong>'🏥 İyileştirme'</strong> butonuyla kaydırmadan toplu iyileştirme penceresini açabilirsiniz. Dikey ekranda büyük sekmelere geçer.",
-        s1Step2: "<strong>「🔇 Sesi Aç」 Butonuna Basın:</strong> Mobil tarayıcılar ses için ilk dokunuşu gerektirir. Aktif olunca onay sesi çalar.",
-        s1Step3: "<strong>「🌙 Ekran Açık」 Özelliğini Açın:</strong> 5 saatlik Kale Savaşı boyunca tabletin uyku moduna geçmesini engeller.",
-        s1Step4: "<strong>UTC Kalibrasyonu & Ses Testi:</strong> Oyun içi UTC ile fark varsa -1sn / +1sn ile eşitleyin. Ses ön uyarısı için -200ms (önerilen) veya Bluetooth için -400ms seçin; Saat Kalibrasyonu açılır penceresindeki <strong>'🔊 Saldırı Sesi' / '🔊 Savunma Sesi'</strong> butonlarıyla iki tonu test edin.",
+        s1Step1: "<strong>4 Sekmeli Kokpit & 3 Tema:</strong> Varsayılan olarak 4 sekmeli (⚔Saldırı/🛡Savunma/🔄Takviye/🏥İyileştir) Kokpit açılır. Üst çubuktan <strong>🌑Koyu / ☀Beyaz / 📜Parşömen</strong> temasını seçebilirsiniz.",
+        s1Step2: "<strong>「🔊 Ses Testi」 ile Sesi Açın:</strong> Üstteki <strong>'🔊 Ses Testi'</strong> düğmesi İngilizce kadın spikerle <code>3 → 2 → 1 → Zero!</code> çalar ve iOS/mobil sesi güvenilir biçimde açar.",
+        s1Step3: "<strong>「🌙 Ekran Açık」 Özelliğini Açın:</strong> 5 saatlik Kale Savaşı boyunca ekranın kapanmasını engeller.",
+        s1Step4: "<strong>「⚙ Saat & Ses」 Ayarları:</strong> Oyun içi UTC ile -1sn / +1sn eşitleyin; <strong>Ses Türü (Ses+Bip / Yalnızca Ses / Yalnızca Bip)</strong>, <strong>Geri Sayım Düzeni (10·5·4·3·2·1·0 vb.)</strong> ve ön uyarıyı (-200ms / Bluetooth -400ms) seçin.",
         s1ColorTitle: "Çevresel Görüş Geri Sayım Renk Kuralları",
         lgWarn: "10sn–4sn: Sarı Çerçeve (Hazır)",
         lgUrg: "3sn–1sn: Koyu Turuncu (Sabit)",
         lgGo: "0sn: Tam Yeşil Flaş (GO!!)",
         lgPass: "Geçti: Soluk",
         s2Title: "2. Saldırı: Eşzamanlı & Zincir Ralli Kullanımı",
-        s2Step1: "<strong>「⚙ Kadro & Ayar」 Açın:</strong> Hedefi (Kale/Kule) ve ralli süresini (5dk) seçin; liderlerin yürüyüş sürelerini (dk/sn) ve vuruş gecikmesini (0=eşzamanlı, +1=zincir) girin.",
-        s2Step2: "<strong>Kendi Satırınıza Dokunup ★ Yapın:</strong> Kendi geri sayımınız büyür. '★ Sadece Benim Sıram' ile sadece kendi sıranızda düşük tonlu uyarı alırsınız.",
-        s2Step3: "<strong>Tek Dokunuşla Başlat, Kopyala & Temizle:</strong> '20sn / 30sn / Sonraki :00 (15s+)' ile başlatın ve '📋 Kopyala' ile ittifak sohbetine yapıştırın. Ralli iptal edilirse <strong>'⏹ Temizle'</strong> ile geri sayımı anında durdurup bekleme moduna sıfırlayın.",
-        s2Tip: "<strong>💡 Güvenlik Payı:</strong> 'Sonraki :00 (15s+)', 15 saniyeden az kaldıysa otomatik olarak bir sonraki dakikaya atlar.",
+        s2Step1: "<strong>「⚙ Kadro & Ayar」 Açın:</strong> Hedefi ve ralli süresini (5dk) seçip yürüyüş sürelerini ve gecikmeleri girin. Kahraman ikonları altında baz farkı (<code>50s</code> / <code>Baz+12s</code>) görünür.",
+        s2Step2: "<strong>Kendi Satırınıza Dokunup ★ Yapın:</strong> Kendi geri sayımınız büyür ve '★ Sadece Benim Sıram' ile yalnızca kendi sıranızda uyarı alırsınız.",
+        s2Step3: "<strong>Manuel UTC veya Tek Dokunuşla Başlat & Kopyala:</strong> <code>1200</code> / <code>12:00:30</code> girip <strong>'Ralli Başlangıcı' / 'Vuruştan Hesapla'</strong> ya da <code>30sn/60sn/90sn/Sonraki :00(30s+)</code> kullanın. Önizleme <strong>Baz Başlangıç + '+Nsn'</strong> formatında hazırdır.",
+        s2Tip: "<strong>💡 Güvenlik Payı:</strong> 'Sonraki :00 (30s+)', 30 saniyeden az kaldıysa otomatik olarak bir sonraki dakikaya atlar.",
         s3Title: "3. Savunma: Takviye Araya Girme (Maks 15 Kişi)",
-        s3Step1: "<strong>「⚙ Savunma & Düşman」 Ön Kayıt:</strong> Gözcülerin ölçtüğü düşman liderlerini (maks 5) ve savunma üyelerini (maks 15) ekleyin.",
+        s3Step1: "<strong>「⚙ Savunma & Düşman」 Ön Kayıt:</strong> Düşman liderlerini (maks 5) ve savunma üyelerini (maks 15) ekleyin.",
         s3Step2: "<strong>Sohbetten Toplu Ekleme:</strong> Aşağıdaki formatta yapıştırarak tek seferde 15 savunmacıyı kaydedebilirsiniz.",
         s3Step3: "<strong>Canlı Savaşta 2 Dokunuşla Senkron:</strong> Düşman 5dk ralli açtığında ①düşman liderini seçin → ②oyun içi kalan süre tam 4:30 / 4:00 / 3:30 / 3:00 olduğunda senkron butonuna basın!",
-        s3Step4: "<strong>Otomatik Sıralama, Geri Al & Temizle:</strong> ★ Kendi sıranız üstte sabit kalır, diğerleri çıkış sırasına göre 2 sütunda dizilir. Yanlış basarsanız 10sn içinde '↩ Geri Al' kullanın; ralli iptalinde <strong>'⏹ Temizle'</strong> ile geri sayımı hemen durdurup sıfırlayın.",
-        s3Tip: "<strong>🔊 Ses Ayrımı:</strong> Saldırı tekli düşük ton (warm), Savunma çift yüksek kristal ton kullanır; gözünüzü telefondan ayırmadan ayırt edebilirsiniz.",
-        s4Title: "4. İyileştirme: 10sn Kalibrasyonlu Toplu İyileştirme",
+        s3Step4: "<strong>Çıkış Saati Önceliği, Geri Al & Temizle:</strong> Senkron sonrası her üyenin kesin çıkış UTC saati öne çıkar; yanlış basarsanız 10sn içinde '↩ Geri Al' kullanın.",
+        s3Tip: "<strong>🔊 Ses & Ton Ayrımı:</strong> İngilizce spiker geri sayımına ek olarak Saldırı düşük sıcak ton, Savunma/Takviye yüksek kristal ton kullanır.",
+        sRefTitle: "4. Takviye: 1. Vuruş Sonrası Ters Hesap",
+        sRefStep1: "<strong>1. Düşman Vuruş Saatini Girin (veya İçe Aktarın):</strong> <code>1420</code> / <code>14:20:00</code> yazıp <strong>'🎯 Vuruştan Hesapla'</strong> deyin ya da <strong>'🛡 Savunmadan Al' / '⚔ Saldırıdan Al'</strong> ile tek dokunuşla çekin.",
+        sRefStep2: "<strong>Vuruş Farkını Seçin (Varsayılan +1sn):</strong> <code>+0s / +1s / +2s / +3s / +5s</code> arasından seçin.",
+        sRefStep3: "<strong>Üyeleri Aç/Kapa & Kopyala:</strong> Savunma listesini paylaşır; alttaki etiketlerden bu tur çıkacakları seçip <strong>'📋 Takviye Kopyala'</strong> ile <code>[TAKVİYE]</code> planını paylaşın.",
+        sRefTip: "<strong>💡 Neden Ayrı Sekme?</strong> Canlı savunma senkronunu bozmadan takviye saatlerini güvenle hazırlamanızı sağlar.",
+        s4Title: "5. İyileştirme: 10sn Kalibrasyonlu Toplu İyileştirme",
         s4Lead: "Buff aramaya gerek yok; yaklaşık 2.000–3.000 askerlik tek bir test iyileştirmesi her şeyi hesaplar.",
         s4Step1: "<strong>Test İyileştirmesi Başlat:</strong> Revirde yaklaşık 2.000–3.000 asker (30–60 dk) seçip sayı ve ilk süreyi (dk) girerek başlatın.",
         s4Step2: "<strong>Yardımları Ölç:</strong> Birkaç ittifak yardımı gelince kalan süreyi (dk) ve yardım sayısını girin.",
-        s4Step3: "<strong>İptal Edip Küçük Turlara Başla:</strong> Ölçüm bitince testi iptal edip (veya tamamlayıp) çıkan en iyi sayı ile küçük turlarla iyileştirmeye başlayın!",
-        s5Title: "5. SSS ve Sorun Giderme",
-        faq1: "<strong>S. iPad'de ses gelmiyor / durdu:</strong> Üstteki 'Sesi Aç' butonuna basın. Başka uygulamadan dönünce durursa üstteki turuncu çubuğa dokunun.",
+        s4Step3: "<strong>İptal Edip Küçük Turlara Başla:</strong> Ölçüm bitince testi iptal edip çıkan en iyi sayı ile küçük turlarla iyileştirmeye başlayın!",
+        s5Title: "6. SSS ve Sorun Giderme",
+        faq1: "<strong>S. Telefonda/iPad'de ses gelmiyor:</strong> Üstteki <strong>'🔊 Ses Testi'</strong> düğmesine dokunun. Başka uygulamadan dönünce ekrana dokunarak otomatik devam eder.",
         faq2: "<strong>S. Tarayıcı kapanınca veriler silinir mi?</strong> Hayır, otomatik kaydedilir. Sıfırlamak için Saldırı Ayarları (⚙) içindeki sıfırlama butonuna iki kez basın.",
         faq3: "<strong>S. Ekran Açık çalışmıyor:</strong> Güç tasarrufu modunda kısıtlanabilir; tablet ayarlarından Otomatik Kilit'i geçici olarak kapatın.",
         gpTitle: "Goripon Kanalı (KingShot Rehber & Veri Analizi)",
@@ -589,39 +635,45 @@
         backBtn: "🎛 العودة للوحة القيادة",
         heroTitle: "دليل الاستخدام الرسمي — لوحة قيادة حرب القلعة KingShot",
         heroLead: "دليل شامل لأسلوب الشاشتين: العب KingShot على هاتفك واستخدم هذه اللوحة التكتيكية على جهازك اللوحي أو الكمبيوتر.",
-        toc1: "1. التجهيز قبل المعركة (شاشتان، الصوت، UTC)",
+        toc1: "1. التجهيز قبل المعركة (4 تبويبات، الثيمات، الصوت، UTC)",
         toc2: "2. الهجوم: الحشد المتزامن والمتتالي (1ث)",
         toc3: "3. الدفاع: إدخال التعزيزات (حتى 15 لاعب)",
-        toc4: "4. العلاج: حاسبة العلاج بالدفعات (10 ثوانٍ)",
-        toc5: "5. الأسئلة الشائعة وحل المشاكل",
+        tocRef: "4. التعبئة: حساب عكسي بعد الضربة الأولى",
+        toc4: "5. العلاج: حاسبة العلاج بالدفعات (10 ثوانٍ)",
+        toc5: "6. الأسئلة الشائعة وحل المشاكل",
         s1Title: "1. التجهيز قبل المعركة (دقيقة واحدة)",
-        s1Step1: "<strong>فعّل 「🎛 وضع القيادة」:</strong> على الجهاز اللوحي بالوضع الأفقي يظهر الهجوم والدفاع معاً في شاشة واحدة، ويمكنك فتح نافذة العلاج السريع من زر <strong>「🏥 علاج」</strong> في الشريط العلوي دون تمرير. بالوضع العمودي يتحول إلى تبويبات كبيرة.",
-        s1Step2: "<strong>اضغط 「🔇 تفعيل الصوت」:</strong> تتطلب المتصفحات لمسة واحدة لتفعيل الصوت، وستسمع نغمة تأكيد.",
-        s1Step3: "<strong>فعّل 「🌙 إبقاء الشاشة」:</strong> يمنع انطفاء شاشة الجهاز اللوحي خلال 5 ساعات من حرب القلعة.",
-        s1Step4: "<strong>ضبط ساعة UTC واختبار الصوت:</strong> طابق الساعة مع ساعة اللعبة باستخدام -1ث / +1ث. يُنصح بتقديم الصوت -200ms (أو -400ms للبلوتوث)، واستخدم زرّي <strong>「🔊 صوت الهجوم」 / 「🔊 صوت الدفاع」</strong> داخل نافذة المعايرة لاختبار النغمتين.",
+        s1Step1: "<strong>وضع 4 تبويبات و3 ثيمات:</strong> يفتح مباشرة على 4 تبويبات (⚔الهجوم/🛡الدفاع/🔄التعبئة/🏥العلاج)، ويمكنك التبديل من الأعلى بين <strong>🌑داكن / ☀أبيض / 📜ورقي</strong>.",
+        s1Step2: "<strong>اضغط 「🔊 اختبار الصوت」 لتفعيل الصوت:</strong> يشغل العد التنازلي الصوتي الإنجليزي <code>3 → 2 → 1 → Zero!</code> ويفتح قناة الصوت على iPhone والهواتف بثبات.",
+        s1Step3: "<strong>فعّل 「🌙 إبقاء الشاشة」:</strong> يمنع انطفاء الشاشة خلال 5 ساعات من حرب القلعة.",
+        s1Step4: "<strong>「⚙ الساعة والصوت」 لمعايرة UTC والصوت:</strong> طابق UTC بـ -1ث/+1ث واختر <strong>نوع الصوت (صوت+نغمة/صوت فقط/نغمة فقط)</strong> و<strong>نمط العد (10·5·4·3·2·1·0)</strong> وتقديم الصوت (-200ms / للبلوتوث -400ms).",
         s1ColorTitle: "دليل ألوان العد التنازلي للرؤية المحيطية",
         lgWarn: "10–4ث: إطار أصفر (استعد)",
         lgUrg: "3–1ث: برتقالي ثابت (الآن)",
         lgGo: "0ث: وميض أخضر كامل (GO!!)",
         lgPass: "مضى: خافت",
         s2Title: "2. الهجوم: الحشد المتزامن والمتتالي",
-        s2Step1: "<strong>افتح 「⚙ الإعدادات」:</strong> اختر الهدف ومدة الحشد (5 دقائق) وأدخل وقت مسيرة كل قائد وفارق الوصول (0=متزامن، +1=متتالي).",
-        s2Step2: "<strong>اضغط على صفك لتمييزه بـ ★:</strong> يكبر العداد الخاص بك، ومع خيار '★ دوري فقط' تسمع النغمة المنخفضة لدورك فقط.",
-        s2Step3: "<strong>بدء ونسخ ومسح بلمسة واحدة:</strong> اضغط 'بعد 20ث / 30ث / الدقيقة التالية (15ث+)' ثم انسخ التوقيت لدردشة التحالف. عند إلغاء الحشد، اضغط <strong>「⏹ مسح」</strong> لإيقاف العداد وإعادته للاستعداد فوراً.",
-        s2Tip: "<strong>💡 هامش الأمان:</strong> خيار 'الدقيقة التالية (15ث+)' ينتقل تلقائياً للدقيقة التي تليها إذا تبقى أقل من 15 ثانية لتجنب البدء قبل المشاركة.",
+        s2Step1: "<strong>افتح 「⚙ الإعدادات」:</strong> اختر الهدف ومدة الحشد وأدخل وقت مسيرة كل قائد وفارق الوصول. يظهر الفارق عن المرجع أسفل أيقونة كل بطل.",
+        s2Step2: "<strong>اضغط على صفك لتمييزه بـ ★:</strong> يكبر العداد الخاص بك ومع خيار '★ دوري فقط' تسمع التنبيه لدورك فقط.",
+        s2Step3: "<strong>إدخال UTC يدوي أو بدء بلمسة واحدة:</strong> أدخل <code>1200</code> / <code>12:00:30</code> واضغط <strong>「ضبط بدء الحشد」 / 「حساب من الوصول」</strong> أو أزرار <code>30ث/60ث/90ث/الدقيقة التالية(30ث+)</code>، وتُنسخ الرسالة بتنسيق <strong>المرجع + الفارق بالثواني</strong>.",
+        s2Tip: "<strong>💡 هامش الأمان:</strong> خيار 'الدقيقة التالية (30ث+)' ينتقل تلقائياً للدقيقة التي تليها إذا تبقى أقل من 30 ثانية.",
         s3Title: "3. الدفاع: إدخال التعزيزات (حتى 15 لاعب)",
         s3Step1: "<strong>التسجيل المسبق في 「⚙ الدفاع والأعداء」:</strong> سجّل قادة حشد العدو المرصودين (حتى 5) والمدافعين (حتى 15).",
         s3Step2: "<strong>الاستيراد الجماعي من الدردشة:</strong> الصق القائمة بالتنسيق أدناه لإضافة حتى 15 لاعباً دفعة واحدة.",
-        s3Step3: "<strong>مزامنة فورية بلمستين (ثانيتين):</strong> عند فتح العدو لحشد 5 دقائق: ①اختر العدو من الأسفل → ②اضغط زر المزامنة (4:30 / 4:00 / 3:30 / 3:00) في نفس لحظة تطابق مؤقت اللعبة!",
-        s3Step4: "<strong>ترتيب تلقائي وتراجع ومسح:</strong> يبقى ★ صفك مثبتاً بالأعلى والبقية مرتبون حسب أولوية الإرسال في عمودين. أخطأت؟ استخدم '↩ تراجع' خلال 10 ثوانٍ، وعند إلغاء حشد العدو اضغط <strong>「⏹ مسح」</strong> لإيقاف العداد وإعادة ضبطه فوراً.",
-        s3Tip: "<strong>🔊 فصل النغمات:</strong> الهجوم بنغمة منخفضة مفردة (دافئة) والدفاع بنغمة عالية مزدوجة (كريستالية) لتمييزهما فوراً دون رفع عينيك عن الهاتف.",
-        s4Title: "4. العلاج: حاسبة العلاج بالدفعات (معايرة 10 ثوانٍ)",
+        s3Step3: "<strong>مزامنة فورية بلمستين (ثانيتين):</strong> عند فتح العدو لحشد 5 دقائق: ①اختر العدو → ②اضغط زر المزامنة (4:30 / 4:00 / 3:30 / 3:00) لحظة تطابق مؤقت اللعبة!",
+        s3Step4: "<strong>أولوية وقت الإرسال والتراجع:</strong> يظهر وقت الإرسال (UTC) لكل عضو بوضوح مع إمكانية '↩ تراجع' خلال 10 ثوانٍ.",
+        s3Tip: "<strong>🔊 العد الصوتي وفصل النغمات:</strong> يشمل عدّاً صوتياً إنجليزياً واضحاً مع نغمة منخفضة للهجوم ومرتفعة للدفاع والتعبئة.",
+        sRefTitle: "4. التعبئة: حساب عكسي بعد الضربة الأولى",
+        sRefStep1: "<strong>أدخل وقت وصول الضربة الأولى (أو استورد بلمسة):</strong> أدخل وقت الوصول مثل <code>1420</code> واضغط <strong>「🎯 حساب من الوصول」</strong>، أو استورد مباشرة من <strong>「🛡 استيراد من الدفاع」 / 「⚔ استيراد من الهجوم」</strong>.",
+        sRefStep2: "<strong>اختر فارق الوصول (الافتراضي +1ث):</strong> بدّل بلمسة واحدة بين <code>+0s / +1s / +2s / +3s / +5s</code>.",
+        sRefStep3: "<strong>تفعيل/تعطيل الأعضاء والنسخ:</strong> يشارك قائمة الدفاع دون تكرار؛ اختر المشاركين في هذه الموجة ثم اضغط <strong>「📋 نسخ جدول التعبئة」</strong>.",
+        sRefTip: "<strong>💡 لماذا تبويب مستقل؟</strong> يحمي مؤقت الدفاع المتزامن من المسح العرضي أثناء القتال ويسهّل تفويض مسؤول التعبئة.",
+        s4Title: "5. العلاج: حاسبة العلاج بالدفعات (معايرة 10 ثوانٍ)",
         s4Lead: "لا حاجة للبحث عن التعزيزات؛ تجربة علاج واحدة بنحو 2,000–3,000 جندي تحسب كل شيء دفعة واحدة.",
-        s4Step1: "<strong>ابدأ تجربة علاج واحدة:</strong> اختر نحو 2,000–3,000 جندي (30–60 دقيقة) وأدخل العدد والوقت الأصلي (دقيقة) ثم ابدأ العلاج.",
-        s4Step2: "<strong>قِس تأثير المساعدات:</strong> عند وصول عدة مساعدات أدخل الوقت المتبقي (دقيقة) وعدد المساعدات ليُحسب الاختصار تلقائياً.",
-        s4Step3: "<strong>ألغِ التجربة وابدأ الدفعات الصغيرة:</strong> بعد القياس ألغِ التجربة (أو أكملها) وابدأ العلاج بالدفعات الصغيرة بالعدد المثالي!",
-        s5Title: "5. الأسئلة الشائعة وحل المشاكل",
-        faq1: "<strong>س. لا يوجد صوت على iPad:</strong> اضغط 'تفعيل الصوت' بالأعلى أولاً. عند العودة من تطبيق آخر اضغط الشريط البرتقالي لاستئناف الصوت.",
+        s4Step1: "<strong>ابدأ تجربة علاج واحدة:</strong> اختر نحو 2,000–3,000 جندي (30–60 دقيقة) وأدخل العدد والوقت الأصلي ثم ابدأ العلاج.",
+        s4Step2: "<strong>قِس تأثير المساعدات:</strong> عند وصول عدة مساعدات أدخل الوقت المتبقي وعدد المساعدات ليُحسب الاختصار تلقائياً.",
+        s4Step3: "<strong>ألغِ التجربة وابدأ الدفعات الصغيرة:</strong> بعد القياس ألغِ التجربة وابدأ العلاج بالدفعات الصغيرة بالعدد المثالي!",
+        s5Title: "6. الأسئلة الشائعة وحل المشاكل",
+        faq1: "<strong>س. لا يوجد صوت على الهاتف/iPad:</strong> اضغط <strong>「🔊 اختبار الصوت」</strong> بالأعلى أولاً، وعند العودة من تطبيق آخر المس الشاشة لاستئناف الصوت تلقائياً.",
         faq2: "<strong>س. هل تُمسح البيانات عند الإغلاق؟</strong> لا، تُحفظ تلقائياً. لإعادة الضبط افتح إعدادات الهجوم (⚙) واضغط إعادة الضبط مرتين.",
         faq3: "<strong>س. ميزة إبقاء الشاشة غير متاحة:</strong> قد يمنعها وضع توفير الطاقة؛ عطل القفل التلقائي مؤقتاً من إعدادات الجهاز.",
         gpTitle: "قناة Goripon (شروحات وتحليلات KingShot)",
