@@ -1626,7 +1626,20 @@
       }
 
       body.cockpit-mode .goripon-banner {
-        display: none;
+        display: flex;
+        margin-top: 8px;
+        padding: 7px 14px;
+        gap: 10px;
+        opacity: 1;
+        flex-shrink: 0;
+      }
+      body.cockpit-mode .goripon-title {
+        font-size: 0.92rem;
+      }
+      body.cockpit-mode .yt-cta-btn {
+        min-height: 36px;
+        padding: 0 14px;
+        font-size: 0.8rem;
       }
 
       body.cockpit-mode #pane-heal {
@@ -2482,6 +2495,39 @@
       color: #ffffff;
       border-color: #047857;
     }
+
+    /* High-Contrast Goripon Channel Banner for White & Parchment Themes */
+    body[data-theme="white"] .goripon-banner {
+      background: linear-gradient(135deg, #ffffff 0%, #f8fafc 60%, #fef2f2 100%);
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #d97706;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+    }
+    body[data-theme="parchment"] .goripon-banner {
+      background: linear-gradient(135deg, #fffdf7 0%, #f5ebd6 60%, #fce8e6 100%);
+      border: 1px solid #c9b591;
+      border-left: 4px solid #b45309;
+      box-shadow: 0 4px 14px rgba(80, 55, 20, 0.1);
+    }
+    body[data-theme="white"] .goripon-title {
+      color: #0f172a;
+    }
+    body[data-theme="parchment"] .goripon-title {
+      color: #2c1e0f;
+    }
+    body[data-theme="white"] .goripon-desc {
+      color: #475569;
+    }
+    body[data-theme="parchment"] .goripon-desc {
+      color: #5c4630;
+    }
+    body[data-theme="white"] .yt-cta-btn,
+    body[data-theme="parchment"] .yt-cta-btn {
+      background: linear-gradient(180deg, #ef4444 0%, #dc2626 100%);
+      border-color: #b91c1c;
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(220, 38, 38, 0.28);
+    }
   </style>
 </head>
 <body>
@@ -2491,6 +2537,7 @@
       <img class="ks-logo-badge" src="./assets/logo_kingshot.jpg" alt="KingShot" />
       <button type="button" class="hdr-btn" id="btn-mode-toggle">🎛 本番コックピット</button>
       <button type="button" class="hdr-btn" id="btn-audio-toggle">🔇 音声タップ有効化</button>
+      <button type="button" class="hdr-btn" id="btn-audio-test-quick" data-i18n="audioTestQuick">🔊 音テスト</button>
       <button type="button" class="hdr-btn" id="btn-wakelock">🌙 点灯維持 OFF</button>
       <button type="button" class="hdr-btn heal-quick-btn" id="btn-heal-modal" data-i18n="btnHealQuick">🏥 治療</button>
       <a class="hdr-btn" href="./manual.html" id="btn-manual-link" style="text-decoration:none;">📖 説明書</a>
@@ -2956,6 +3003,8 @@
         copyPreviewLabel: "📋 チャット共有プレビュー（タップでコピー）",
         copyPreviewEmpty: "時刻をセットすると、ここにチャット共有用テキストが表示されます",
         audioEnabledToast: "🔊 音声ON：残り10秒・3・2・1・GOで鳴ります（鳴らない場合は端末の消音スイッチOFF）",
+        audioTestQuick: "🔊 音テスト",
+        audioTestToast: "🔊 テスト音を鳴らしました（攻撃音 → 防衛音）",
         atk30s: "30秒後に開始",
         atk60s: "60秒後に開始",
         atk90s: "90秒後に開始",
@@ -3126,6 +3175,8 @@
         themeParchment: "📜 Parchment",
         baseTagPrefix: "Base",
         audioEnabledToast: "🔊 Audio ON: Beeps at 10s, 3, 2, 1, GO (check silent switch if muted)",
+        audioTestQuick: "🔊 Test Sound",
+        audioTestToast: "🔊 Test chime played (Attack → Defense)",
         atk30s: "Start in 30s",
         atk60s: "Start in 60s",
         atk90s: "Start in 90s",
@@ -3296,6 +3347,8 @@
         themeParchment: "📜 양피지",
         baseTagPrefix: "기준",
         audioEnabledToast: "🔊 음성 ON: 남은 10초・3・2・1・GO에 울립니다 (무음 스위치 확인)",
+        audioTestQuick: "🔊 소리 테스트",
+        audioTestToast: "🔊 테스트 알림 재생 완료 (공격음 → 방어음)",
         atk30s: "30초 후 시작",
         atk60s: "60초 후 시작",
         atk90s: "90초 후 시작",
@@ -3466,6 +3519,8 @@
         themeParchment: "📜 羊皮紙",
         baseTagPrefix: "基準",
         audioEnabledToast: "🔊 語音 ON：倒數 10秒・3・2・1・GO 時響鈴（請確認手機未靜音）",
+        audioTestQuick: "🔊 測試音效",
+        audioTestToast: "🔊 已播放測試音效（攻擊音 → 防禦音）",
         atk30s: "30秒後開始",
         atk60s: "60秒後開始",
         atk90s: "90秒後開始",
@@ -3636,6 +3691,8 @@
         themeParchment: "📜 Parşömen",
         baseTagPrefix: "Baz",
         audioEnabledToast: "🔊 Ses AÇIK: 10sn, 3, 2, 1, GO'da çalar (sessiz anahtarını kontrol edin)",
+        audioTestQuick: "🔊 Ses Testi",
+        audioTestToast: "🔊 Test sesi çalındı (Saldırı → Savunma)",
         atk30s: "30sn Sonra",
         atk60s: "60sn Sonra",
         atk90s: "90sn Sonra",
@@ -3806,6 +3863,8 @@
         themeParchment: "📜 رق",
         baseTagPrefix: "أساس",
         audioEnabledToast: "🔊 الصوت مفعل: تنبيه عند 10ث و3 و2 و1 وGO (تحقق من وضع الصامت)",
+        audioTestQuick: "🔊 اختبار الصوت",
+        audioTestToast: "🔊 تم تشغيل نغمة الاختبار (هجوم ← دفاع)",
         atk30s: "بعد 30ث",
         atk60s: "بعد 60ث",
         atk90s: "بعد 90ث",
@@ -4400,6 +4459,21 @@
         audioEnabled = false;
         updateAudioUI();
       }
+    });
+
+    document.getElementById("btn-audio-test-quick").addEventListener("click", async () => {
+      if (!audioEnabled || !audioCtx || audioCtx.state !== "running") {
+        await initAudio();
+      }
+      if (!audioCtx) return;
+      const t0 = audioCtx.currentTime + 0.04;
+      // Attack warm low chime
+      playTone("sine", 587.3, t0, 0.16, 0.36);
+      playTone("triangle", 880.0, t0, 0.16, 0.14);
+      // Defense crystal double-pip
+      playTone("triangle", 1318.5, t0 + 0.30, 0.12, 0.36);
+      playTone("triangle", 1568.0, t0 + 0.42, 0.18, 0.38);
+      showAudioToast(t("audioTestToast"));
     });
 
     document.getElementById("audio-resume-banner").addEventListener("click", () => {
