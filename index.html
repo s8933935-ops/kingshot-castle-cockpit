@@ -1963,6 +1963,354 @@
         margin-bottom: 6px;
       }
     }
+
+    /* ============================================================
+       LIGHT THEMES: CLEAN WHITE & PARCHMENT (v5.3)
+       High-contrast daytime & medieval parchment palettes
+       ============================================================ */
+    body[data-theme="white"],
+    body[data-theme="parchment"] {
+      --text: #18202c;
+      --muted: #526075;
+      --border: #cbd5e1;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --gold: #a16207;
+      --gold-hi: #854d0e;
+      --gold-lo: #b45309;
+      --parchment: #1e293b;
+      --clock: #0f172a;
+      --atk: #0284c7;
+      --def: #059669;
+      --enemy: #dc2626;
+      --warn: #d97706;
+      background: #f1f5f9;
+      color: #18202c;
+    }
+
+    body[data-theme="parchment"] {
+      --text: #2c2114;
+      --muted: #6b5842;
+      --border: #d4c4a8;
+      --surface: #fbf6eb;
+      --surface-2: #f2e8d4;
+      --clock: #2c1e0f;
+      background:
+        radial-gradient(circle at 20% 0%, rgba(180, 130, 55, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 85% 15%, rgba(160, 82, 45, 0.08) 0%, transparent 42%),
+        #efe5d1;
+      color: #2c2114;
+    }
+
+    body[data-theme="white"] .sticky-header,
+    body[data-theme="parchment"] .sticky-header {
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 2px solid #cbd5e1;
+      box-shadow: 0 3px 14px rgba(15, 23, 42, 0.08);
+    }
+    body[data-theme="parchment"] .sticky-header {
+      background: rgba(248, 241, 227, 0.96);
+      border-bottom: 2px solid #c9b48d;
+    }
+
+    body[data-theme="white"] .giant-utc,
+    body[data-theme="parchment"] .giant-utc {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      color: #0f172a;
+      box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.08);
+      text-shadow: none;
+    }
+    body[data-theme="parchment"] .giant-utc {
+      background: #fdf9f0;
+      border-color: #c4ab7d;
+      color: #2c1e0f;
+    }
+    body[data-theme="white"] .utc-badge,
+    body[data-theme="parchment"] .utc-badge {
+      color: #92400e;
+      background: rgba(217, 119, 6, 0.12);
+      border-color: rgba(180, 83, 9, 0.35);
+    }
+
+    body[data-theme="white"] .hdr-btn,
+    body[data-theme="white"] .mini-toggle,
+    body[data-theme="white"] .local-nudge-btn,
+    body[data-theme="white"] .nudge-btn,
+    body[data-theme="white"] .sync-btn,
+    body[data-theme="white"] .preset-chip,
+    body[data-theme="parchment"] .hdr-btn,
+    body[data-theme="parchment"] .mini-toggle,
+    body[data-theme="parchment"] .local-nudge-btn,
+    body[data-theme="parchment"] .nudge-btn,
+    body[data-theme="parchment"] .sync-btn,
+    body[data-theme="parchment"] .preset-chip {
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+      border: 1px solid #cbd5e1;
+      color: #1e293b;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+    }
+    body[data-theme="parchment"] .hdr-btn,
+    body[data-theme="parchment"] .mini-toggle,
+    body[data-theme="parchment"] .local-nudge-btn,
+    body[data-theme="parchment"] .nudge-btn,
+    body[data-theme="parchment"] .sync-btn,
+    body[data-theme="parchment"] .preset-chip {
+      background: linear-gradient(180deg, #fffdf7 0%, #efe4cc 100%);
+      border-color: #c9b591;
+      color: #2c2114;
+    }
+    body[data-theme="white"] .hdr-btn.active-mode,
+    body[data-theme="parchment"] .hdr-btn.active-mode {
+      background: linear-gradient(180deg, #fef3c7 0%, #fde68a 100%);
+      border-color: #d97706;
+      color: #78350f;
+    }
+    body[data-theme="white"] .hdr-btn.active-on,
+    body[data-theme="white"] .mini-toggle.active,
+    body[data-theme="parchment"] .hdr-btn.active-on,
+    body[data-theme="parchment"] .mini-toggle.active {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #14532d;
+    }
+    body[data-theme="white"] .manual-set-btn,
+    body[data-theme="parchment"] .manual-set-btn {
+      background: #e0f2fe;
+      border-color: #0284c7;
+      color: #075985;
+    }
+    body[data-theme="white"] .manual-hit-btn,
+    body[data-theme="parchment"] .manual-hit-btn {
+      background: #fef3c7;
+      border-color: #d97706;
+      color: #92400e;
+    }
+    body[data-theme="white"] .preset-chip.selected,
+    body[data-theme="parchment"] .preset-chip.selected {
+      background: #fee2e2;
+      border-color: #dc2626;
+      color: #991b1b;
+    }
+    body[data-theme="white"] .preset-chip.selected *,
+    body[data-theme="parchment"] .preset-chip.selected * {
+      color: #991b1b !important;
+    }
+    body[data-theme="white"] .selected-enemy-tag,
+    body[data-theme="parchment"] .selected-enemy-tag {
+      background: #fee2e2;
+      border-color: #ef4444;
+      color: #991b1b;
+    }
+    body[data-theme="white"] .undo-btn,
+    body[data-theme="parchment"] .undo-btn {
+      background: #fef3c7;
+      border-color: #d97706;
+      color: #92400e;
+    }
+    body[data-theme="white"] .hud-strip.is-mine .cd-sub-rem,
+    body[data-theme="parchment"] .hud-strip.is-mine .cd-sub-rem {
+      color: #1e293b;
+    }
+    body[data-theme="white"] .copy-btn,
+    body[data-theme="parchment"] .copy-btn {
+      background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%);
+      border-color: #b45309;
+      color: #ffffff;
+    }
+
+    body[data-theme="white"] .hero,
+    body[data-theme="white"] .pane-section,
+    body[data-theme="white"] .modal-card,
+    body[data-theme="white"] .popover {
+      background: #ffffff;
+      border-color: #cbd5e1;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      color: #1e293b;
+    }
+    body[data-theme="parchment"] .hero,
+    body[data-theme="parchment"] .pane-section,
+    body[data-theme="parchment"] .modal-card,
+    body[data-theme="parchment"] .popover {
+      background: #fbf6eb;
+      border-color: #cfb992;
+      box-shadow: 0 4px 16px rgba(80, 55, 20, 0.08);
+      color: #2c2114;
+    }
+    body[data-theme="white"] .pane-title,
+    body[data-theme="parchment"] .pane-title,
+    body[data-theme="white"] .hero h1,
+    body[data-theme="parchment"] .hero h1 {
+      color: #1e293b;
+      text-shadow: none;
+    }
+    body[data-theme="parchment"] .pane-title,
+    body[data-theme="parchment"] .hero h1 {
+      color: #3b2610;
+    }
+    body[data-theme="white"] .prose-box,
+    body[data-theme="white"] .summary-tile,
+    body[data-theme="white"] .tactical-dock,
+    body[data-theme="white"] .heal-kpi-card,
+    body[data-theme="white"] .bulk-box {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+      color: #334155;
+    }
+    body[data-theme="parchment"] .prose-box,
+    body[data-theme="parchment"] .summary-tile,
+    body[data-theme="parchment"] .tactical-dock,
+    body[data-theme="parchment"] .heal-kpi-card,
+    body[data-theme="parchment"] .bulk-box {
+      background: #f3ead6;
+      border-color: #d2be9a;
+      color: #3d2e1c;
+    }
+    body[data-theme="white"] .pane-live-clock,
+    body[data-theme="parchment"] .pane-live-clock {
+      background: #fef9c3;
+      border-color: #eab308;
+      color: #713f12;
+    }
+    body[data-theme="parchment"] .pane-live-clock {
+      background: #f5e6c4;
+      border-color: #c49a45;
+      color: #4a3110;
+    }
+    body[data-theme="white"] .pane-clock-val,
+    body[data-theme="parchment"] .pane-clock-val {
+      color: #0f172a;
+    }
+
+    body[data-theme="white"] .summary-val.atk-c,
+    body[data-theme="parchment"] .summary-val.atk-c { color: #0369a1; }
+    body[data-theme="white"] .summary-val.def-c,
+    body[data-theme="parchment"] .summary-val.def-c { color: #047857; }
+    body[data-theme="white"] .summary-val.enemy-c,
+    body[data-theme="parchment"] .summary-val.enemy-c { color: #b91c1c; }
+
+    body[data-theme="white"] .hud-strip,
+    body[data-theme="parchment"] .hud-strip {
+      background: #ffffff;
+      border-color: #cbd5e1;
+      color: #0f172a;
+    }
+    body[data-theme="parchment"] .hud-strip {
+      background: #fffdf7;
+      border-color: #d6c4a3;
+    }
+    body[data-theme="white"] .atk-pane .hud-strip.is-mine,
+    body[data-theme="parchment"] .atk-pane .hud-strip.is-mine {
+      background: #e0f2fe;
+      border-color: #0284c7;
+    }
+    body[data-theme="white"] .def-pane .hud-strip.is-mine,
+    body[data-theme="parchment"] .def-pane .hud-strip.is-mine {
+      background: #dcfce7;
+      border-color: #16a34a;
+    }
+    body[data-theme="white"] .hud-strip.st-warn,
+    body[data-theme="parchment"] .hud-strip.st-warn {
+      background: #fef9c3;
+      border-color: #d97706;
+    }
+    body[data-theme="white"] .hud-strip.st-urgent,
+    body[data-theme="parchment"] .hud-strip.st-urgent {
+      background: #fee2e2;
+      border-color: #dc2626;
+    }
+    body[data-theme="white"] .hud-strip.st-go,
+    body[data-theme="parchment"] .hud-strip.st-go {
+      background: #bbf7d0;
+      border-color: #15803d;
+    }
+    body[data-theme="white"] .hud-name,
+    body[data-theme="parchment"] .hud-name { color: #0f172a; }
+    body[data-theme="white"] .hud-sub,
+    body[data-theme="parchment"] .hud-sub { color: #475569; }
+    body[data-theme="white"] .hud-cd,
+    body[data-theme="parchment"] .hud-cd { color: #1e293b; }
+    body[data-theme="white"] .cd-hh,
+    body[data-theme="parchment"] .cd-hh { color: #64748b; }
+    body[data-theme="white"] .cd-ms,
+    body[data-theme="parchment"] .cd-ms { color: #0f172a; }
+    body[data-theme="white"] .atk-pane .hud-strip.is-mine .cd-ms,
+    body[data-theme="parchment"] .atk-pane .hud-strip.is-mine .cd-ms { color: #0369a1; }
+    body[data-theme="white"] .def-pane .hud-strip.is-mine .cd-ms,
+    body[data-theme="parchment"] .def-pane .hud-strip.is-mine .cd-ms { color: #047857; }
+    body[data-theme="white"] .hud-strip.st-warn .cd-ms,
+    body[data-theme="parchment"] .hud-strip.st-warn .cd-ms,
+    body[data-theme="white"] .hud-strip.st-warn .cd-sub-rem,
+    body[data-theme="parchment"] .hud-strip.st-warn .cd-sub-rem { color: #b45309; }
+    body[data-theme="white"] .hud-strip.st-urgent .cd-ms,
+    body[data-theme="parchment"] .hud-strip.st-urgent .cd-ms,
+    body[data-theme="white"] .hud-strip.st-urgent .cd-sub-rem,
+    body[data-theme="parchment"] .hud-strip.st-urgent .cd-sub-rem { color: #b91c1c; }
+    body[data-theme="white"] .hud-strip.st-go .cd-ms,
+    body[data-theme="parchment"] .hud-strip.st-go .cd-ms,
+    body[data-theme="white"] .hud-strip.st-go .cd-sub-rem,
+    body[data-theme="parchment"] .hud-strip.st-go .cd-sub-rem { color: #15803d; }
+    body[data-theme="white"] .cd-sub-rem,
+    body[data-theme="parchment"] .cd-sub-rem { color: #475569; }
+
+    body[data-theme="white"] .manual-time-input,
+    body[data-theme="white"] .copy-preview-box,
+    body[data-theme="white"] input,
+    body[data-theme="white"] select,
+    body[data-theme="white"] textarea {
+      background: #ffffff;
+      border-color: #94a3b8;
+      color: #0f172a;
+    }
+    body[data-theme="parchment"] .manual-time-input,
+    body[data-theme="parchment"] .copy-preview-box,
+    body[data-theme="parchment"] input,
+    body[data-theme="parchment"] select,
+    body[data-theme="parchment"] textarea {
+      background: #fffdf8;
+      border-color: #bfa67e;
+      color: #2c2114;
+    }
+    body[data-theme="white"] .copy-preview-box.is-empty,
+    body[data-theme="parchment"] .copy-preview-box.is-empty {
+      color: #64748b;
+    }
+    body[data-theme="white"] .manual-time-err,
+    body[data-theme="parchment"] .manual-time-err {
+      color: #b91c1c;
+    }
+
+    body[data-theme="white"] .p-tab,
+    body[data-theme="parchment"] .p-tab {
+      background: #e2e8f0;
+      border-color: #cbd5e1;
+      color: #334155;
+    }
+    body[data-theme="parchment"] .p-tab {
+      background: #e9dcc2;
+      border-color: #cbb68e;
+      color: #4a3720;
+    }
+    body[data-theme="white"] .p-tab.active,
+    body[data-theme="parchment"] .p-tab.active {
+      background: #ffffff;
+      border-color: #0284c7;
+      color: #0369a1;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.1);
+    }
+    body[data-theme="white"] .tab-badge,
+    body[data-theme="parchment"] .tab-badge {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+    body[data-theme="white"] .heal-kpi-val,
+    body[data-theme="parchment"] .heal-kpi-val {
+      color: #92400e;
+    }
+    body[data-theme="white"] #c1-target-label,
+    body[data-theme="parchment"] #c1-target-label {
+      color: #0369a1 !important;
+    }
   </style>
 </head>
 <body>
@@ -1975,6 +2323,11 @@
       <button type="button" class="hdr-btn" id="btn-wakelock">🌙 点灯維持 OFF</button>
       <button type="button" class="hdr-btn heal-quick-btn" id="btn-heal-modal" data-i18n="btnHealQuick">🏥 治療</button>
       <a class="hdr-btn" href="./manual.html" id="btn-manual-link" style="text-decoration:none;">📖 説明書</a>
+      <select class="hdr-btn" id="theme-select" aria-label="Theme" style="padding:0 8px;">
+        <option value="dark" data-i18n="themeDark">🌑 ダーク</option>
+        <option value="white" data-i18n="themeWhite">☀ 白背景</option>
+        <option value="parchment" data-i18n="themeParchment">📜 羊皮紙</option>
+      </select>
       <select class="hdr-btn" id="lang-select" aria-label="Language" style="padding:0 8px;">
         <option value="ja">🌐 JA</option>
         <option value="en">🌐 EN</option>
@@ -2042,7 +2395,7 @@
         本番が始まったら左上の <strong>「🎛 本番コックピット」</strong> を押すと、解説が隠れて<strong>攻撃・防衛の2画面計器＋音声カウントダウン</strong>に切り替わります。
       </p>
       <div class="hero-cta-row">
-        <button type="button" class="cta-primary" id="hero-enter-cockpit" data-i18n="heroCta">🎛 本番コックピットモードを開く</button>
+        <button type="button" class="cta-primary" id="hero-enter-cockpit" data-i18n="heroCta">🎛 3タブ画面（本番コックピット）を開く</button>
         <a class="hdr-btn" href="./manual.html" style="min-height:48px; text-decoration:none;" data-i18n="heroManual">📖 取扱説明書を読む</a>
         <span style="font-size:0.82rem; color:var(--def); font-weight:700;" data-i18n="heroSub">✓ ミリ秒精度同期 / ✓ 音声カウントダウン / ✓ 自動保存</span>
       </div>
@@ -2406,7 +2759,10 @@
         clockCal: "時計校正",
         heroH1: "【キングショット王城戦】課金額より「計算」で勝つ！実戦3大計算機",
         heroP: "スマホで王城戦をプレイしながら、スタンドに置いたタブレットで<strong>「①同時着弾・連撃」「②援軍の差し込み」「③加速ゼロの小分け治療」</strong>をリアルタイム運用できる計算機です。<br />本番が始まったら左上の <strong>「🎛 本番コックピット」</strong> を押すと、解説が隠れて<strong>攻撃・防衛の2画面計器＋音声カウントダウン</strong>に切り替わります。",
-        heroCta: "🎛 本番コックピットモードを開く",
+        heroCta: "🎛 3タブ画面（本番コックピット）を開く",
+        themeDark: "🌑 ダーク",
+        themeWhite: "☀ 白背景",
+        themeParchment: "📜 羊皮紙",
         heroManual: "📖 取扱説明書を読む",
         heroSub: "✓ ミリ秒精度同期 / ✓ 音声カウントダウン / ✓ 自動保存",
         atkTitle: "攻撃：同時着弾・1秒差連撃",
@@ -2591,6 +2947,9 @@
         lblNowUtc: "🕒 Current Time (UTC)",
         copyPreviewLabel: "📋 Chat Share Preview (Tap to Copy)",
         copyPreviewEmpty: "Set a time to preview the shareable chat text here",
+        themeDark: "🌑 Dark",
+        themeWhite: "☀ White",
+        themeParchment: "📜 Parchment",
         atk30s: "Start in 30s",
         atk60s: "Start in 60s",
         atk90s: "Start in 90s",
@@ -2756,6 +3115,9 @@
         lblNowUtc: "🕒 현재 시각 (UTC)",
         copyPreviewLabel: "📋 채팅 공유 미리보기 (탭하여 복사)",
         copyPreviewEmpty: "시각을 설정하면 여기에 채팅 공유용 텍스트가 표시됩니다",
+        themeDark: "🌑 다크",
+        themeWhite: "☀ 화이트",
+        themeParchment: "📜 양피지",
         atk30s: "30초 후 시작",
         atk60s: "60초 후 시작",
         atk90s: "90초 후 시작",
@@ -2921,6 +3283,9 @@
         lblNowUtc: "🕒 目前時間 (UTC)",
         copyPreviewLabel: "📋 聊天分享預覽（點擊即可複製）",
         copyPreviewEmpty: "設定時間後，這裡會即時顯示可分享的聊天內容",
+        themeDark: "🌑 深色",
+        themeWhite: "☀ 亮白",
+        themeParchment: "📜 羊皮紙",
         atk30s: "30秒後開始",
         atk60s: "60秒後開始",
         atk90s: "90秒後開始",
@@ -3086,6 +3451,9 @@
         lblNowUtc: "🕒 Güncel Saat (UTC)",
         copyPreviewLabel: "📋 Sohbet Paylaşım Önizlemesi (Kopyalamak için dokun)",
         copyPreviewEmpty: "Sohbet metnini görmek için bir saat ayarlayın",
+        themeDark: "🌑 Koyu",
+        themeWhite: "☀ Beyaz",
+        themeParchment: "📜 Parşömen",
         atk30s: "30sn Sonra",
         atk60s: "60sn Sonra",
         atk90s: "90sn Sonra",
@@ -3251,6 +3619,9 @@
         lblNowUtc: "🕒 الوقت الحالي (UTC)",
         copyPreviewLabel: "📋 معاينة نص الدردشة (اضغط للنسخ)",
         copyPreviewEmpty: "اضبط الوقت لعرض نص المشاركة هنا فورًا",
+        themeDark: "🌑 داكن",
+        themeWhite: "☀ أبيض",
+        themeParchment: "📜 رق",
         atk30s: "بعد 30ث",
         atk60s: "بعد 60ث",
         atk90s: "بعد 90ث",
@@ -3428,6 +3799,7 @@
         if (I18N[currentLang][k]) el.placeholder = I18N[currentLang][k];
       });
       if (typeof applyModeUI === "function") applyModeUI();
+      if (typeof applyThemeUI === "function") applyThemeUI();
       if (typeof updateAudioUI === "function") updateAudioUI();
       if (typeof updateWakeLockUI === "function") updateWakeLockUI();
       if (typeof updateClockCalUI === "function") updateClockCalUI();
@@ -3560,7 +3932,8 @@
 
     // ===== Default State =====
     const DEFAULT_STATE = {
-      cockpitMode: false,
+      cockpitMode: true,
+      theme: "dark",
       activePortraitTab: "atk",
       hudDisplayMode: "time",
       globalOffsetMs: 0,
@@ -4152,6 +4525,28 @@
       renderAttackHUD();
       tickLoop();
     }
+
+    function applyThemeUI() {
+      const valid = ["dark", "white", "parchment"].includes(state.theme) ? state.theme : "dark";
+      state.theme = valid;
+      document.body.dataset.theme = valid;
+      const sel = document.getElementById("theme-select");
+      if (sel) {
+        sel.value = valid;
+        const optDark = sel.querySelector('option[value="dark"]');
+        const optWhite = sel.querySelector('option[value="white"]');
+        const optParch = sel.querySelector('option[value="parchment"]');
+        if (optDark) optDark.textContent = t("themeDark");
+        if (optWhite) optWhite.textContent = t("themeWhite");
+        if (optParch) optParch.textContent = t("themeParchment");
+      }
+    }
+
+    document.getElementById("theme-select").addEventListener("change", e => {
+      state.theme = e.target.value;
+      saveState();
+      applyThemeUI();
+    });
 
     function updateDispModeButtons() {
       const isTime = state.hudDisplayMode !== "cd";
