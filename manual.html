@@ -309,10 +309,10 @@
       <ol>
         <li data-i18n="s2Step1"><strong>「⚙ 編成・設定」を開く：</strong> 攻撃目標（王城・各砲台）と集結時間（標準5分）を選び、集結主メンバーの「名前」「目標までの行軍時間（分・秒）」「着弾ズレ（同時なら0秒、2発目連撃なら1秒）」を入力します。</li>
         <li data-i18n="s2Step2"><strong>自分の行をタップして「★自枠」にする：</strong> 自分の行が大きく表示されます。ペイン上部の「★自枠のみ鳴動」をONにすると、自分の番だけ低音チャイムで通知されます。</li>
-        <li data-i18n="s2Step3"><strong>下部の開始ボタンを1タップ：</strong> 「20秒後に開始」「30秒後に開始」「次の00秒 (15s+)」のいずれかを押すと即カウントダウン開始。「📋 チャット用コピー」で全員のUTC開始時刻を同盟チャットへ貼れ、集結を中止した時は<strong>「⏹ クリア」</strong>で即座に待機状態へリセットできます。</li>
+        <li data-i18n="s2Step3"><strong>時刻手入力 or ワンタップ開始：</strong> <code>1200</code> や <code>12:00:30</code>（コロンあり／なし両対応）を入力して「発信でセット」「着弾で逆算」を押せば、全員の時差発信時刻を事前に一発計算できます。画面下部のプレビュー枠にチャット共有テキストが即時表示され、タップでコピーも可能。「⏹ クリア」で即座に待機へ戻せます。</li>
       </ol>
       <div class="tip-box" data-i18n="s2Tip">
-        <strong>💡 安全設計：</strong>「次の00秒 (15s+)」は残り15秒未満のときに自動的にその次の00秒へ飛ばすため、チャット共有前に開始してしまう事故を防ぎます。
+        <strong>💡 安全設計：</strong>「次の00秒 (30s+)」は残り30秒未満のときに自動的にその次の00秒へ飛ばすため、チャット共有前に開始してしまう事故を防ぎます。
       </div>
     </section>
 
@@ -322,7 +322,7 @@
         <li data-i18n="s3Step1"><strong>「⚙ 編成・敵登録」で事前登録：</strong> 偵察役（スポットマン）が調べた敵集結主の行軍時間（最大5名）と、味方防衛メンバー（最大15名）を登録します。</li>
         <li data-i18n="s3Step2"><strong>チャットから一括登録も可能：</strong> 同盟チャットで集めた行軍リストを下の形式で貼り付けて「一括取り込み」を押せば、15名を一瞬で登録できます。</li>
         <li data-i18n="s3Step3"><strong>本番は2タップ（2秒）で同期：</strong> 敵が5分集結を立てたら、①下の<strong>敵プリセットチップ</strong>をタップ → ②ゲーム画面の敵集結残り時間がちょうど <strong>4:30 / 4:00 / 3:30 / 3:00</strong> になった瞬間に<strong>同期ボタン</strong>を1タップ！</li>
-        <li data-i18n="s3Step4"><strong>カウントダウンと高音チャイムで出征：</strong> 「★自枠」は最上部に大きく固定され、残りメンバーは2列コンパクト表示（押す順に自動ソート）になります。押し間違えても10秒間は「↩ 同期を戻す」で即復旧でき、敵集結が解散した時は<strong>「⏹ クリア」</strong>で即座にカウントダウンを停止・リセットできます。</li>
+        <li data-i18n="s3Step4"><strong>出発時刻（何分何秒）と高音チャイムで出征：</strong> 同期した瞬間に各メンバーが<strong>「何分何秒（UTC）に出発するか」</strong>が大きく表示されます（右上の「🕒 時刻優先／⏱ 残り秒優先」で切替可能）。「★自枠」は最上部に大きく固定され、押し間違えても10秒間は「↩ 同期を戻す」、敵集結が解散した時は<strong>「⏹ クリア」</strong>で即リセットできます。</li>
       </ol>
       <div class="code-sample">防衛A 0:28<br />防衛B 0:35<br />防衛C 1分05秒</div>
       <div class="tip-box green" data-i18n="s3Tip">
@@ -387,13 +387,13 @@
         s2Title: "2. 攻撃：同時着弾・1秒差連撃の使い方",
         s2Step1: "<strong>「⚙ 編成・設定」を開く：</strong> 攻撃目標（王城・各砲台）と集結時間（標準5分）を選び、集結主メンバーの名前・行軍時間（分・秒）・着弾ズレ（同時=0秒、連撃=+1秒）を入力します。",
         s2Step2: "<strong>自分の行をタップして「★自枠」にする：</strong> 自分の行が大きく表示されます。「★自枠のみ鳴動」をONにすると、自分の番だけ低音チャイムで通知されます。",
-        s2Step3: "<strong>下部の開始ボタンを1タップ：</strong> 「20秒後に開始」「30秒後に開始」「次の00秒 (15s+)」のいずれかを押すと即カウントダウン開始。「📋 チャット用コピー」で全員のUTC開始時刻を共有でき、集結を中止した時は<strong>「⏹ クリア」</strong>で即座に待機状態へリセットできます。",
-        s2Tip: "<strong>💡 安全設計：</strong>「次の00秒 (15s+)」は残り15秒未満のときに自動的にその次の00秒へ飛ばすため、チャット共有前に開始してしまう事故を防ぎます。",
+        s2Step3: "<strong>時刻手入力 or ワンタップ開始：</strong> <code>1200</code> や <code>12:00:30</code>（コロンあり／なし両対応）を入力して「発信でセット」「着弾で逆算」を押せば、全員の時差発信時刻を事前に一発計算できます。画面下部のプレビュー枠にチャット共有テキストが即時表示され、タップでコピーも可能。「⏹ クリア」で即座に待機へ戻せます。",
+        s2Tip: "<strong>💡 安全設計：</strong>「次の00秒 (30s+)」は残り30秒未満のときに自動的にその次の00秒へ飛ばすため、チャット共有前に開始してしまう事故を防ぎます。",
         s3Title: "3. 防衛：援軍差し込み（最大15名）の使い方",
         s3Step1: "<strong>「⚙ 編成・敵登録」で事前登録：</strong> 偵察役（スポットマン）が調べた敵集結主の行軍時間（最大5名）と、味方防衛メンバー（最大15名）を登録します。",
         s3Step2: "<strong>チャットから一括登録も可能：</strong> 同盟チャットで集めた行軍リストを下の形式で貼り付けて「一括取り込み」を押せば、15名を一瞬で登録できます。",
         s3Step3: "<strong>本番は2タップ（2秒）で同期：</strong> 敵が5分集結を立てたら、①下の敵プリセットをタップ → ②ゲーム画面の敵集結残り時間がちょうど 4:30 / 4:00 / 3:30 / 3:00 になった瞬間に同期ボタンを1タップ！",
-        s3Step4: "<strong>カウントダウンと高音チャイムで出征：</strong> 「★自枠」は最上部に大きく固定され、残りメンバーは2列コンパクト表示（押す順に自動ソート）になります。押し間違えても10秒間は「↩ 同期を戻す」で即復旧でき、敵集結が解散した時は<strong>「⏹ クリア」</strong>で即座にカウントダウンを停止・リセットできます。",
+        s3Step4: "<strong>出発時刻（何分何秒）と高音チャイムで出征：</strong> 同期した瞬間に各メンバーが<strong>「何分何秒（UTC）に出発するか」</strong>が大きく表示されます（右上の「🕒 時刻優先／⏱ 残り秒優先」で切替可能）。「★自枠」は最上部に大きく固定され、押し間違えても10秒間は「↩ 同期を戻す」、敵集結が解散した時は<strong>「⏹ クリア」</strong>で即リセットできます。",
         s3Tip: "<strong>🔊 耳で攻撃と聴き分け：</strong> 攻撃は「低音シングルピッ（ウォーム音）」、防衛は「高音ダブルピッ（クリスタル音）」に分離しているため、スマホ画面から目を離さずにどちらの合図か判別できます。7名以上登録するときは「★自枠のみ鳴動」がおすすめです。",
         s4Title: "4. 継戦：10秒カンタン初期設定「小分け治療」の使い方",
         s4Lead: "バフや大使館レベルを調べる必要はありません。目安2,000〜3,000人のテスト治療1回だけで、加速ゼロの最適人数が一発で出ます。",
@@ -431,13 +431,13 @@
         s2Title: "2. Attack: Synchronized & Chain Rallies",
         s2Step1: "<strong>Open Setup (⚙):</strong> Select the target (Castle / Turrets), rally duration (5m default), and enter each rally leader's march time (min/sec) and arrival delay (0s = simultaneous, +1s = chain).",
         s2Step2: "<strong>Tap Your Row for ★ My Slot:</strong> Highlights your countdown in extra-large digits. Toggle '★ My Slot Only' to hear low warm chimes only for your own launch.",
-        s2Step3: "<strong>One-Tap Launch, Copy & Clear:</strong> Tap 'Start in 20s / 30s / Next :00 (15s+)' and copy the UTC schedule straight to alliance chat. If a rally is cancelled, tap <strong>'⏹ Clear'</strong> to immediately stop and reset to standby.",
-        s2Tip: "<strong>💡 Safety Buffer:</strong> 'Next :00 (15s+)' skips to the following minute when less than 15s remain, preventing accidental launches before sharing.",
+        s2Step3: "<strong>Manual UTC Time or One-Tap Launch:</strong> Type a UTC time like <code>1200</code> or <code>12:00:30</code> (colons optional) and tap 'Set Launch' or 'Calc from Hit' to compute staggered launch times instantly. One-tap buttons ('Start in 20s / 30s / Next :00'), '📋 Copy for Chat', and <strong>'⏹ Clear'</strong> are also ready anytime.",
+        s2Tip: "<strong>💡 Safety Buffer:</strong> 'Next :00 (30s+)' skips to the following minute when less than 30s remain, preventing accidental launches before sharing.",
         s3Title: "3. Defense: Reinforce Sniping (Up to 15 Members)",
         s3Step1: "<strong>Pre-Register in Setup (⚙):</strong> Enter scouted enemy rally leaders (up to 5) and alliance defenders (up to 15).",
         s3Step2: "<strong>Bulk Paste Import:</strong> Paste march times collected from Discord/chat in the format below to import up to 15 defenders instantly.",
         s3Step3: "<strong>2-Tap Live Sync:</strong> When an enemy starts a 5m rally, (1) tap the enemy preset chip, then (2) tap the matching remaining-time button (4:30 / 4:00 / 3:30 / 3:00) the exact instant the in-game timer hits it.",
-        s3Step4: "<strong>Auto-Sorted HUD, Undo & Clear:</strong> ★ My Slot stays pinned on top while up to 14 others display in a 2-column grid sorted by earliest send time. Mistapped? Use '↩ Undo' within 10 seconds, or tap <strong>'⏹ Clear'</strong> to immediately stop and reset a cancelled defense countdown.",
+        s3Step4: "<strong>Departure Clock Focus, Undo & Clear:</strong> Once synced, each member's exact departure clock time (<code>MM:SS</code> UTC) is highlighted prominently (toggle '🕒 Clock First' / '⏱ Countdown' anytime). ★ My Slot stays pinned on top, '↩ Undo' restores mistakes within 10s, and <strong>'⏹ Clear'</strong> resets immediately.",
         s3Tip: "<strong>🔊 Audio Separation:</strong> Attack uses a low single-pip warm tone while Defense uses a high double-pip crystal tone—so you never have to take your eyes off your phone. With 7+ defenders, '★ My Slot Only' is recommended.",
         s4Title: "4. Sustain: 10-Sec Calibrated Batch Healing",
         s4Lead: "No buff lookup needed. One quick test heal of ~2,000–3,000 troops calculates everything at once.",
