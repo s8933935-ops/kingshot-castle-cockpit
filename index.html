@@ -2311,6 +2311,57 @@
     body[data-theme="parchment"] #c1-target-label {
       color: #0369a1 !important;
     }
+
+    /* ===== Hero Icon Base-Offset Tag (v5.4) ===== */
+    .hero-avatar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      flex-shrink: 0;
+      min-width: 50px;
+    }
+    .hero-offset-tag {
+      font-family: var(--mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 10px;
+      font-weight: 800;
+      line-height: 1.1;
+      padding: 2px 5px;
+      border-radius: 5px;
+      white-space: nowrap;
+      background: rgba(148, 163, 184, 0.16);
+      border: 1px solid rgba(148, 163, 184, 0.34);
+      color: #e2e8f0;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+    .hero-offset-tag.is-base {
+      background: rgba(212, 175, 55, 0.18);
+      border-color: rgba(212, 175, 55, 0.52);
+      color: #fde68a;
+    }
+    .hud-strip.compact .hero-avatar-col {
+      min-width: 44px;
+      gap: 2px;
+    }
+    .hud-strip.compact .hero-offset-tag {
+      font-size: 9px;
+      padding: 1px 4px;
+    }
+    body[data-theme="white"] .hero-offset-tag,
+    body[data-theme="parchment"] .hero-offset-tag {
+      background: #e2e8f0;
+      border-color: #94a3b8;
+      color: #1e293b;
+    }
+    body[data-theme="white"] .hero-offset-tag.is-base,
+    body[data-theme="parchment"] .hero-offset-tag.is-base {
+      background: #fef3c7;
+      border-color: #d97706;
+      color: #92400e;
+    }
   </style>
 </head>
 <body>
@@ -2763,6 +2814,7 @@
         themeDark: "🌑 ダーク",
         themeWhite: "☀ 白背景",
         themeParchment: "📜 羊皮紙",
+        baseTagPrefix: "基準",
         heroManual: "📖 取扱説明書を読む",
         heroSub: "✓ ミリ秒精度同期 / ✓ 音声カウントダウン / ✓ 自動保存",
         atkTitle: "攻撃：同時着弾・1秒差連撃",
@@ -2950,6 +3002,7 @@
         themeDark: "🌑 Dark",
         themeWhite: "☀ White",
         themeParchment: "📜 Parchment",
+        baseTagPrefix: "Base",
         atk30s: "Start in 30s",
         atk60s: "Start in 60s",
         atk90s: "Start in 90s",
@@ -3118,6 +3171,7 @@
         themeDark: "🌑 다크",
         themeWhite: "☀ 화이트",
         themeParchment: "📜 양피지",
+        baseTagPrefix: "기준",
         atk30s: "30초 후 시작",
         atk60s: "60초 후 시작",
         atk90s: "90초 후 시작",
@@ -3286,6 +3340,7 @@
         themeDark: "🌑 深色",
         themeWhite: "☀ 亮白",
         themeParchment: "📜 羊皮紙",
+        baseTagPrefix: "基準",
         atk30s: "30秒後開始",
         atk60s: "60秒後開始",
         atk90s: "90秒後開始",
@@ -3454,6 +3509,7 @@
         themeDark: "🌑 Koyu",
         themeWhite: "☀ Beyaz",
         themeParchment: "📜 Parşömen",
+        baseTagPrefix: "Baz",
         atk30s: "30sn Sonra",
         atk60s: "60sn Sonra",
         atk90s: "90sn Sonra",
@@ -3622,6 +3678,7 @@
         themeDark: "🌑 داكن",
         themeWhite: "☀ أبيض",
         themeParchment: "📜 رق",
+        baseTagPrefix: "أساس",
         atk30s: "بعد 30ث",
         atk60s: "بعد 60ث",
         atk90s: "بعد 90ث",
@@ -4431,6 +4488,18 @@
       });
     });
 
+    function heroWithOffsetTag(iconFile, marchSec, waitSec) {
+      const tagTxt = waitSec <= 0
+        ? `${marchSec}s`
+        : `${t("baseTagPrefix")}+${waitSec}s`;
+      return `
+        <div class="hero-avatar-col">
+          ${heroImgTag(iconFile)}
+          <span class="hero-offset-tag${waitSec <= 0 ? " is-base" : ""}">${esc(tagTxt)}</span>
+        </div>
+      `;
+    }
+
     // ===== Pane 1 (Attack) Logic =====
     let c1Computed = [];
 
@@ -4449,20 +4518,25 @@
       listEl.innerHTML = "";
       c1Computed = [];
 
+      const marches = state.rallyMembers.map(m => m.m * 60 + m.s);
+      const maxMarch = marches.length > 0 ? Math.max(...marches) : 0;
+
       if (!state.c1BaseStartMs || state.rallyMembers.length === 0) {
         document.getElementById("c1-summary-start").textContent = "--:--:--";
         document.getElementById("c1-summary-hit").textContent = "--:--:--";
         state.rallyMembers.forEach((m, idx) => {
+          const marchSec = marches[idx];
+          const waitSec = (maxMarch - marchSec) + m.delay;
           const isMine = idx === state.c1MineIdx;
           const div = document.createElement("div");
           div.className = `hud-strip${isMine ? " is-mine" : ""}`;
           div.dataset.mineC1 = idx;
           div.innerHTML = `
             <div class="hud-left">
-              ${heroImgTag(ATK_HERO_ICONS[idx % ATK_HERO_ICONS.length])}
+              ${heroWithOffsetTag(ATK_HERO_ICONS[idx % ATK_HERO_ICONS.length], marchSec, waitSec)}
               <div class="hud-info">
                 <div class="hud-name">${isMine ? "★ " : ""}${esc(m.name)}</div>
-                <div class="hud-sub">${esc(t("lblMarch"))} ${formatMS(m.m * 60 + m.s)} / ${esc(t("lblDelay"))} +${m.delay}s</div>
+                <div class="hud-sub">${esc(t("lblMarch"))} ${formatMS(marchSec)} / ${esc(t("lblDelay"))} +${m.delay}s</div>
               </div>
             </div>
             <div class="hud-cd">${esc(t("statusStandby"))}</div>
@@ -4474,8 +4548,6 @@
         return;
       }
 
-      const marches = state.rallyMembers.map(m => m.m * 60 + m.s);
-      const maxMarch = Math.max(...marches);
       const firstHitMs = state.c1BaseStartMs + (state.c1RallySec + maxMarch) * 1000;
 
       document.getElementById("c1-summary-start").textContent = formatHMSFromMs(state.c1BaseStartMs);
@@ -4500,7 +4572,7 @@
           : `<span class="cd-main-time"><span class="cd-hh">${p.hh}:</span><span class="cd-ms">${p.mm}:${p.ss}</span></span><span class="cd-sub-rem" id="c1-rem-${idx}">--</span>`;
         div.innerHTML = `
           <div class="hud-left">
-            ${heroImgTag(ATK_HERO_ICONS[idx % ATK_HERO_ICONS.length])}
+            ${heroWithOffsetTag(ATK_HERO_ICONS[idx % ATK_HERO_ICONS.length], marchSec, waitSec)}
             <div class="hud-info">
               <div class="hud-name">${isMine ? "★ " : ""}${esc(m.name)}</div>
               <div class="hud-sub">${esc(t("lblStart"))} ${formatHMSFromMs(startMs)} / ${esc(t("lblHit"))} ${formatHMSFromMs(hitMs)}</div>
@@ -4792,11 +4864,14 @@
         return { idx, name: m.name, marchSec, sendMs, targetHitMs, isMine: idx === state.c2MineIdx };
       }).sort((a, b) => b.marchSec - a.marchSec);
 
+      const maxDefMarch = enriched.length > 0 ? enriched[0].marchSec : 0;
+
       const buildStrip = (item, isCompact) => {
         const div = document.createElement("div");
         div.className = `hud-strip${item.isMine ? " is-mine" : ""}${isCompact ? " compact" : ""}`;
         div.id = `c2-strip-${item.idx}`;
         div.dataset.mineC2 = item.idx;
+        const waitSec = Math.max(0, maxDefMarch - item.marchSec);
         const subTxt = synced
           ? `${esc(t("lblSend"))} ${formatHMSFromMs(item.sendMs)} / ${formatMS(item.marchSec)}`
           : `${esc(t("lblMarch"))} ${formatMS(item.marchSec)}`;
@@ -4809,7 +4884,7 @@
         }
         div.innerHTML = `
           <div class="hud-left">
-            ${heroImgTag(DEF_HERO_ICONS[item.idx % DEF_HERO_ICONS.length])}
+            ${heroWithOffsetTag(DEF_HERO_ICONS[item.idx % DEF_HERO_ICONS.length], item.marchSec, waitSec)}
             <div class="hud-info">
               <div class="hud-name">${item.isMine ? "★ " : ""}${esc(item.name)}</div>
               <div class="hud-sub">${subTxt}</div>
