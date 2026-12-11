@@ -3113,6 +3113,198 @@
       color: #ffffff;
       box-shadow: 0 2px 6px rgba(220, 38, 38, 0.28);
     }
+    /* ===== Royal Ornate UI Upgrade (Jewel Gradients, Brass Gold Trim & Custom SVG Emblems) ===== */
+    .ks-ornate-ico {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      flex: 0 0 20px;
+      vertical-align: middle;
+      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35));
+    }
+    .ks-ornate-ico svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .p-tab > span[data-i18n],
+    .pc-right-btn > span[data-i18n],
+    .pane-live-clock > span[data-i18n],
+    #pane-quick .pane-title > span[data-i18n],
+    .setup-highlight-btn,
+    .copy-btn,
+    #btn-heal-modal,
+    #c5-add-member,
+    #c5-rem-member {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .pane-title .ks-ornate-ico {
+      width: 24px;
+      height: 24px;
+      flex: 0 0 24px;
+    }
+
+    /* Ornate Tab Bar & PC Right Switcher Tray */
+    .pc-right-switch,
+    .portrait-tabs {
+      padding: 5px !important;
+      border-radius: 14px !important;
+      border: 1.5px solid rgba(212, 175, 55, 0.45) !important;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.25), 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+      gap: 6px !important;
+    }
+    body[data-theme="parchment"] .pc-right-switch,
+    body[data-theme="parchment"] .portrait-tabs {
+      background: linear-gradient(180deg, #e5d4b3 0%, #efe2c6 100%) !important;
+      border-color: #c2a36b !important;
+      box-shadow: inset 0 2px 5px rgba(92, 62, 18, 0.16), 0 1px 0 rgba(255, 255, 255, 0.7) !important;
+    }
+    body[data-theme="white"] .pc-right-switch,
+    body[data-theme="white"] .portrait-tabs {
+      background: linear-gradient(180deg, #e2e8f0 0%, #f1f5f9 100%) !important;
+      border-color: #cbd5e1 !important;
+      box-shadow: inset 0 2px 4px rgba(15, 23, 42, 0.08), 0 1px 0 #ffffff !important;
+    }
+
+    .pc-right-btn,
+    .p-tab {
+      position: relative;
+      border-radius: 10px !important;
+      border: 1.5px solid rgba(212, 175, 55, 0.35) !important;
+      background: linear-gradient(180deg, rgba(30, 41, 59, 0.9) 0%, rgba(15, 23, 42, 0.95) 100%) !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 2px 4px rgba(0, 0, 0, 0.28) !important;
+      transition: transform 0.12s ease, box-shadow 0.15s ease, filter 0.15s ease !important;
+      font-weight: 800 !important;
+      letter-spacing: 0.02em;
+      gap: 6px !important;
+    }
+    body[data-theme="parchment"] .pc-right-btn,
+    body[data-theme="parchment"] .p-tab {
+      background: linear-gradient(180deg, #fdf8ec 0%, #efe1c4 100%) !important;
+      border-color: #cbb080 !important;
+      color: #3b2610 !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 2px 0 #c9ae7d, 0 3px 6px rgba(80, 52, 14, 0.12) !important;
+    }
+    body[data-theme="white"] .pc-right-btn,
+    body[data-theme="white"] .p-tab {
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%) !important;
+      border-color: #cbd5e1 !important;
+      color: #1e293b !important;
+      box-shadow: inset 0 1px 0 #ffffff, 0 2px 0 #cbd5e1, 0 3px 6px rgba(15, 23, 42, 0.08) !important;
+    }
+    .pc-right-btn:hover,
+    .p-tab:hover {
+      filter: brightness(1.04);
+    }
+    .pc-right-btn:active,
+    .p-tab:active {
+      transform: translateY(1px);
+    }
+
+    /* Active Jewel Tab States (All 3 Themes) */
+    .p-tab.active-atk,
+    body[data-theme="white"] .p-tab.active-atk,
+    body[data-theme="parchment"] .p-tab.active-atk {
+      background: linear-gradient(180deg, #0ea5e9 0%, #0284c7 52%, #0369a1 100%) !important;
+      border-color: #f5d07a !important;
+      color: #ffffff !important;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 2px 0 #075985, 0 4px 12px rgba(2, 132, 199, 0.38) !important;
+    }
+    .p-tab.active-def,
+    .pc-right-btn.is-active-def,
+    body[data-theme="white"] .p-tab.active-def,
+    body[data-theme="parchment"] .p-tab.active-def,
+    body[data-theme="white"] .pc-right-btn.is-active-def,
+    body[data-theme="parchment"] .pc-right-btn.is-active-def {
+      background: linear-gradient(180deg, #10b981 0%, #059669 52%, #047857 100%) !important;
+      border-color: #f5d07a !important;
+      color: #ffffff !important;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 2px 0 #065f46, 0 4px 12px rgba(5, 150, 105, 0.38) !important;
+    }
+    .p-tab.active-ref,
+    .pc-right-btn.is-active-ref,
+    body[data-theme="white"] .p-tab.active-ref,
+    body[data-theme="parchment"] .p-tab.active-ref,
+    body[data-theme="white"] .pc-right-btn.is-active-ref,
+    body[data-theme="parchment"] .pc-right-btn.is-active-ref {
+      background: linear-gradient(180deg, #9333ea 0%, #7e22ce 52%, #6b21a8 100%) !important;
+      border-color: #f5d07a !important;
+      color: #ffffff !important;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 2px 0 #581c87, 0 4px 12px rgba(126, 34, 206, 0.38) !important;
+    }
+    .p-tab.active-quick,
+    .pc-right-btn.is-active-quick,
+    body[data-theme="white"] .p-tab.active-quick,
+    body[data-theme="parchment"] .p-tab.active-quick,
+    body[data-theme="white"] .pc-right-btn.is-active-quick,
+    body[data-theme="parchment"] .pc-right-btn.is-active-quick {
+      background: linear-gradient(180deg, #f59e0b 0%, #d97706 52%, #b45309 100%) !important;
+      border-color: #fef08a !important;
+      color: #ffffff !important;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 2px 0 #92400e, 0 4px 12px rgba(217, 119, 6, 0.4) !important;
+    }
+    .p-tab[class*="active-"] .tab-badge,
+    .pc-right-btn[class*="is-active-"] .tab-badge {
+      background: rgba(15, 23, 42, 0.28) !important;
+      color: #ffffff !important;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    /* Tactile Royal Action Buttons (Setup, Copy, Sync, Calc) */
+    .pane-tools .setup-highlight-btn,
+    body[data-theme="white"] .pane-tools .setup-highlight-btn,
+    body[data-theme="parchment"] .pane-tools .setup-highlight-btn {
+      background: linear-gradient(180deg, #f59e0b 0%, #d97706 55%, #b45309 100%) !important;
+      border: 1.5px solid #f5d07a !important;
+      border-radius: 10px !important;
+      color: #ffffff !important;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 3px 0 #92400e, 0 4px 10px rgba(180, 83, 9, 0.3) !important;
+      gap: 6px;
+    }
+    .copy-btn {
+      background: linear-gradient(180deg, #fb923c 0%, #ea580c 55%, #c2410c 100%) !important;
+      border: 1.5px solid #fed7aa !important;
+      color: #ffffff !important;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 3px 0 #9a3412, 0 4px 12px rgba(234, 88, 12, 0.32) !important;
+      gap: 6px;
+    }
+    .sync-btn,
+    .ref-set-hit-btn {
+      border-width: 1.5px !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 2px 0 rgba(0, 0, 0, 0.25), 0 3px 8px rgba(0, 0, 0, 0.16) !important;
+      transition: transform 0.1s ease, filter 0.15s ease !important;
+    }
+    .copy-btn:active,
+    .setup-highlight-btn:active,
+    .sync-btn:active,
+    .ref-set-hit-btn:active {
+      transform: translateY(1px);
+    }
+
+    /* Ornate Live Clock & Summary Cards */
+    .pane-live-clock {
+      border-width: 1.5px !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 2px 6px rgba(0, 0, 0, 0.08) !important;
+    }
+    .summary-tile {
+      border-width: 1.5px !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 2px 6px rgba(0, 0, 0, 0.08) !important;
+    }
+    .hud-strip {
+      border-width: 1.5px !important;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 2px 6px rgba(0, 0, 0, 0.1) !important;
+    }
   </style>
 </head>
 <body>
@@ -5156,6 +5348,44 @@
       if (m2 && m2.classList.contains("open") && typeof renderModalC2 === "function") renderModalC2();
       const m4 = document.getElementById("modal-c4");
       if (m4 && m4.classList.contains("open") && typeof renderModalC4 === "function") renderModalC4();
+      if (typeof decorateOrnateIcons === "function") decorateOrnateIcons();
+    }
+
+    // ===== Royal Ornate SVG Emblems (Replaces Flat Emoji Stamps Across UI) =====
+    const KS_ORNATE_SVGS = {
+      atk: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><defs><linearGradient id="ksBlade" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f8fafc"/><stop offset="55%" stop-color="#93c5fd"/><stop offset="100%" stop-color="#1d4ed8"/></linearGradient><linearGradient id="ksGold1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="50%" stop-color="#d4af37"/><stop offset="100%" stop-color="#854d0e"/></linearGradient></defs><path d="M14.5 3.5L20.5 3.5L20.5 9.5L10.5 19.5L4.5 13.5L14.5 3.5Z" fill="url(#ksBlade)" stroke="#1e3a8a" stroke-width="1.2" stroke-linejoin="round"/><path d="M9.5 3.5L3.5 3.5L3.5 9.5L13.5 19.5L19.5 13.5L9.5 3.5Z" fill="url(#ksBlade)" fill-opacity="0.88" stroke="#1e3a8a" stroke-width="1.2" stroke-linejoin="round"/><path d="M4 20L7.5 16.5M20 20L16.5 16.5M6 15L9 18M18 15L15 18" stroke="url(#ksGold1)" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="11.5" r="2" fill="url(#ksGold1)" stroke="#78350f" stroke-width="0.8"/></svg>`,
+      def: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><defs><linearGradient id="ksShield" x1="12" y1="2" x2="12" y2="22" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#6ee7b7"/><stop offset="48%" stop-color="#059669"/><stop offset="100%" stop-color="#064e3b"/></linearGradient><linearGradient id="ksGold2" x1="4" y1="2" x2="20" y2="22" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#fef9c3"/><stop offset="50%" stop-color="#eab308"/><stop offset="100%" stop-color="#854d0e"/></linearGradient></defs><path d="M12 2.5L4.5 5.6V11.8C4.5 16.9 7.8 20.6 12 22C16.2 20.6 19.5 16.9 19.5 11.8V5.6L12 2.5Z" fill="url(#ksShield)" stroke="url(#ksGold2)" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 5.2V18.6M7.6 10.8H16.4" stroke="#fef08a" stroke-width="1.8" stroke-linecap="round"/><path d="M9.5 8.5L12 6.8L14.5 8.5" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+      ref: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><defs><linearGradient id="ksGemP" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f3e8ff"/><stop offset="50%" stop-color="#a855f7"/><stop offset="100%" stop-color="#581c87"/></linearGradient><linearGradient id="ksGold3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="55%" stop-color="#eab308"/><stop offset="100%" stop-color="#a16207"/></linearGradient></defs><path d="M4.5 12A7.5 7.5 0 0 1 17.5 6.8L20 9.2M20 4.5V9.2H15.3" stroke="url(#ksGold3)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 12A7.5 7.5 0 0 1 6.5 17.2L4 14.8M4 19.5V14.8H8.7" stroke="url(#ksGold3)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><polygon points="12,8 15.5,12 12,16 8.5,12" fill="url(#ksGemP)" stroke="#fef08a" stroke-width="1.1"/></svg>`,
+      quick: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><defs><linearGradient id="ksBolt" x1="12" y1="2" x2="12" y2="22" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#fef9c3"/><stop offset="45%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#dc2626"/></linearGradient></defs><path d="M13.5 2.5L4.8 13.2H11.2L9.8 21.5L19.2 10.6H12.8L13.5 2.5Z" fill="url(#ksBolt)" stroke="#7c2d12" stroke-width="1.2" stroke-linejoin="round"/><path d="M12.6 5.5L7.6 11.8H11.5" stroke="#ffffff" stroke-opacity="0.7" stroke-width="1.1" stroke-linecap="round"/></svg>`,
+      heal: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><defs><linearGradient id="ksRuby" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fda4af"/><stop offset="50%" stop-color="#e11d48"/><stop offset="100%" stop-color="#881337"/></linearGradient></defs><rect x="3" y="3" width="18" height="18" rx="5" fill="#fff1f2" stroke="#d4af37" stroke-width="1.8"/><path d="M10 6.5H14V10H17.5V14H14V17.5H10V14H6.5V10H10V6.5Z" fill="url(#ksRuby)" stroke="#881337" stroke-width="0.8"/></svg>`,
+      gear: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><defs><linearGradient id="ksGearG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef9c3"/><stop offset="55%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#78350f"/></linearGradient></defs><path d="M12 8.5A3.5 3.5 0 1 0 12 15.5A3.5 3.5 0 1 0 12 8.5ZM19.4 13.5L21 12L19.4 10.5L19.8 8.3L17.7 7.6L16.9 5.5L14.7 5.9L13.2 4.3L12 5.9L10.8 4.3L9.3 5.9L7.1 5.5L6.3 7.6L4.2 8.3L4.6 10.5L3 12L4.6 13.5L4.2 15.7L6.3 16.4L7.1 18.5L9.3 18.1L10.8 19.7L12 18.1L13.2 19.7L14.7 18.1L16.9 18.5L17.7 16.4L19.8 15.7L19.4 13.5Z" fill="url(#ksGearG)" stroke="#451a03" stroke-width="1.1" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.2" fill="#1e293b" stroke="#fef08a" stroke-width="0.9"/></svg>`,
+      copy: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><defs><linearGradient id="ksScroll" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef9c3"/><stop offset="100%" stop-color="#f59e0b"/></linearGradient></defs><rect x="6" y="4" width="12" height="16" rx="2.5" fill="url(#ksScroll)" stroke="#78350f" stroke-width="1.3"/><rect x="9" y="2.5" width="6" height="3" rx="1.2" fill="#fde68a" stroke="#78350f" stroke-width="1.1"/><path d="M9 10H15M9 13.5H15M9 17H12.5" stroke="#78350f" stroke-width="1.4" stroke-linecap="round"/></svg>`,
+      clock: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><defs><linearGradient id="ksClkG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="100%" stop-color="#b45309"/></linearGradient></defs><circle cx="12" cy="12.5" r="8.2" fill="#fffbeb" stroke="url(#ksClkG)" stroke-width="2.1"/><path d="M10 2.8H14M12 2.8V4.3" stroke="#b45309" stroke-width="1.8" stroke-linecap="round"/><path d="M12 8V12.6L15.2 14.6" stroke="#92400e" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12.6" r="1.3" fill="#d97706"/></svg>`,
+      squadPlus: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="9.5" cy="8.5" r="3.2" fill="#93c5fd" stroke="#1e3a8a" stroke-width="1.3"/><path d="M4 18.5C4 15.2 6.5 13.5 9.5 13.5C12.5 13.5 15 15.2 15 18.5" fill="#3b82f6" stroke="#1e3a8a" stroke-width="1.3" stroke-linecap="round"/><path d="M18 9V15M15 12H21" stroke="#f59e0b" stroke-width="2.3" stroke-linecap="round"/></svg>`,
+      squadMinus: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="9.5" cy="8.5" r="3.2" fill="#cbd5e1" stroke="#334155" stroke-width="1.3"/><path d="M4 18.5C4 15.2 6.5 13.5 9.5 13.5C12.5 13.5 15 15.2 15 18.5" fill="#64748b" stroke="#334155" stroke-width="1.3" stroke-linecap="round"/><path d="M15 12H21" stroke="#ef4444" stroke-width="2.3" stroke-linecap="round"/></svg>`
+    };
+
+    function applyOrnateIconToEl(el, iconKey) {
+      if (!el || !KS_ORNATE_SVGS[iconKey]) return;
+      const clean = (el.textContent || "").replace(/^[\s⚔🛡🔄⚡🏥⚙📋🕒👥🎯⏹↩🔊🔇🔔🌙📖🌑☀📜🌐☰✕]+/u, "").trim();
+      el.innerHTML = `<span class="ks-ornate-ico">${KS_ORNATE_SVGS[iconKey]}</span><span>${esc(clean)}</span>`;
+    }
+
+    function decorateOrnateIcons() {
+      document.querySelectorAll('.p-tab[data-ptab="atk"] > span[data-i18n]').forEach(el => applyOrnateIconToEl(el, "atk"));
+      document.querySelectorAll('.p-tab[data-ptab="def"] > span[data-i18n], .pc-right-btn[data-pc-right="def"] > span[data-i18n]').forEach(el => applyOrnateIconToEl(el, "def"));
+      document.querySelectorAll('.p-tab[data-ptab="ref"] > span[data-i18n], .pc-right-btn[data-pc-right="ref"] > span[data-i18n]').forEach(el => applyOrnateIconToEl(el, "ref"));
+      document.querySelectorAll('.p-tab[data-ptab="quick"] > span[data-i18n], .pc-right-btn[data-pc-right="quick"] > span[data-i18n]').forEach(el => applyOrnateIconToEl(el, "quick"));
+      document.querySelectorAll('#pane-quick .pane-title [data-i18n="quickTitle"]').forEach(el => applyOrnateIconToEl(el, "quick"));
+      document.querySelectorAll('#c1-open-setup, #c2-open-setup, #c4-open-setup').forEach(el => applyOrnateIconToEl(el, "gear"));
+      document.querySelectorAll('#c1-copy, #c2-copy, #c4-copy, #c5-copy').forEach(el => {
+        delete el.dataset.origText;
+        applyOrnateIconToEl(el, "copy");
+      });
+      document.querySelectorAll('#btn-heal-modal').forEach(el => applyOrnateIconToEl(el, "heal"));
+      document.querySelectorAll('#c5-add-member').forEach(el => applyOrnateIconToEl(el, "squadPlus"));
+      document.querySelectorAll('#c5-rem-member').forEach(el => applyOrnateIconToEl(el, "squadMinus"));
+      document.querySelectorAll('.pane-live-clock > span[data-i18n="lblNowUtc"]').forEach(el => applyOrnateIconToEl(el, "clock"));
     }
 
     const ATK_HERO_ICONS = ["amadeus.png", "helga.png", "jabel.png", "marlin.png", "petra.png", "yang.png"];
@@ -6978,6 +7208,7 @@
         clearTimeout(copyTimers[btnId]);
         copyTimers[btnId] = setTimeout(() => {
           btn.textContent = btn.dataset.i18n ? t(btn.dataset.i18n) : btn.dataset.origText;
+          if (typeof applyOrnateIconToEl === "function") applyOrnateIconToEl(btn, "copy");
         }, 1500);
       };
       const fallback = () => {
