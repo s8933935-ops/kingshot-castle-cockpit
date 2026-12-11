@@ -2670,22 +2670,35 @@
     }
 
     /* Phase 3: Emphasized Setup Button, Compact HUD Cards & Inline Timer Below Name (#7, #8) */
-    .pane-tools {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      width: 100%;
+    .pane-header,
+    body.cockpit-mode .pane-header {
+      flex-wrap: wrap !important;
+    }
+    .pane-tools,
+    body.cockpit-mode .pane-tools {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      gap: 6px !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      box-sizing: border-box;
     }
     .pane-tools .mini-toggle {
       flex: 1 1 auto;
+      min-width: 0;
     }
-    .pane-tools .setup-highlight-btn {
-      flex: 1 0 100%;
-      min-height: 40px;
+    .pane-tools .setup-highlight-btn,
+    body[data-theme="white"] .pane-tools .setup-highlight-btn,
+    body[data-theme="parchment"] .pane-tools .setup-highlight-btn {
+      flex: 1 0 100% !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      box-sizing: border-box;
+      min-height: 38px;
       font-size: 0.86rem;
       font-weight: 800;
-      background: linear-gradient(135deg, #d97706, #b45309);
-      border-color: #f59e0b;
+      background: linear-gradient(135deg, #d97706, #b45309) !important;
+      border-color: #b45309 !important;
       color: #ffffff !important;
       box-shadow: 0 2px 8px rgba(180, 83, 9, 0.28);
     }
