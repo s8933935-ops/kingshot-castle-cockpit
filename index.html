@@ -2669,6 +2669,192 @@
       font-size: 0.8rem;
     }
 
+    /* Phase 3: Emphasized Setup Button, Compact HUD Cards & Inline Timer Below Name (#7, #8) */
+    .pane-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      width: 100%;
+    }
+    .pane-tools .mini-toggle {
+      flex: 1 1 auto;
+    }
+    .pane-tools .setup-highlight-btn {
+      flex: 1 0 100%;
+      min-height: 40px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #d97706, #b45309);
+      border-color: #f59e0b;
+      color: #ffffff !important;
+      box-shadow: 0 2px 8px rgba(180, 83, 9, 0.28);
+    }
+    .pane-tools .setup-highlight-btn:hover {
+      filter: brightness(1.08);
+    }
+    .hud-strip {
+      padding: 8px 10px !important;
+      min-height: auto !important;
+    }
+    .hud-strip .hud-left {
+      width: 100%;
+      align-items: center;
+      gap: 10px;
+    }
+    .hud-strip .hud-info {
+      flex: 1 1 0;
+      min-width: 0;
+    }
+    .hud-strip .hud-name {
+      font-size: 0.94rem !important;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .hud-strip .hud-sub {
+      font-size: 0.74rem !important;
+      margin-top: 1px;
+    }
+    .hud-cd-inline {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-top: 3px;
+      text-align: left !important;
+      min-width: 0 !important;
+      font-size: 1.12rem !important;
+    }
+    .hud-cd-inline .cd-main-time {
+      font-size: 1.2rem !important;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+    }
+    .hud-cd-inline .cd-sub-rem {
+      font-size: 0.82rem !important;
+      font-weight: 700;
+    }
+    .pet-badge {
+      display: inline-block;
+      margin-left: 4px;
+      padding: 1px 5px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.2);
+      color: #10b981;
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      vertical-align: middle;
+    }
+    body[data-theme="white"] .pet-badge,
+    body[data-theme="parchment"] .pet-badge {
+      background: #d1fae5;
+      color: #047857;
+      border-color: #10b981;
+    }
+    .pet-row {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.8rem;
+    }
+    .pet-row label.pet-chk-lbl {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      font-weight: 700;
+      margin: 0;
+    }
+    .pet-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: #10b981;
+    }
+    .pet-row input[type="number"] {
+      width: 74px;
+      min-height: 36px;
+      padding: 4px 8px;
+    }
+
+    /* Quick Attack Pane (C5: #1) */
+    .p-tab.active-quick {
+      background: rgba(245, 158, 11, 0.22);
+      border-color: #f59e0b;
+      color: #fde68a;
+    }
+    body[data-theme="white"] .p-tab.active-quick,
+    body[data-theme="parchment"] .p-tab.active-quick {
+      background: #fef3c7;
+      border-color: #d97706;
+      color: #92400e;
+    }
+    .pc-right-btn.is-active-quick {
+      background: rgba(245, 158, 11, 0.22);
+      border-color: #f59e0b;
+      color: #fde68a;
+    }
+    body[data-theme="white"] .pc-right-btn.is-active-quick,
+    body[data-theme="parchment"] .pc-right-btn.is-active-quick {
+      background: #fef3c7;
+      border-color: #d97706;
+      color: #92400e;
+    }
+    .quick-row {
+      display: grid;
+      grid-template-columns: auto 1fr 78px auto;
+      gap: 8px;
+      align-items: center;
+      padding: 7px 9px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.45);
+      margin-bottom: 6px;
+    }
+    body[data-theme="white"] .quick-row {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+    }
+    body[data-theme="parchment"] .quick-row {
+      background: #fffdf7;
+      border-color: #d6c4a3;
+    }
+    .quick-row input[type="text"],
+    .quick-row input[type="number"] {
+      min-height: 38px;
+      padding: 4px 8px;
+      font-size: 0.9rem;
+      border-radius: 8px;
+      width: 100%;
+    }
+    .quick-row input[type="number"] {
+      text-align: center;
+      font-family: var(--mono);
+      font-weight: 800;
+    }
+    .quick-unit {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .quick-toolbar {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .quick-toolbar .mini-toggle {
+      flex: 1 1 auto;
+    }
+    @media (min-width: 900px) and (orientation: landscape) {
+      body.cockpit-mode #pane-quick { display: none; }
+      body.cockpit-mode #pane-quick.pc-right-active { display: block; }
+    }
+
     body[data-theme="white"] .p-tab,
     body[data-theme="parchment"] .p-tab {
       background: #e2e8f0;
@@ -3017,8 +3203,8 @@
     <div class="portrait-tabs" id="portrait-tabs">
       <button type="button" class="p-tab active-atk" data-ptab="atk"><span data-i18n="ptabAtk">⚔ 攻撃</span> <span class="tab-badge" id="pbadge-atk">--</span></button>
       <button type="button" class="p-tab" data-ptab="def"><span data-i18n="ptabDef">🛡 防衛</span> <span class="tab-badge" id="pbadge-def">--</span></button>
-      <button type="button" class="p-tab" data-ptab="ref"><span data-i18n="ptabRef">🔄 補充</span> <span class="tab-badge" id="pbadge-ref">--</span></button>
-      <button type="button" class="p-tab" data-ptab="heal"><span data-i18n="ptabHeal">🏥 治療</span></button>
+      <button type="button" class="p-tab" data-ptab="ref"><span data-i18n="ptabRef">🔄 譲渡</span> <span class="tab-badge" id="pbadge-ref">--</span></button>
+      <button type="button" class="p-tab" data-ptab="quick"><span data-i18n="ptabQuick">⚡ 簡易攻撃</span></button>
     </div>
 
     <!-- Main 2-Pane Cockpit Grid -->
@@ -3037,7 +3223,7 @@
             <button type="button" class="mini-toggle" id="c1-disp-mode">🕒 時刻優先</button>
             <button type="button" class="mini-toggle" id="c1-filter-mine">🔊 全員鳴動</button>
             <button type="button" class="mini-toggle" id="c1-mute">🔔 音ON</button>
-            <button type="button" class="mini-toggle" id="c1-open-setup" data-i18n="atkSetup">⚙ 編成・設定</button>
+            <button type="button" class="mini-toggle setup-highlight-btn" id="c1-open-setup" data-i18n="atkSetup">⚙ 編成・設定</button>
           </div>
         </div>
 
@@ -3065,6 +3251,10 @@
 
         <!-- Controls Bottom (Anti-Occlusion) -->
         <div class="tactical-dock">
+          <div class="pane-live-clock dock-live-clock">
+            <span data-i18n="lblNowUtc">🕒 現在時刻 (UTC)</span>
+            <strong class="pane-clock-val" data-live-utc>--:--:--</strong>
+          </div>
           <div class="dock-label">
             <span data-i18n="atkManualLabel">時刻指定で瞬時計算（UTC・コロン省略可：1200 / 12:00:30）</span>
             <span id="c1-target-label" style="color:#7dd3fc;">目標：王城（5分集結）</span>
@@ -3106,7 +3296,8 @@
       <section class="pane-section def-pane pc-right-active" id="pane-def">
         <div class="pc-right-switch" aria-label="Right Pane Switch">
           <button type="button" class="pc-right-btn is-active-def" data-pc-right="def"><span data-i18n="ptabDef">🛡 防衛</span> <span class="tab-badge" id="pcbadge-def-1">--</span></button>
-          <button type="button" class="pc-right-btn" data-pc-right="ref"><span data-i18n="ptabRef">🔄 補充</span> <span class="tab-badge" id="pcbadge-ref-1">--</span></button>
+          <button type="button" class="pc-right-btn" data-pc-right="ref"><span data-i18n="ptabRef">🔄 譲渡</span> <span class="tab-badge" id="pcbadge-ref-1">--</span></button>
+          <button type="button" class="pc-right-btn" data-pc-right="quick"><span data-i18n="ptabQuick">⚡ 簡易攻撃</span></button>
         </div>
         <div class="pane-header">
           <h2 class="pane-title">
@@ -3120,7 +3311,7 @@
             <button type="button" class="mini-toggle" id="c2-disp-mode">🕒 時刻優先</button>
             <button type="button" class="mini-toggle" id="c2-filter-mine">🔊 全員鳴動</button>
             <button type="button" class="mini-toggle" id="c2-mute">🔔 音ON</button>
-            <button type="button" class="mini-toggle" id="c2-open-setup" data-i18n="defSetup">⚙ 編成・敵登録</button>
+            <button type="button" class="mini-toggle setup-highlight-btn" id="c2-open-setup" data-i18n="defSetup">⚙ 編成・敵登録</button>
           </div>
         </div>
 
@@ -3150,6 +3341,10 @@
 
         <!-- Controls Bottom (Anti-Occlusion) -->
         <div class="tactical-dock">
+          <div class="pane-live-clock dock-live-clock">
+            <span data-i18n="lblNowUtc">🕒 現在時刻 (UTC)</span>
+            <strong class="pane-clock-val" data-live-utc>--:--:--</strong>
+          </div>
           <div class="dock-label">
             <span data-i18n="defDock1">① 敵集結主を選択（ワンタップ切替）</span>
             <span style="color:var(--def);" id="c2-sync-status">待機中</span>
@@ -3190,6 +3385,7 @@
         <div class="pc-right-switch" aria-label="Right Pane Switch">
           <button type="button" class="pc-right-btn" data-pc-right="def"><span data-i18n="ptabDef">🛡 防衛</span> <span class="tab-badge" id="pcbadge-def-2">--</span></button>
           <button type="button" class="pc-right-btn is-active-ref" data-pc-right="ref"><span data-i18n="ptabRef">🔄 譲渡</span> <span class="tab-badge" id="pcbadge-ref-2">--</span></button>
+          <button type="button" class="pc-right-btn" data-pc-right="quick"><span data-i18n="ptabQuick">⚡ 簡易攻撃</span></button>
         </div>
         <div class="pane-header">
           <h2 class="pane-title">
@@ -3263,6 +3459,74 @@
               <span class="copy-char-stat" id="c4-copy-stat"></span>
             </div>
             <pre class="copy-preview-box is-empty" id="c4-copy-preview" role="region" aria-live="polite"></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== PANE 2C: QUICK ATTACK (C5) ===== -->
+      <section class="pane-section atk-pane" id="pane-quick">
+        <div class="pc-right-switch" aria-label="Right Pane Switch">
+          <button type="button" class="pc-right-btn" data-pc-right="def"><span data-i18n="ptabDef">🛡 防衛</span></button>
+          <button type="button" class="pc-right-btn" data-pc-right="ref"><span data-i18n="ptabRef">🔄 譲渡</span></button>
+          <button type="button" class="pc-right-btn is-active-quick" data-pc-right="quick"><span data-i18n="ptabQuick">⚡ 簡易攻撃</span></button>
+        </div>
+        <div class="pane-header">
+          <h2 class="pane-title">
+            <span data-i18n="quickTitle">⚡ 簡易攻撃：同時着弾（直入れ即コピペ）</span>
+          </h2>
+          <div class="quick-toolbar">
+            <button type="button" class="mini-toggle" id="c5-add-member" data-i18n="quickAddBtn">👥 部隊＋</button>
+            <button type="button" class="mini-toggle" id="c5-rem-member" data-i18n="quickRemBtn">👥 部隊－</button>
+            <button type="button" class="mini-toggle" id="c5-clear-top" data-i18n="btnClear">⏹ クリア</button>
+          </div>
+        </div>
+
+        <div class="prose-box article-only" data-i18n="quickProse">
+          砲台を頻繁に変えるときに、設定画面を開かずに<strong>名前と行軍秒数を直入れ</strong>してワンタップで集結指示をコピペ出力できる簡易ページです。
+        </div>
+
+        <div id="c5-inline-list"></div>
+
+        <div class="tactical-dock">
+          <div class="pane-live-clock dock-live-clock">
+            <span data-i18n="lblNowUtc">🕒 現在時刻 (UTC)</span>
+            <strong class="pane-clock-val" data-live-utc>--:--:--</strong>
+          </div>
+          <div class="dock-label">
+            <span data-i18n="atkManualLabel">時刻指定で瞬時計算（UTC・コロン省略可：1200 / 12:00:30）</span>
+            <span style="color:#7dd3fc;" data-i18n="quickRallyTag">（5分集結）</span>
+          </div>
+          <div class="manual-time-row">
+            <input type="text" class="manual-time-input" id="c5-manual-time" inputmode="text" autocomplete="off" placeholder="例: 1200 / 12:00:30" data-i18n-placeholder="atkManualPh" aria-label="Quick UTC time" />
+            <button type="button" class="sync-btn manual-set-btn" id="c5-manual-start" data-i18n="atkManualStart">集結開始でセット</button>
+            <button type="button" class="sync-btn manual-hit-btn" id="c5-manual-hit" data-i18n="atkManualHit">着弾で逆算</button>
+          </div>
+          <div class="manual-time-err" id="c5-manual-err" role="alert"></div>
+
+          <div class="dock-label">
+            <span data-i18n="atkDockHint">ワンタップ開始時刻セット</span>
+          </div>
+          <div class="sync-grid">
+            <button type="button" class="sync-btn" id="c5-quick-30s" data-i18n="atk30s">30秒後に開始</button>
+            <button type="button" class="sync-btn" id="c5-quick-60s" data-i18n="atk60s">60秒後に開始</button>
+            <button type="button" class="sync-btn" id="c5-quick-90s" data-i18n="atk90s">90秒後に開始</button>
+            <button type="button" class="sync-btn" id="c5-quick-nextmin" data-i18n="atkNextMin">次の00秒 (30s+)</button>
+          </div>
+
+          <div class="dock-footer">
+            <div class="local-nudge-group">
+              <button type="button" class="local-nudge-btn" id="c5-nudge-m">-1s</button>
+              <button type="button" class="local-nudge-btn" id="c5-nudge-p">+1s</button>
+              <button class="nudge-btn clear-btn" id="c5-clear" type="button" data-i18n="btnClear">⏹ クリア</button>
+            </div>
+            <button type="button" class="copy-btn" id="c5-copy" data-i18n="copyBtn">📋 チャット用コピー</button>
+          </div>
+          <div class="copy-preview-wrap">
+            <div class="copy-preview-hdr">
+              <span data-i18n="copyPreviewLabel">📋 チャット共有プレビュー（タップでコピー）</span>
+              <span class="copy-char-stat" id="c5-copy-stat"></span>
+            </div>
+            <pre class="copy-preview-box is-empty" id="c5-copy-preview" role="region" aria-live="polite"></pre>
           </div>
         </div>
       </section>
@@ -3477,6 +3741,14 @@
         audioOn: "🔊 カウントダウン ON",
         hdrMenuOpen: "☰ メニュー ▾",
         hdrMenuClose: "✕ 閉じる ▴",
+        mC1PetPh: "例: 38",
+        mC1PetLbl: "ペット使用後秒数（グリズリー実測値）",
+        quickRallyTag: "（5分集結）",
+        quickProse: "砲台を頻繁に変えるときに、設定画面を開かずに<strong>名前と行軍秒数を直入れ</strong>してワンタップで集結指示をコピペ出力できる簡易ページです。",
+        quickRemBtn: "👥 部隊－",
+        quickAddBtn: "👥 部隊＋",
+        quickTitle: "⚡ 簡易攻撃：同時着弾（直入れ即コピペ）",
+        ptabQuick: "⚡ 簡易攻撃",
         mC4AddRefBtn: "＋ 譲渡メンバーを追加（最大10名）",
         mC4BulkPh: "A 0:45\nB 0:38\nC 0:30",
         mC4BulkTitle: "📋 チャットから一括登録（最大10名）",
@@ -3692,6 +3964,14 @@
         audioOn: "🔊 Countdown ON",
         hdrMenuOpen: "☰ Menu ▾",
         hdrMenuClose: "✕ Close ▴",
+        mC1PetPh: "e.g. 38",
+        mC1PetLbl: "Pet Buff Seconds (Grizzly actual)",
+        quickRallyTag: "(5m Rally)",
+        quickProse: "When switching turrets rapidly, enter <strong>names and march seconds directly</strong> on this page and copy rally instructions in one tap.",
+        quickRemBtn: "👥 -Squad",
+        quickAddBtn: "👥 +Squad",
+        quickTitle: "⚡ Quick Attack: Direct Input & Copy",
+        ptabQuick: "⚡ Quick",
         mC4AddRefBtn: "+ Add Transfer Member (Max 10)",
         mC4BulkPh: "A 0:45\nB 0:38\nC 0:30",
         mC4BulkTitle: "📋 Bulk Import from Chat (Max 10)",
@@ -3907,6 +4187,14 @@
         audioOn: "🔊 카운트다운 ON",
         hdrMenuOpen: "☰ 메뉴 ▾",
         hdrMenuClose: "✕ 닫기 ▴",
+        mC1PetPh: "예: 38",
+        mC1PetLbl: "펫 사용 후 행군 초 (그리즐리 실측)",
+        quickRallyTag: "(5분 집결)",
+        quickProse: "공격 포대를 자주 바꿀 때 설정 창 없이 <strong>이름과 행군 초를 바로 입력</strong>해 원탭으로 집결 지시를 복사할 수 있습니다.",
+        quickRemBtn: "👥 부대－",
+        quickAddBtn: "👥 부대＋",
+        quickTitle: "⚡ 간편 공격: 직접 입력 · 즉시 복사",
+        ptabQuick: "⚡ 간편공격",
         mC4AddRefBtn: "＋ 양도 멤버 추가 (최대 10명)",
         mC4BulkPh: "A 0:45\nB 0:38\nC 0:30",
         mC4BulkTitle: "📋 채팅에서 일괄 등록 (최대 10명)",
@@ -4122,6 +4410,14 @@
         audioOn: "🔊 倒數計時 ON",
         hdrMenuOpen: "☰ 選單 ▾",
         hdrMenuClose: "✕ 收起 ▴",
+        mC1PetPh: "例: 38",
+        mC1PetLbl: "寵物加速後秒數（灰熊實測）",
+        quickRallyTag: "（5分集結）",
+        quickProse: "頻繁切換砲台時，免開設定頁即可<strong>直接輸入名稱與行軍秒數</strong>，一鍵複製集結指示。",
+        quickRemBtn: "👥 部隊－",
+        quickAddBtn: "👥 部隊＋",
+        quickTitle: "⚡ 簡易攻擊：直接輸入即時複製",
+        ptabQuick: "⚡ 簡易攻擊",
         mC4AddRefBtn: "＋ 新增轉讓成員（最多10名）",
         mC4BulkPh: "A 0:45\nB 0:38\nC 0:30",
         mC4BulkTitle: "📋 從聊天批次匯入（最多10名）",
@@ -4337,6 +4633,14 @@
         audioOn: "🔊 Geri Sayım AÇIK",
         hdrMenuOpen: "☰ Menü ▾",
         hdrMenuClose: "✕ Kapat ▴",
+        mC1PetPh: "Örn: 38",
+        mC1PetLbl: "Evcil Hayvan Sn (Bozayı gerçek)",
+        quickRallyTag: "(5dk Ralli)",
+        quickProse: "Kule değiştirirken ayarları açmadan <strong>isim ve yürüyüş saniyesini direkt girip</strong> tek dokunuşla kopyalayın.",
+        quickRemBtn: "👥 -Birlik",
+        quickAddBtn: "👥 +Birlik",
+        quickTitle: "⚡ Hızlı Saldırı: Direkt Giriş & Kopyala",
+        ptabQuick: "⚡ Hızlı",
         mC4AddRefBtn: "+ Devir Üyesi Ekle (Maks. 10)",
         mC4BulkPh: "A 0:45\nB 0:38\nC 0:30",
         mC4BulkTitle: "📋 Sohbetten Toplu Ekle (Maks. 10)",
@@ -4552,6 +4856,14 @@
         audioOn: "🔊 العد التنازلي مفعل",
         hdrMenuOpen: "☰ القائمة ▾",
         hdrMenuClose: "✕ إغلاق ▴",
+        mC1PetPh: "مثال: 38",
+        mC1PetLbl: "ثواني الحيوان الأليف (الدب الفعلي)",
+        quickRallyTag: "(حشد 5 دقائق)",
+        quickProse: "عند تبديل الأبراج بسرعة، أدخل <strong>الأسماء وثواني المسير مباشرة</strong> وانسخ أوامر الحشد بنقرة واحدة.",
+        quickRemBtn: "👥 -فريق",
+        quickAddBtn: "👥 +فريق",
+        quickTitle: "⚡ هجوم سريع: إدخال مباشر ونسخ فوري",
+        ptabQuick: "⚡ سريع",
         mC4AddRefBtn: "+ إضافة عضو تسليم (حتى 10)",
         mC4BulkPh: "A 0:45\nB 0:38\nC 0:30",
         mC4BulkTitle: "📋 استيراد جماعي من الدردشة (حتى 10)",
@@ -4813,6 +5125,7 @@
       if (typeof renderEnemyPresets === "function") renderEnemyPresets();
       if (typeof renderDefenseHUD === "function") renderDefenseHUD();
       if (typeof renderRefillHUD === "function") renderRefillHUD();
+      if (typeof renderQuickAttack === "function") renderQuickAttack();
       if (typeof updateCalc3 === "function") updateCalc3();
       const m1 = document.getElementById("modal-c1");
       if (m1 && m1.classList.contains("open") && typeof renderModalC1 === "function") renderModalC1();
@@ -5007,6 +5320,12 @@
       c4MineIdx: 0,
       c4OnlyMineAudio: false,
       c4Muted: false,
+      quickMembers: [
+        { name: "", s: 45 },
+        { name: "", s: 45 },
+        { name: "", s: 45 }
+      ],
+      c5BaseStartMs: null,
       c3SampleN: 2500,
       c3OrigMin: 60,
       c3AfterMin: 23,
@@ -5537,28 +5856,32 @@
     // Heal modal works on both mobile and desktop (no auto-close on narrow viewport)
 
     function applyPcRightPane() {
-      const active = state.activePcRightPane === "ref" ? "ref" : "def";
+      const valid = ["def", "ref", "quick"].includes(state.activePcRightPane) ? state.activePcRightPane : "def";
       const defEl = document.getElementById("pane-def");
       const refEl = document.getElementById("pane-ref");
-      if (defEl) defEl.classList.toggle("pc-right-active", active === "def");
-      if (refEl) refEl.classList.toggle("pc-right-active", active === "ref");
+      const quickEl = document.getElementById("pane-quick");
+      if (defEl) defEl.classList.toggle("pc-right-active", valid === "def");
+      if (refEl) refEl.classList.toggle("pc-right-active", valid === "ref");
+      if (quickEl) quickEl.classList.toggle("pc-right-active", valid === "quick");
     }
 
     function applyPortraitTab() {
-      ["atk", "def", "ref", "heal"].forEach(k => {
+      const curTab = ["atk", "def", "ref", "quick"].includes(state.activePortraitTab) ? state.activePortraitTab : "atk";
+      state.activePortraitTab = curTab;
+      ["atk", "def", "ref", "quick", "heal"].forEach(k => {
         const el = document.getElementById(`pane-${k}`);
-        if (el) el.classList.toggle("tab-visible", state.activePortraitTab === k);
+        if (el) el.classList.toggle("tab-visible", curTab === k);
       });
       document.querySelectorAll(".p-tab").forEach(btn => {
         const t = btn.dataset.ptab;
-        btn.className = "p-tab" + (t === state.activePortraitTab ? ` active-${t}` : "");
+        btn.className = "p-tab" + (t === curTab ? ` active-${t}` : "");
       });
       applyPcRightPane();
     }
 
     document.querySelectorAll("[data-pc-right]").forEach(btn => {
       btn.addEventListener("click", () => {
-        state.activePcRightPane = btn.dataset.pcRight === "ref" ? "ref" : "def";
+        state.activePcRightPane = ["def", "ref", "quick"].includes(btn.dataset.pcRight) ? btn.dataset.pcRight : "def";
         saveState();
         applyPcRightPane();
       });
@@ -5676,6 +5999,12 @@
     // ===== Pane 1 (Attack) Logic =====
     let c1Computed = [];
 
+    function getAtkMarchSec(m) {
+      const petVal = Number(m && m.petSec);
+      if (m && m.petOn && Number.isFinite(petVal) && petVal > 0) return petVal;
+      return (Number(m && m.m) || 0) * 60 + (Number(m && m.s) || 0);
+    }
+
     function renderAttackHUD() {
       document.getElementById("c1-target-label").textContent = tf("atkTargetFmt", {
         target: targetLabel(state.c1Target),
@@ -5691,7 +6020,7 @@
       listEl.innerHTML = "";
       c1Computed = [];
 
-      const marches = state.rallyMembers.map(m => m.m * 60 + m.s);
+      const marches = state.rallyMembers.map(m => getAtkMarchSec(m));
       const maxMarch = marches.length > 0 ? Math.max(...marches) : 0;
 
       if (!state.c1BaseStartMs || state.rallyMembers.length === 0) {
@@ -5701,6 +6030,7 @@
           const marchSec = marches[idx];
           const waitSec = (maxMarch - marchSec) + m.delay;
           const isMine = idx === state.c1MineIdx;
+          const isPet = Boolean(m.petOn && Number(m.petSec) > 0);
           const div = document.createElement("div");
           div.className = `hud-strip${isMine ? " is-mine" : ""}`;
           div.dataset.mineC1 = idx;
@@ -5708,11 +6038,11 @@
             <div class="hud-left">
               ${heroWithOffsetTag(ATK_HERO_ICONS[idx % ATK_HERO_ICONS.length], marchSec, waitSec)}
               <div class="hud-info">
-                <div class="hud-name">${isMine ? "★ " : ""}${esc(displayAllyName(m.name, idx))}</div>
+                <div class="hud-name">${isMine ? "★ " : ""}${esc(displayAllyName(m.name, idx))}${isPet ? `<span class="pet-badge">🐾 ${marchSec}s</span>` : ""}</div>
                 <div class="hud-sub">${esc(t("lblMarch"))} ${formatMS(marchSec)} / ${esc(t("lblDelay"))} +${m.delay}s</div>
+                <div class="hud-cd hud-cd-inline">${esc(t("statusStandby"))}</div>
               </div>
             </div>
-            <div class="hud-cd">${esc(t("statusStandby"))}</div>
           `;
           listEl.appendChild(div);
         });
@@ -5732,6 +6062,7 @@
         const startMs = state.c1BaseStartMs + waitSec * 1000;
         const hitMs = startMs + (state.c1RallySec + marchSec) * 1000;
         const isMine = idx === state.c1MineIdx;
+        const isPet = Boolean(m.petOn && Number(m.petSec) > 0);
 
         c1Computed.push({ idx, name: displayAllyName(m.name, idx), startMs, hitMs, isMine });
 
@@ -5747,11 +6078,11 @@
           <div class="hud-left">
             ${heroWithOffsetTag(ATK_HERO_ICONS[idx % ATK_HERO_ICONS.length], marchSec, waitSec)}
             <div class="hud-info">
-              <div class="hud-name">${isMine ? "★ " : ""}${esc(displayAllyName(m.name, idx))}</div>
-              <div class="hud-sub">${esc(t("lblStart"))} ${formatHMSFromMs(startMs)} / ${esc(t("lblHit"))} ${formatHMSFromMs(hitMs)}</div>
+              <div class="hud-name">${isMine ? "★ " : ""}${esc(displayAllyName(m.name, idx))}${isPet ? `<span class="pet-badge">🐾 ${marchSec}s</span>` : ""}</div>
+              <div class="hud-sub">${esc(t("lblMarch"))} ${formatMS(marchSec)} / ${esc(t("lblDelay"))} +${m.delay}s</div>
+              <div class="hud-cd hud-cd-inline" id="c1-cd-${idx}">${cdInner}</div>
             </div>
           </div>
-          <div class="hud-cd" id="c1-cd-${idx}">${cdInner}</div>
         `;
         listEl.appendChild(div);
       });
@@ -5859,7 +6190,7 @@
 
       if (mode === "hit") {
         if (state.rallyMembers.length === 0) return;
-        const maxMarch = Math.max(...state.rallyMembers.map(m => m.m * 60 + m.s));
+        const maxMarch = Math.max(...state.rallyMembers.map(m => getAtkMarchSec(m)));
         setC1BaseStart(parsed.ms - (state.c1RallySec + maxMarch) * 1000);
       } else {
         setC1BaseStart(parsed.ms);
@@ -6090,9 +6421,9 @@
             <div class="hud-info">
               <div class="hud-name">${item.isMine ? "★ " : ""}${esc(item.name)}</div>
               <div class="hud-sub">${subTxt}</div>
+              <div class="hud-cd hud-cd-inline" id="c2-cd-${item.idx}">${cdInner}</div>
             </div>
           </div>
-          <div class="hud-cd" id="c2-cd-${item.idx}">${cdInner}</div>
         `;
         return div;
       };
@@ -6376,9 +6707,9 @@
             <div class="hud-info">
               <div class="hud-name">${item.isMine ? "★ " : ""}${esc(item.name)}</div>
               <div class="hud-sub">${subTxt}</div>
+              <div class="hud-cd hud-cd-inline" id="c4-cd-${item.idx}">${cdInner}</div>
             </div>
           </div>
-          <div class="hud-cd" id="c4-cd-${item.idx}">${cdInner}</div>
         `;
         return div;
       };
@@ -6868,14 +7199,27 @@
           </div>
           <div class="field"><label>${esc(t("mC1RowDelay"))}</label><input type="number" value="${m.delay}" min="0" data-k="delay" /></div>
           <button type="button" class="del-2step" data-i18n="btnDelete">${esc(t("btnDelete"))}</button>
+          <div class="pet-row">
+            <label class="pet-chk-lbl"><input type="checkbox" ${m.petOn ? "checked" : ""} data-k="petOn" /><span>🐾 ${esc(t("mC1PetLbl"))}</span></label>
+            <input type="number" value="${m.petSec === undefined || m.petSec === null ? "" : esc(m.petSec)}" min="1" max="300" placeholder="${esc(t("mC1PetPh"))}" data-k="petSec" />
+            <span class="ms-unit">${esc(t("unitS"))}</span>
+          </div>
         `;
         row.querySelectorAll("input").forEach(inp => {
-          inp.addEventListener("input", () => {
+          const handler = () => {
             const k = inp.dataset.k;
-            state.rallyMembers[idx][k] = k === "name" ? inp.value : (Number(inp.value) || 0);
+            if (k === "petOn") {
+              state.rallyMembers[idx].petOn = inp.checked;
+            } else if (k === "petSec") {
+              state.rallyMembers[idx].petSec = inp.value === "" ? "" : (Number(inp.value) || "");
+            } else {
+              state.rallyMembers[idx][k] = k === "name" ? inp.value : (Number(inp.value) || 0);
+            }
             saveState();
             renderAttackHUD();
-          });
+            if (typeof tickLoop === "function") tickLoop();
+          };
+          inp.addEventListener(inp.type === "checkbox" ? "change" : "input", handler);
         });
         make2StepDelete(row.querySelector(".del-2step"), () => {
           if (state.rallyMembers.length <= 1) return;
@@ -7103,6 +7447,176 @@
         renderModalC4();
         renderRefillHUD();
         msgEl.textContent = tf("bulkDoneFmt", { count: parsed.length });
+      });
+    }
+
+    // ===== Pane 2C: Quick Attack (C5) Logic =====
+    function renderQuickAttack() {
+      if (!Array.isArray(state.quickMembers) || state.quickMembers.length === 0) {
+        state.quickMembers = structuredClone(DEFAULT_STATE.quickMembers);
+      }
+      const listEl = document.getElementById("c5-inline-list");
+      if (!listEl) return;
+      listEl.innerHTML = "";
+      const marches = state.quickMembers.map(m => Math.max(1, Number(m.s) || 45));
+      const maxMarch = Math.max(...marches);
+
+      state.quickMembers.forEach((m, idx) => {
+        const marchSec = marches[idx];
+        const waitSec = Math.max(0, maxMarch - marchSec);
+        const row = document.createElement("div");
+        row.className = "quick-row";
+        row.innerHTML = `
+          ${heroWithOffsetTag(ATK_HERO_ICONS[idx % ATK_HERO_ICONS.length], marchSec, waitSec)}
+          <input type="text" value="${esc(m.name)}" placeholder="${esc(alphaSlot(idx))}" data-qk="name" aria-label="Name ${alphaSlot(idx)}" />
+          <input type="number" value="${marchSec}" min="1" max="600" data-qk="s" aria-label="Seconds ${alphaSlot(idx)}" />
+          <span class="quick-unit">${esc(t("unitS"))}</span>
+        `;
+        row.querySelectorAll("input").forEach(inp => {
+          inp.addEventListener("input", () => {
+            const k = inp.dataset.qk;
+            if (k === "name") {
+              state.quickMembers[idx].name = inp.value;
+            } else {
+              state.quickMembers[idx].s = Math.max(1, Number(inp.value) || 1);
+              // Update offset tags live without losing input focus
+              const ms = state.quickMembers.map(x => Math.max(1, Number(x.s) || 45));
+              const mx = Math.max(...ms);
+              listEl.querySelectorAll(".quick-row").forEach((r, ri) => {
+                const tag = r.querySelector(".hero-offset-tag");
+                if (!tag) return;
+                const w = Math.max(0, mx - ms[ri]);
+                tag.textContent = w <= 0 ? `${ms[ri]}s` : `${t("baseTagPrefix")}+${w}s`;
+                tag.classList.toggle("is-base", w <= 0);
+              });
+            }
+            saveState();
+            updateQuickCopyPreview();
+          });
+        });
+        listEl.appendChild(row);
+      });
+      updateQuickCopyPreview();
+    }
+
+    function buildQuickCopyText() {
+      if (!state.c5BaseStartMs || !Array.isArray(state.quickMembers) || state.quickMembers.length === 0) return "";
+      const rallySec = 300;
+      const marches = state.quickMembers.map(m => Math.max(1, Number(m.s) || 45));
+      const maxMarch = Math.max(...marches);
+      const computed = state.quickMembers.map((m, idx) => {
+        const marchSec = marches[idx];
+        const waitSec = Math.max(0, maxMarch - marchSec);
+        const startMs = state.c5BaseStartMs + waitSec * 1000;
+        const hitMs = startMs + (rallySec + marchSec) * 1000;
+        return { name: displayAllyName(m.name, idx), startMs, hitMs };
+      }).sort((a, b) => a.startMs - b.startMs);
+
+      const baseMs = computed[0].startMs;
+      const lines = [tf("c1CopyHeaderFmt", { target: targetLabel(state.c1Target) })];
+      computed.forEach(c => {
+        const offsetSec = Math.max(0, Math.round((c.startMs - baseMs) / 1000));
+        const fmtKey = offsetSec === 0 ? "c1CopyLineBaseFmt" : "c1CopyLineOffsetFmt";
+        lines.push(tf(fmtKey, {
+          name: c.name,
+          start: formatHMSFromMs(c.startMs),
+          offset: offsetSec,
+          hit: formatHMSFromMs(c.hitMs)
+        }));
+      });
+      return lines.join("\n");
+    }
+
+    function updateQuickCopyPreview() {
+      const el = document.getElementById("c5-copy-preview");
+      if (!el) return;
+      const txt = buildQuickCopyText();
+      updateCopyStat("c5-copy-stat", txt, (state.quickMembers || []).length);
+      if (txt) {
+        el.textContent = txt;
+        el.classList.remove("is-empty");
+      } else {
+        el.textContent = t("copyPreviewEmpty");
+        el.classList.add("is-empty");
+      }
+    }
+
+    function setC5BaseStart(newMs) {
+      state.c5BaseStartMs = floorToSecMs(newMs);
+      saveState();
+      updateQuickCopyPreview();
+    }
+
+    function applyManualQuickTime(mode) {
+      const inputEl = document.getElementById("c5-manual-time");
+      const errEl = document.getElementById("c5-manual-err");
+      if (!inputEl || !errEl) return;
+      const parsed = parseUtcTimeInput(inputEl.value);
+      if (!parsed) {
+        inputEl.classList.add("is-error");
+        errEl.textContent = t("atkManualErr");
+        errEl.classList.add("visible");
+        inputEl.focus();
+        return;
+      }
+      inputEl.classList.remove("is-error");
+      errEl.classList.remove("visible");
+      errEl.textContent = "";
+      inputEl.value = parsed.formatted;
+      if (mode === "hit") {
+        const maxMarch = Math.max(...(state.quickMembers || []).map(m => Math.max(1, Number(m.s) || 45)));
+        setC5BaseStart(parsed.ms - (300 + maxMarch) * 1000);
+      } else {
+        setC5BaseStart(parsed.ms);
+      }
+    }
+
+    const bindC5 = (id, fn) => { const el = document.getElementById(id); if (el) el.addEventListener("click", fn); };
+    bindC5("c5-add-member", () => {
+      if (state.quickMembers.length >= 6) return;
+      state.quickMembers.push({ name: "", s: 45 });
+      saveState();
+      renderQuickAttack();
+    });
+    bindC5("c5-rem-member", () => {
+      if (state.quickMembers.length <= 1) return;
+      state.quickMembers.pop();
+      saveState();
+      renderQuickAttack();
+    });
+    const clearC5 = () => {
+      state.c5BaseStartMs = null;
+      const inp = document.getElementById("c5-manual-time");
+      if (inp) { inp.value = ""; inp.classList.remove("is-error"); }
+      const err = document.getElementById("c5-manual-err");
+      if (err) err.classList.remove("visible");
+      saveState();
+      updateQuickCopyPreview();
+    };
+    bindC5("c5-clear-top", clearC5);
+    bindC5("c5-clear", clearC5);
+    bindC5("c5-manual-start", () => applyManualQuickTime("start"));
+    bindC5("c5-manual-hit", () => applyManualQuickTime("hit"));
+    bindC5("c5-quick-30s", () => setC5BaseStart(getNowSecMs() + 30000));
+    bindC5("c5-quick-60s", () => setC5BaseStart(getNowSecMs() + 60000));
+    bindC5("c5-quick-90s", () => setC5BaseStart(getNowSecMs() + 90000));
+    bindC5("c5-quick-nextmin", () => {
+      const nowSec = getNowSecMs();
+      let nextMin = Math.ceil(nowSec / 60000) * 60000;
+      if (nextMin - nowSec < 30000) nextMin += 60000;
+      setC5BaseStart(nextMin);
+    });
+    bindC5("c5-nudge-m", () => { if (state.c5BaseStartMs) setC5BaseStart(state.c5BaseStartMs - 1000); });
+    bindC5("c5-nudge-p", () => { if (state.c5BaseStartMs) setC5BaseStart(state.c5BaseStartMs + 1000); });
+    bindC5("c5-copy", () => { const txt = buildQuickCopyText(); if (txt) copyText(txt, "c5-copy"); });
+    bindC5("c5-copy-preview", () => { const txt = buildQuickCopyText(); if (txt) copyText(txt, "c5-copy"); });
+    const c5Inp = document.getElementById("c5-manual-time");
+    if (c5Inp) {
+      c5Inp.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); applyManualQuickTime("start"); } });
+      c5Inp.addEventListener("input", () => {
+        c5Inp.classList.remove("is-error");
+        const err = document.getElementById("c5-manual-err");
+        if (err) err.classList.remove("visible");
       });
     }
 
