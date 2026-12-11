@@ -2776,9 +2776,19 @@
       accent-color: #10b981;
     }
     .pet-row input[type="number"] {
-      width: 74px;
-      min-height: 36px;
-      padding: 4px 8px;
+      width: 68px;
+      min-height: 34px;
+      padding: 4px 6px;
+      text-align: center;
+      font-family: var(--mono);
+      font-weight: 700;
+    }
+    .pet-row select.pet-lv-sel {
+      min-height: 34px;
+      padding: 4px 6px;
+      font-size: 0.78rem;
+      border-radius: 6px;
+      font-weight: 700;
     }
 
     /* Quick Attack Pane (C5: #1) */
@@ -3742,7 +3752,7 @@
         hdrMenuOpen: "☰ メニュー ▾",
         hdrMenuClose: "✕ 閉じる ▴",
         mC1PetPh: "例: 38",
-        mC1PetLbl: "ペット使用後秒数（グリズリー実測値）",
+        mC1PetLbl: "ペット(グリズリー)",
         quickRallyTag: "（5分集結）",
         quickProse: "砲台を頻繁に変えるときに、設定画面を開かずに<strong>名前と行軍秒数を直入れ</strong>してワンタップで集結指示をコピペ出力できる簡易ページです。",
         quickRemBtn: "👥 部隊－",
@@ -3965,7 +3975,7 @@
         hdrMenuOpen: "☰ Menu ▾",
         hdrMenuClose: "✕ Close ▴",
         mC1PetPh: "e.g. 38",
-        mC1PetLbl: "Pet Buff Seconds (Grizzly actual)",
+        mC1PetLbl: "Pet (Grizzly)",
         quickRallyTag: "(5m Rally)",
         quickProse: "When switching turrets rapidly, enter <strong>names and march seconds directly</strong> on this page and copy rally instructions in one tap.",
         quickRemBtn: "👥 -Squad",
@@ -4188,7 +4198,7 @@
         hdrMenuOpen: "☰ 메뉴 ▾",
         hdrMenuClose: "✕ 닫기 ▴",
         mC1PetPh: "예: 38",
-        mC1PetLbl: "펫 사용 후 행군 초 (그리즐리 실측)",
+        mC1PetLbl: "펫(그리즐리)",
         quickRallyTag: "(5분 집결)",
         quickProse: "공격 포대를 자주 바꿀 때 설정 창 없이 <strong>이름과 행군 초를 바로 입력</strong>해 원탭으로 집결 지시를 복사할 수 있습니다.",
         quickRemBtn: "👥 부대－",
@@ -4411,7 +4421,7 @@
         hdrMenuOpen: "☰ 選單 ▾",
         hdrMenuClose: "✕ 收起 ▴",
         mC1PetPh: "例: 38",
-        mC1PetLbl: "寵物加速後秒數（灰熊實測）",
+        mC1PetLbl: "寵物(灰熊)",
         quickRallyTag: "（5分集結）",
         quickProse: "頻繁切換砲台時，免開設定頁即可<strong>直接輸入名稱與行軍秒數</strong>，一鍵複製集結指示。",
         quickRemBtn: "👥 部隊－",
@@ -4634,7 +4644,7 @@
         hdrMenuOpen: "☰ Menü ▾",
         hdrMenuClose: "✕ Kapat ▴",
         mC1PetPh: "Örn: 38",
-        mC1PetLbl: "Evcil Hayvan Sn (Bozayı gerçek)",
+        mC1PetLbl: "Pet (Bozayı)",
         quickRallyTag: "(5dk Ralli)",
         quickProse: "Kule değiştirirken ayarları açmadan <strong>isim ve yürüyüş saniyesini direkt girip</strong> tek dokunuşla kopyalayın.",
         quickRemBtn: "👥 -Birlik",
@@ -4857,7 +4867,7 @@
         hdrMenuOpen: "☰ القائمة ▾",
         hdrMenuClose: "✕ إغلاق ▴",
         mC1PetPh: "مثال: 38",
-        mC1PetLbl: "ثواني الحيوان الأليف (الدب الفعلي)",
+        mC1PetLbl: "الحيوان (الدب)",
         quickRallyTag: "(حشد 5 دقائق)",
         quickProse: "عند تبديل الأبراج بسرعة، أدخل <strong>الأسماء وثواني المسير مباشرة</strong> وانسخ أوامر الحشد بنقرة واحدة.",
         quickRemBtn: "👥 -فريق",
@@ -5289,9 +5299,9 @@
       c1OnlyMineAudio: false,
       c1Muted: false,
       rallyMembers: [
-        { name: "", m: 0, s: 45, delay: 0, petOn: false, petSec: "" },
-        { name: "", m: 0, s: 45, delay: 0, petOn: false, petSec: "" },
-        { name: "", m: 0, s: 45, delay: 0, petOn: false, petSec: "" }
+        { name: "", m: 0, s: 45, delay: 0, petOn: false, petLv: 8, petSec: "", petManual: false },
+        { name: "", m: 0, s: 45, delay: 0, petOn: false, petLv: 8, petSec: "", petManual: false },
+        { name: "", m: 0, s: 45, delay: 0, petOn: false, petLv: 8, petSec: "", petManual: false }
       ],
       c2OffsetSec: 1,
       c2EnemyDepartMs: null,
@@ -5999,10 +6009,24 @@
     // ===== Pane 1 (Attack) Logic =====
     let c1Computed = [];
 
+    const GRIZZLY_PET_BONUS = {
+      1: 0.15, 2: 0.17, 3: 0.19, 4: 0.21,
+      5: 0.23, 6: 0.25, 7: 0.27, 8: 0.30
+    };
+    function calcPetPredictedSec(baseSec, petLv) {
+      const bonus = GRIZZLY_PET_BONUS[Number(petLv)] || 0;
+      if (!bonus || baseSec <= 0) return baseSec;
+      return Math.max(1, Math.round(baseSec / (1 + bonus)));
+    }
     function getAtkMarchSec(m) {
-      const petVal = Number(m && m.petSec);
-      if (m && m.petOn && Number.isFinite(petVal) && petVal > 0) return petVal;
-      return (Number(m && m.m) || 0) * 60 + (Number(m && m.s) || 0);
+      const baseSec = (Number(m && m.m) || 0) * 60 + (Number(m && m.s) || 0);
+      if (m && m.petOn) {
+        const manualVal = Number(m.petSec);
+        if (m.petManual && Number.isFinite(manualVal) && manualVal > 0) return manualVal;
+        const lv = Number(m.petLv) || 8;
+        return calcPetPredictedSec(baseSec, lv);
+      }
+      return baseSec;
     }
 
     function renderAttackHUD() {
@@ -6030,7 +6054,7 @@
           const marchSec = marches[idx];
           const waitSec = (maxMarch - marchSec) + m.delay;
           const isMine = idx === state.c1MineIdx;
-          const isPet = Boolean(m.petOn && Number(m.petSec) > 0);
+          const isPet = Boolean(m.petOn);
           const div = document.createElement("div");
           div.className = `hud-strip${isMine ? " is-mine" : ""}`;
           div.dataset.mineC1 = idx;
@@ -6038,7 +6062,7 @@
             <div class="hud-left">
               ${heroWithOffsetTag(ATK_HERO_ICONS[idx % ATK_HERO_ICONS.length], marchSec, waitSec)}
               <div class="hud-info">
-                <div class="hud-name">${isMine ? "★ " : ""}${esc(displayAllyName(m.name, idx))}${isPet ? `<span class="pet-badge">🐾 ${marchSec}s</span>` : ""}</div>
+                <div class="hud-name">${isMine ? "★ " : ""}${esc(displayAllyName(m.name, idx))}${isPet ? `<span class="pet-badge">🐾 Lv${Number(m.petLv) || 8}: ${marchSec}s</span>` : ""}</div>
                 <div class="hud-sub">${esc(t("lblMarch"))} ${formatMS(marchSec)} / ${esc(t("lblDelay"))} +${m.delay}s</div>
                 <div class="hud-cd hud-cd-inline">${esc(t("statusStandby"))}</div>
               </div>
@@ -6062,7 +6086,7 @@
         const startMs = state.c1BaseStartMs + waitSec * 1000;
         const hitMs = startMs + (state.c1RallySec + marchSec) * 1000;
         const isMine = idx === state.c1MineIdx;
-        const isPet = Boolean(m.petOn && Number(m.petSec) > 0);
+        const isPet = Boolean(m.petOn);
 
         c1Computed.push({ idx, name: displayAllyName(m.name, idx), startMs, hitMs, isMine });
 
@@ -6078,7 +6102,7 @@
           <div class="hud-left">
             ${heroWithOffsetTag(ATK_HERO_ICONS[idx % ATK_HERO_ICONS.length], marchSec, waitSec)}
             <div class="hud-info">
-              <div class="hud-name">${isMine ? "★ " : ""}${esc(displayAllyName(m.name, idx))}${isPet ? `<span class="pet-badge">🐾 ${marchSec}s</span>` : ""}</div>
+              <div class="hud-name">${isMine ? "★ " : ""}${esc(displayAllyName(m.name, idx))}${isPet ? `<span class="pet-badge">🐾 Lv${Number(m.petLv) || 8}: ${marchSec}s</span>` : ""}</div>
               <div class="hud-sub">${esc(t("lblMarch"))} ${formatMS(marchSec)} / ${esc(t("lblDelay"))} +${m.delay}s</div>
               <div class="hud-cd hud-cd-inline" id="c1-cd-${idx}">${cdInner}</div>
             </div>
@@ -7189,6 +7213,14 @@
       state.rallyMembers.forEach((m, idx) => {
         const row = document.createElement("div");
         row.className = "edit-row";
+        const curPetLv = Number(m.petLv) || 8;
+        const baseSec = (Number(m.m) || 0) * 60 + (Number(m.s) || 0);
+        const predictedSec = calcPetPredictedSec(baseSec, curPetLv);
+        const dispPetSec = (m.petManual && Number(m.petSec) > 0) ? m.petSec : predictedSec;
+        const lvOptions = [1, 2, 3, 4, 5, 6, 7, 8].map(lv => {
+          const pct = Math.round(GRIZZLY_PET_BONUS[lv] * 100);
+          return `<option value="${lv}"${lv === curPetLv ? " selected" : ""}>Lv${lv} (+${pct}%)</option>`;
+        }).join("");
         row.innerHTML = `
           <div class="field"><label>${esc(t("mC1RowName"))}</label><input type="text" value="${esc(m.name)}" placeholder="${esc(alphaSlot(idx))}" data-k="name" /></div>
           <div class="field"><label>${esc(t("mC1RowMarch"))}</label>
@@ -7201,25 +7233,51 @@
           <button type="button" class="del-2step" data-i18n="btnDelete">${esc(t("btnDelete"))}</button>
           <div class="pet-row">
             <label class="pet-chk-lbl"><input type="checkbox" ${m.petOn ? "checked" : ""} data-k="petOn" /><span>🐾 ${esc(t("mC1PetLbl"))}</span></label>
-            <input type="number" value="${m.petSec === undefined || m.petSec === null ? "" : esc(m.petSec)}" min="1" max="300" placeholder="${esc(t("mC1PetPh"))}" data-k="petSec" />
+            <select class="pet-lv-sel" data-k="petLv" aria-label="Pet Level">${lvOptions}</select>
+            <span class="ms-unit">→</span>
+            <input type="number" value="${esc(dispPetSec)}" min="1" max="300" placeholder="${esc(predictedSec)}" data-k="petSec" aria-label="Predicted Pet Seconds" />
             <span class="ms-unit">${esc(t("unitS"))}</span>
           </div>
         `;
-        row.querySelectorAll("input").forEach(inp => {
+        const petSecInp = row.querySelector('input[data-k="petSec"]');
+        const syncPredictedInput = () => {
+          const rm = state.rallyMembers[idx];
+          const bSec = (Number(rm.m) || 0) * 60 + (Number(rm.s) || 0);
+          const pred = calcPetPredictedSec(bSec, Number(rm.petLv) || 8);
+          if (petSecInp) {
+            petSecInp.placeholder = String(pred);
+            if (!rm.petManual) petSecInp.value = String(pred);
+          }
+        };
+        row.querySelectorAll("input, select").forEach(inp => {
           const handler = () => {
             const k = inp.dataset.k;
+            const rm = state.rallyMembers[idx];
             if (k === "petOn") {
-              state.rallyMembers[idx].petOn = inp.checked;
+              rm.petOn = inp.checked;
+              if (!rm.petLv) rm.petLv = 8;
+            } else if (k === "petLv") {
+              rm.petLv = Number(inp.value) || 8;
+              rm.petManual = false;
+              rm.petSec = "";
+              syncPredictedInput();
             } else if (k === "petSec") {
-              state.rallyMembers[idx].petSec = inp.value === "" ? "" : (Number(inp.value) || "");
+              if (inp.value === "") {
+                rm.petManual = false;
+                rm.petSec = "";
+              } else {
+                rm.petManual = true;
+                rm.petSec = Math.max(1, Number(inp.value) || 1);
+              }
             } else {
-              state.rallyMembers[idx][k] = k === "name" ? inp.value : (Number(inp.value) || 0);
+              rm[k] = k === "name" ? inp.value : (Number(inp.value) || 0);
+              if (k === "m" || k === "s") syncPredictedInput();
             }
             saveState();
             renderAttackHUD();
             if (typeof tickLoop === "function") tickLoop();
           };
-          inp.addEventListener(inp.type === "checkbox" ? "change" : "input", handler);
+          inp.addEventListener(inp.type === "checkbox" || inp.tagName === "SELECT" ? "change" : "input", handler);
         });
         make2StepDelete(row.querySelector(".del-2step"), () => {
           if (state.rallyMembers.length <= 1) return;
@@ -7339,7 +7397,7 @@
     });
     document.getElementById("m-c1-add").addEventListener("click", () => {
       if (state.rallyMembers.length >= 6) return;
-      state.rallyMembers.push({ name: "", m: 0, s: 45, delay: 0, petOn: false, petSec: "" });
+      state.rallyMembers.push({ name: "", m: 0, s: 45, delay: 0, petOn: false, petLv: 8, petSec: "", petManual: false });
       saveState();
       renderModalC1();
       renderAttackHUD();
