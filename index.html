@@ -2700,11 +2700,20 @@
       flex: 1 1 auto;
       min-width: 0;
     }
+    .pane-tools-row2 {
+      display: flex;
+      gap: 6px;
+      flex: 1 0 100%;
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
     .pane-tools .setup-highlight-btn,
     body[data-theme="white"] .pane-tools .setup-highlight-btn,
     body[data-theme="parchment"] .pane-tools .setup-highlight-btn {
-      flex: 1 0 100% !important;
-      width: 100% !important;
+      flex: 1 1 0 !important;
+      width: auto !important;
+      min-width: 0;
       max-width: 100% !important;
       box-sizing: border-box;
       min-height: 38px;
@@ -2714,6 +2723,31 @@
       border-color: #b45309 !important;
       color: #ffffff !important;
       box-shadow: 0 2px 8px rgba(180, 83, 9, 0.28);
+    }
+    .pane-tools-row2 .top-clear-btn {
+      flex: 0 0 auto;
+      min-width: 92px;
+      min-height: 38px;
+      padding: 0 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+    }
+    body[data-theme="white"] .pane-tools-row2 .top-clear-btn,
+    body[data-theme="parchment"] .pane-tools-row2 .top-clear-btn {
+      background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%);
+      border: 1.5px solid #cbd5e1;
+      color: #334155;
+      box-shadow: inset 0 1px 0 #ffffff, 0 2px 0 #cbd5e1;
+    }
+    .pane-tools-row2 .top-clear-btn:disabled {
+      opacity: 0.5;
+      cursor: default;
     }
     .pane-tools .setup-highlight-btn:hover {
       filter: brightness(1.08);
@@ -3455,7 +3489,10 @@
             <button type="button" class="mini-toggle" id="c1-disp-mode">🕒 時刻優先</button>
             <button type="button" class="mini-toggle" id="c1-filter-mine">🔊 全員鳴動</button>
             <button type="button" class="mini-toggle" id="c1-mute">🔔 音ON</button>
-            <button type="button" class="mini-toggle setup-highlight-btn" id="c1-open-setup" data-i18n="atkSetup">⚙ 編成・設定</button>
+            <div class="pane-tools-row2">
+              <button type="button" class="mini-toggle setup-highlight-btn" id="c1-open-setup" data-i18n="atkSetup">⚙ 編成・設定</button>
+              <button type="button" class="nudge-btn clear-btn top-clear-btn" id="c1-clear-top" data-i18n="btnClear">⏹ クリア</button>
+            </div>
           </div>
         </div>
 
@@ -3543,7 +3580,10 @@
             <button type="button" class="mini-toggle" id="c2-disp-mode">🕒 時刻優先</button>
             <button type="button" class="mini-toggle" id="c2-filter-mine">🔊 全員鳴動</button>
             <button type="button" class="mini-toggle" id="c2-mute">🔔 音ON</button>
-            <button type="button" class="mini-toggle setup-highlight-btn" id="c2-open-setup" data-i18n="defSetup">⚙ 編成・敵登録</button>
+            <div class="pane-tools-row2">
+              <button type="button" class="mini-toggle setup-highlight-btn" id="c2-open-setup" data-i18n="defSetup">⚙ 編成・敵登録</button>
+              <button type="button" class="nudge-btn clear-btn top-clear-btn" id="c2-clear-top" data-i18n="btnClear">⏹ クリア</button>
+            </div>
           </div>
         </div>
 
@@ -3631,7 +3671,10 @@
             <button type="button" class="mini-toggle" id="c4-disp-mode">🕒 時刻優先</button>
             <button type="button" class="mini-toggle" id="c4-filter-mine">🔊 全員鳴動</button>
             <button type="button" class="mini-toggle" id="c4-mute">🔔 音ON</button>
-            <button type="button" class="mini-toggle setup-highlight-btn" id="c4-open-setup" data-i18n="refSetup">⚙ 譲渡メンバー編集</button>
+            <div class="pane-tools-row2">
+              <button type="button" class="mini-toggle setup-highlight-btn" id="c4-open-setup" data-i18n="refSetup">⚙ 譲渡メンバー編集</button>
+              <button type="button" class="nudge-btn clear-btn top-clear-btn" id="c4-clear-top" data-i18n="btnClear">⏹ クリア</button>
+            </div>
           </div>
         </div>
 
@@ -5426,7 +5469,7 @@
         delete el.dataset.origText;
         applyOrnateIconToEl(el, "copy");
       });
-      document.querySelectorAll('#c1-clear, #c2-clear, #c4-clear, #c5-clear, #c5-clear-top').forEach(el => applyOrnateIconToEl(el, "clear"));
+      document.querySelectorAll('#c1-clear, #c2-clear, #c4-clear, #c5-clear, #c1-clear-top, #c2-clear-top, #c4-clear-top, #c5-clear-top').forEach(el => applyOrnateIconToEl(el, "clear"));
       document.querySelectorAll('#btn-heal-modal').forEach(el => applyOrnateIconToEl(el, "heal"));
       document.querySelectorAll('#btn-audio-test-quick').forEach(el => applyOrnateIconToEl(el, "speaker"));
       document.querySelectorAll('#c5-add-member, #c5-rem-member').forEach(el => applyOrnateIconToEl(el, "squad"));
@@ -6329,6 +6372,8 @@
       if (typeof decorateDynamicIcons === "function") decorateDynamicIcons();
       const c1ClearBtn = document.getElementById("c1-clear");
       if (c1ClearBtn) c1ClearBtn.disabled = !state.c1BaseStartMs;
+      const c1ClearTop = document.getElementById("c1-clear-top");
+      if (c1ClearTop) c1ClearTop.disabled = !state.c1BaseStartMs;
 
       const listEl = document.getElementById("c1-hud-list");
       listEl.innerHTML = "";
@@ -7950,6 +7995,15 @@
     };
     bindC5("c5-clear-top", clearC5);
     bindC5("c5-clear", clearC5);
+    [["c1-clear-top", "c1-clear"], ["c2-clear-top", "c2-clear"], ["c4-clear-top", "c4-clear"]].forEach(([topId, bottomId]) => {
+      const topBtn = document.getElementById(topId);
+      if (topBtn) {
+        topBtn.addEventListener("click", () => {
+          const b = document.getElementById(bottomId);
+          if (b) b.click();
+        });
+      }
+    });
     bindC5("c5-manual-start", () => applyManualQuickTime("start"));
     bindC5("c5-manual-hit", () => applyManualQuickTime("hit"));
     bindC5("c5-quick-30s", () => setC5BaseStart(getNowSecMs() + 30000));
