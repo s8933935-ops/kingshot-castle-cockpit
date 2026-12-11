@@ -284,7 +284,7 @@
         <a href="#setup" data-i18n="toc1">1. 事前準備（4タブ・テーマ・音声・時計校正）</a>
         <a href="#atk" data-i18n="toc2">2. 攻撃：同時着弾・1秒差連撃の使い方</a>
         <a href="#def" data-i18n="toc3">3. 防衛：援軍差し込み（最大15名）の使い方</a>
-        <a href="#ref" data-i18n="tocRef">4. 補充：敵連撃1発目直後の着弾逆算の使い方</a>
+        <a href="#ref" data-i18n="tocRef">4. 譲渡（独立名簿・最大10名）＆⚡簡易攻撃の使い方</a>
         <a href="#heal" data-i18n="toc4">5. 継戦：10秒設定「小分け治療」の使い方</a>
         <a href="#faq" data-i18n="toc5">6. よくある質問・トラブル対策</a>
       </nav>
@@ -293,7 +293,7 @@
     <section class="card" id="setup">
       <h2 data-i18n="s1Title">1. 事前準備（本番前1分で完了）</h2>
       <ol>
-        <li data-i18n="s1Step1"><strong>4タブ本番コックピット＆3色テーマ：</strong> 初期状態で本番用の4タブ画面（⚔攻撃／🛡防衛／🔄補充／🏥治療）が開きます。横画面PC・タブレットでは左に「攻撃」、右に「防衛⇔補充」切替が同時表示され、ヘッダーの<strong>「🏥 治療」</strong>ボタンからモーダルを開けます。ヘッダー右上のテーマ切替から <strong>🌑ダーク／☀白背景／📜羊皮紙</strong> もお好みで選べます。</li>
+        <li data-i18n="s1Step1"><strong>4タブ本番コックピット＆3色テーマ：</strong> 初期状態で本番用の4タブ画面（⚔攻撃／🛡防衛／🔄譲渡／⚡簡易攻撃）が開きます。横画面PC・タブレットでは左に「攻撃」、右に「防衛⇔補充」切替が同時表示され、ヘッダーの<strong>「🏥 治療」</strong>ボタンからモーダルを開けます。ヘッダー右上のテーマ切替から <strong>🌑ダーク／☀白背景／📜羊皮紙</strong> もお好みで選べます。</li>
         <li data-i18n="s1Step2"><strong>「🔊 音テスト」で音声を解放＆事前チェック：</strong> ブラウザの仕様上、最初に1回タップして音声を解放する必要があります。ヘッダーの<strong>「🔊 音テスト」</strong>を押すと英語女性アナウンサーの <code>3 → 2 → 1 → Zero!</code> が再生され、スマホ・iPhoneでも確実に音が鳴る状態になります。</li>
         <li data-i18n="s1Step3"><strong>「🌙 点灯維持」をONにする：</strong> 5時間の王城戦中にスマホやタブレットが自動スリープするのを防ぎます。</li>
         <li data-i18n="s1Step4"><strong>「⚙ 時計・音」でUTC校正＆音声設定：</strong> 巨大UTC時計とゲーム画面上部のUTC時計を見比べ、ズレがあれば <code>-1秒 / +1秒</code> で補正します。同じポップオーバー内で<strong>音声タイプ（英語音声＋電子音／英語音声のみ／電子音のみ）</strong>、<strong>カウントダウンパターン（10・5・4・3・2・1・0 等）</strong>、および音声先読み（<strong>-200ms推奨</strong>／Bluetooth時は<strong>-400ms</strong>）を設定できます。</li>
@@ -335,7 +335,7 @@
     </section>
 
     <section class="card ref" id="ref">
-      <h2 data-i18n="sRefTitle">4. 補充：敵連撃1発目直後の着弾逆算の使い方</h2>
+      <h2 data-i18n="sRefTitle">4. 譲渡（独立名簿・最大10名）＆⚡簡易攻撃の使い方</h2>
       <ol>
         <li data-i18n="sRefStep1"><strong>敵1発目の着弾時刻を手入力（または1タップ取込）：</strong> 敵の連続集結に対して、1発目の着弾時刻（<code>1420</code> / <code>14:20:00</code> などコロン省略OK）を入力して<strong>「🎯 着弾で逆算」</strong>を押すだけ！防衛タブで同期済みなら<strong>「🛡 防衛の敵着弾を取込」</strong>、味方奪取直後の補充なら<strong>「⚔ 攻撃の着弾を取込」</strong>で1タップ反映もできます。</li>
         <li data-i18n="sRefStep2"><strong>着弾オフセットを選ぶ（既定 +1秒）：</strong> 1発目の何秒後に補充を着弾させるかを <code>+0s(同時) / +1s(推奨) / +2s / +3s / +5s</code> からワンタップで選べます（防衛タブとは独立して保存）。</li>
@@ -402,7 +402,7 @@
         lgGo: "0秒：緑全面反転（GO!!）",
         lgPass: "通過後：減光",
         s2Title: "2. 攻撃：同時着弾・1秒差連撃の使い方",
-        s2Step1: "<strong>「⚙ 編成・設定」を開く：</strong> 攻撃目標（王城・各砲台）と集結時間（標準5分）を選び、集結主メンバーの名前・行軍時間（分・秒）・着弾ズレ（同時=0秒、連撃=+1秒）を入力します。英雄アイコンの下に基準点との差（<code>50s</code> / <code>基準+12s</code>）が一覧表示されます。",
+        s2Step1: "<strong>「⚙ 編成・設定」＆🐾ペット予測を開く：</strong> 攻撃目標（王城・各砲台）と集結時間（標準5分）を選び、集結主の名前・行軍時間・ズレを入力します（初期名 <code>A/B/C</code> は半透明なので消さずに即入力OK）。各メンバーの<strong>「🐾 ペット(グリズリー) Lv1(+15%)〜Lv8(+30%)」</strong>を選ぶと発動後の予測秒数を自動計算し、チェックON/OFFで通常⇔ペット秒数を1タップ切替できます（実測が1秒ズレる場合は秒数欄で直接微調整OK）。",
         s2Step2: "<strong>自分の行をタップして「★自枠」にする：</strong> 自分の行が大きく表示されます。「★自枠のみ鳴動」をONにすると、自分の番だけ音声・チャイムで通知されます。",
         s2Step3: "<strong>時刻手入力 or ワンタップ開始＆コピペ：</strong> <code>1200</code> や <code>12:00:30</code>（コロン省略OK）を入力して<strong>「集結開始でセット」「着弾で逆算」</strong>を押すか、ワンタップ（<code>30秒後 / 60秒後 / 90秒後 / 次の00秒(30s+)</code>）で即セットできます。下部のプレビュー枠には<strong>「基準の集結開始時刻 ＋ 他の人は +●秒後」</strong>のシンプル形式で即時表示され、タップでコピーできます。",
         s2Tip: "<strong>💡 安全設計：</strong>「次の00秒 (30s+)」は残り30秒未満のときに自動的にその次の00秒へ飛ばすため、チャット共有前に開始してしまう事故を防ぎます。",
@@ -411,7 +411,7 @@
         s3Step2: "<strong>チャットから一括登録も可能：</strong> 同盟チャットで集めた行軍リストを下の形式で貼り付けて「一括取り込み」を押せば、15名を一瞬で登録できます。",
         s3Step3: "<strong>本番は2タップ（2秒）で同期：</strong> 敵が5分集結を立てたら、①下の敵プリセットをタップ → ②ゲーム画面の敵集結残り時間がちょうど 4:30 / 4:00 / 3:30 / 3:00 になった瞬間に同期ボタンを1タップ！",
         s3Step4: "<strong>発進時刻（何分何秒）と基準差で迷わず出征：</strong> 同期した瞬間に各メンバーが<strong>「何分何秒（UTC）に発進するか」</strong>が大きく表示され（右上の「🕒 時刻優先／⏱ 残り秒優先」で切替可能）、英雄アイコン下には基準差も表示されます（コピペ文面には含まれません）。「★自枠」は最上部に固定され、押し間違えても10秒間は「↩ 同期を戻す」、敵集結が解散した時は<strong>「⏹ クリア」</strong>で即リセットできます。",
-        s3Tip: "<strong>🔊 耳で攻撃と聴き分け＆🐾ペット秒数トグル：</strong> 攻撃タブの設定画面では各メンバーに<strong>「🐾 ペット使用後秒数」</strong>を手動ON/OFFで登録可能。また英語女性アナウンサー音声（10・5〜0）に加え、電子音は攻撃＝低音、防衛・譲渡＝高音に分離しています。",
+        s3Tip: "<strong>🔊 耳で攻撃と聴き分け＆🐾ペット自動予測：</strong> 攻撃タブは英語女性アナウンサー音声（10・5〜0）＋低音電子音、防衛・譲渡は高音電子音に分離しています。また攻撃設定のグリズリーLv自動予測により、ペット発動中・効果切れの切り替えも一瞬で完了します。",
         sRefTitle: "4. 譲渡（独立名簿）＆⚡簡易攻撃の使い方",
         sRefStep1: "<strong>🔄 譲渡タブ（シンプル着弾逆算・独立名簿最大10名）：</strong> 王城や砲台の譲渡時に、目標の着弾時刻（<code>1420</code> / <code>14:20:00</code> などコロン省略OK）を入力して<strong>「🎯 着弾で逆算」</strong>を押すだけ！防衛タブとは独立した名簿（最大10名）で管理でき、下のチップで今回発進する人だけON/OFFしてスッキリした <code>【譲渡】</code> 文面をコピーできます。",
         sRefStep2: "<strong>⚡ 簡易攻撃タブ（直入れ即コピペ）：</strong> 攻める砲台を頻繁に変えるときに、設定画面を開かず<strong>画面内で直接「名前・行軍秒数」を入力</strong>し、<code>30s/60s/90s/次の00秒</code> や時刻指定から即コピペできます（<code>👥 部隊＋/－</code> で人数増減OK）。",
@@ -452,7 +452,7 @@
         lgGo: "0s: Full Lime Flash (GO!!)",
         lgPass: "Passed: Dimmed",
         s2Title: "2. Attack: Synchronized & Chain Rallies",
-        s2Step1: "<strong>Open Setup (⚙):</strong> Select the target (Castle / Turrets), rally duration (5m default), and enter each rally leader's march time (min/sec) and arrival delay (0s = simultaneous, +1s = chain). Base-offset tags (<code>50s</code> / <code>Base+12s</code>) appear under each hero icon.",
+        s2Step1: "<strong>Open Setup (⚙) & 🐾 Pet Auto-Prediction:</strong> Select target, rally duration (5m), and enter each leader's march time and delay (translucent <code>A/B/C</code> placeholders need no erasing). Choose <strong>🐾 Pet (Grizzly) Lv1 (+15%)–Lv8 (+30%)</strong> to auto-predict buffed march seconds, toggle ON/OFF in one tap, or fine-tune the seconds field directly.",
         s2Step2: "<strong>Tap Your Row for ★ My Slot:</strong> Highlights your countdown in extra-large digits. Toggle '★ My Slot Only' to hear voice/chime cues only for your own rally.",
         s2Step3: "<strong>Manual UTC Input or One-Tap Launch & Copy:</strong> Enter a UTC time like <code>1200</code> or <code>12:00:30</code> (colons optional) and tap <strong>'Set Rally Start'</strong> or <strong>'Calc from Hit'</strong>, or use one-tap buttons (<code>30s / 60s / 90s / Next :00 (30s+)</code>). The live preview outputs a clean <strong>Base Rally Start + '+Ns'</strong> schedule ready for 1-tap copy.",
         s2Tip: "<strong>💡 Safety Buffer:</strong> 'Next :00 (30s+)' skips to the following minute when less than 30s remain, preventing accidental launches before sharing.",
@@ -461,7 +461,7 @@
         s3Step2: "<strong>Bulk Paste Import:</strong> Paste march times collected from Discord/chat in the format below to import up to 15 defenders instantly.",
         s3Step3: "<strong>2-Tap Live Sync:</strong> When an enemy starts a 5m rally, (1) tap the enemy preset chip, then (2) tap the matching remaining-time button (4:30 / 4:00 / 3:30 / 3:00) the exact instant the in-game timer hits it.",
         s3Step4: "<strong>Departure Clock Focus, Undo & Clear:</strong> Once synced, each member's exact departure clock time (<code>MM:SS</code> UTC) is highlighted prominently (toggle '🕒 Clock First' / '⏱ Countdown' anytime) with base-offset tags under hero icons (excluded from copy text). ★ My Slot stays pinned on top, '↩ Undo' restores mistakes within 10s, and <strong>'⏹ Clear'</strong> resets immediately.",
-        s3Tip: "<strong>🔊 Audio Separation & 🐾 Pet Buff Toggle:</strong> In Attack Setup, each member supports a manual <strong>🐾 Pet Buff Seconds</strong> checkbox for instant switching. Recorded English voice countdown (10·5-0) plus distinct beeps separate Attack from Defense/Transfer.",
+        s3Tip: "<strong>🔊 Audio Separation & 🐾 Pet Prediction:</strong> Features recorded English voice countdown (10·5-0) plus distinct beeps (low tone for Attack, high tone for Defense/Transfer). Grizzly Lv1–Lv8 auto-prediction lets you switch pet ON/OFF instantly.",
         sRefTitle: "4. Transfer (Independent Roster) & ⚡ Quick Attack",
         sRefStep1: "<strong>🔄 Transfer Tab (Simple Hit Reverse Calc, Max 10):</strong> Enter the target hit time (UTC, colon optional) and tap <strong>'🎯 Calc from Hit'</strong>. Uses its own independent roster (up to 10) separate from Defense, with one-tap chips and clean <code>[Transfer]</code> chat copy.",
         sRefStep2: "<strong>⚡ Quick Attack Tab (Direct Input & Instant Copy):</strong> When switching turrets frequently, enter <strong>names and march seconds directly on the page</strong> and copy rally plans in one tap (<code>+Squad / -Squad</code> supported).",
@@ -502,7 +502,7 @@
         lgGo: "0초: 라임 전체 반전 (GO!!)",
         lgPass: "경과 후: 어둡게 처리",
         s2Title: "2. 공격: 동시 착탄・1초 연격 사용법",
-        s2Step1: "<strong>「⚙ 편성・설정」 열기:</strong> 목표(왕성/포대)와 집결 시간(기본 5분)을 고르고 집결장의 이름・행군 시간(분/초)・착탄 간격(동시=0초, 연격=+1초)을 입력합니다. 영웅 아이콘 아래에 기준차(<code>50s</code> / <code>기준+12s</code>)가 표시됩니다.",
+        s2Step1: "<strong>「⚙ 편성・설정」 & 🐾 펫 자동 예측:</strong> 목표와 집결 시간(5분), 각 집결장의 행군 시간과 간격을 입력합니다(반투명 <code>A/B/C</code>로 지울 필요 없음). 각 멤버의 <strong>🐾 펫(그리즐리) Lv1(+15%)~Lv8(+30%)</strong>를 선택하면 예측 초수가 자동 계산되며 체크 ON/OFF로 즉시 전환(직접 1초 미세조정 가능)됩니다.",
         s2Step2: "<strong>내 줄을 탭하여 「★내 슬롯」 지정:</strong> 내 카운트다운이 크게 표시됩니다. '★내 슬롯만 알림'을 켜면 내 차례에만 알림이 울립니다.",
         s2Step3: "<strong>UTC 직접 입력 또는 1탭 시작 & 복사:</strong> <code>1200</code> / <code>12:00:30</code>(콜론 생략 가능)을 입력해 <strong>'집결 시작으로 설정' / '착탄 역산'</strong>하거나 <code>30초/60초/90초/다음 00초(30s+)</code>로 바로 시작하세요. 미리보기에는 <strong>'기준 집결 시작 + N초 후'</strong> 형식으로 자동 표시됩니다.",
         s2Tip: "<strong>💡 안전 설계:</strong> '다음 00초(30s+)'는 남은 시간이 30초 미만이면 자동으로 다음 분 00초로 넘겨 공유 전 시작되는 사고를 막아줍니다.",
@@ -511,7 +511,7 @@
         s3Step2: "<strong>채팅 일괄 붙여넣기 지원:</strong> 아래 형식으로 붙여넣어 최대 15명을 한 번에 등록할 수 있습니다.",
         s3Step3: "<strong>실전 2탭(2초) 동기화:</strong> 적이 5분 집결을 열면 ①하단 적 프리셋 탭 → ②인게임 집결 남은 시간이 정확히 4:30 / 4:00 / 3:30 / 3:00일 때 동기화 버튼 1탭!",
         s3Step4: "<strong>발진 시각 우선 표시・되돌리기・초기화:</strong> 동기화 즉시 각 멤버의 발진 시각(UTC)이 크게 표시되며('🕒 시각 우선/⏱ 남은 초' 전환 가능), 영웅 아이콘 아래 기준차가 표시됩니다(복사문 제외). 잘못 눌렀다면 10초 내 '↩ 되돌리기'로 복구하세요.",
-        s3Tip: "<strong>🔊 소리 구분 & 🐾 펫 초수 토글:</strong> 공격 설정에서 각 멤버별 <strong>🐾 펫 사용 후 초수</strong>를 수동 ON/OFF할 수 있습니다. 영어 음성 카운트다운과 저음/고음 비프로 공격과 방어/양도를 귀로 구분합니다.",
+        s3Tip: "<strong>🔊 소리 구분 & 🐾 펫 자동 예측:</strong> 영어 음성 카운트다운과 저음(공격)/고음(방어·양도) 비프로 귀로 구분하며, 그리즐리 Lv1~8 자동 예측으로 펫 발동/종료 전환이 간편합니다.",
         sRefTitle: "4. 양도(독립 명단) & ⚡ 간편공격 사용법",
         sRefStep1: "<strong>🔄 양도 탭 (간편 착탄 역산 · 최대 10명):</strong> 목표 착탄 시각(UTC)만 입력하면 방어와 분리된 독립 명단(최대 10명)의 출발 시각을 계산하고 깔끔한 <code>【양도】</code> 문구로 복사합니다.",
         sRefStep2: "<strong>⚡ 간편공격 탭 (직접 입력 · 즉시 복사):</strong> 포대를 자주 바꿀 때 설정 창 없이 <strong>화면에서 이름과 행군 초를 바로 입력</strong>해 원탭으로 집결 지시를 복사합니다.",
@@ -552,7 +552,7 @@
         lgGo: "0秒：全綠反白（GO!!）",
         lgPass: "已過：變暗淡出",
         s2Title: "2. 進攻：同時集結・1秒連擊用法",
-        s2Step1: "<strong>開啟「⚙ 編隊設定」：</strong> 選擇目標與集結時間（預設5分鐘），填入車頭名稱、行軍時間與落地間隔。英雄頭像下方會顯示基準差（<code>50s</code> / <code>基準+12s</code>）。",
+        s2Step1: "<strong>開啟「⚙ 編隊設定」＆🐾寵物自動預測：</strong> 選擇目標與集結時間（5分），填入行軍時間與間隔（半透明 <code>A/B/C</code> 免刪除直接輸入）。選擇 <strong>🐾 寵物(灰熊) Lv1(+15%)～Lv8(+30%)</strong> 即可自動推算加速秒數，勾選 ON/OFF 一鍵切換（亦可手動微調1秒）。",
         s2Step2: "<strong>點擊自己的欄位設為「★我的欄位」：</strong> 倒數數字會放大顯示；開啟「★僅提醒我的欄位」即可只在輪到自己時提醒。",
         s2Step3: "<strong>UTC 手動輸入或一鍵開始＆複製：</strong> 輸入 <code>1200</code> / <code>12:00:30</code>（免冒號）點擊<strong>「以集結開始設定」／「落地反推」</strong>，或使用 <code>30秒/60秒/90秒/下個00秒(30s+)</code>。下方預覽會以<strong>「基準集結開始 ＋ +●秒後」</strong>簡潔格式即時呈現。",
         s2Tip: "<strong>💡 防呆設計：</strong>「下個00秒(30s+)」在距離整分不足30秒時會自動跳至下一個整分，避免還沒複製發群就開始。",
@@ -561,7 +561,7 @@
         s3Step2: "<strong>支援聊天紀錄批次匯入：</strong> 依下方格式貼上名單，一鍵匯入最多15名防守成員。",
         s3Step3: "<strong>實戰2鍵（2秒）同步：</strong> 敵方開5分集結時，①點選下方敵方預設 → ②盯著遊戲內集結剩餘時間，剛好跳到 4:30 / 4:00 / 3:30 / 3:00 的瞬間點擊同步按鈕！",
         s3Step4: "<strong>出發時刻優先、基準差與復原：</strong> 同步後會醒目顯示各成員出發時刻（UTC，可切換「🕒 時刻優先／⏱ 剩餘秒」），頭像下方顯示基準差（不混入複製文）。按錯可在10秒內按「↩ 復原同步」。",
-        s3Tip: "<strong>🔊 音效區分＆🐾寵物秒數開關：</strong> 攻擊設定支援手動勾選<strong>🐾 寵物加速後秒數</strong>。搭配英文語音倒數與高低音提示，輕鬆聽聲辨別攻擊與防守／轉讓。",
+        s3Tip: "<strong>🔊 音效區分＆🐾寵物自動預測：</strong> 搭配英文語音倒數與高低音提示（攻擊＝低音、防守/轉讓＝高音），灰熊 Lv1～8 自動預測讓開關寵物加速更輕鬆。",
         sRefTitle: "4. 轉讓（獨立名單）＆⚡簡易攻擊用法",
         sRefStep1: "<strong>🔄 轉讓分頁（精簡落地反推・獨立名單最多10名）：</strong> 輸入目標落地時間（UTC）即可反推發兵時刻，與防守名單完全分離，並輸出精簡的 <code>【轉讓】</code> 複製格式。",
         sRefStep2: "<strong>⚡ 簡易攻擊分頁（直接輸入即時複製）：</strong> 頻繁換目標時，免開設定視窗即可<strong>直接輸入名稱與行軍秒數</strong>並一鍵複製集結指示。",
@@ -602,7 +602,7 @@
         lgGo: "0sn: Tam Yeşil Flaş (GO!!)",
         lgPass: "Geçti: Soluk",
         s2Title: "2. Saldırı: Eşzamanlı & Zincir Ralli Kullanımı",
-        s2Step1: "<strong>「⚙ Kadro & Ayar」 Açın:</strong> Hedefi ve ralli süresini (5dk) seçip yürüyüş sürelerini ve gecikmeleri girin. Kahraman ikonları altında baz farkı (<code>50s</code> / <code>Baz+12s</code>) görünür.",
+        s2Step1: "<strong>Ayarlar (⚙) & 🐾 Pet Otomatik Tahmin:</strong> Hedefi, ralli süresini (5dk) ve yürüyüş sürelerini girin (<code>A/B/C</code> silmeden yazılır). <strong>🐾 Pet (Bozayı) Lv1(+15%)–Lv8(+30%)</strong> seçimiyle hızlandırılmış süre otomatik hesaplanır; tek tıkla AÇ/KAPA veya elle ince ayar yapabilirsiniz.",
         s2Step2: "<strong>Kendi Satırınıza Dokunup ★ Yapın:</strong> Kendi geri sayımınız büyür ve '★ Sadece Benim Sıram' ile yalnızca kendi sıranızda uyarı alırsınız.",
         s2Step3: "<strong>Manuel UTC veya Tek Dokunuşla Başlat & Kopyala:</strong> <code>1200</code> / <code>12:00:30</code> girip <strong>'Ralli Başlangıcı' / 'Vuruştan Hesapla'</strong> ya da <code>30sn/60sn/90sn/Sonraki :00(30s+)</code> kullanın. Önizleme <strong>Baz Başlangıç + '+Nsn'</strong> formatında hazırdır.",
         s2Tip: "<strong>💡 Güvenlik Payı:</strong> 'Sonraki :00 (30s+)', 30 saniyeden az kaldıysa otomatik olarak bir sonraki dakikaya atlar.",
@@ -611,7 +611,7 @@
         s3Step2: "<strong>Sohbetten Toplu Ekleme:</strong> Aşağıdaki formatta yapıştırarak tek seferde 15 savunmacıyı kaydedebilirsiniz.",
         s3Step3: "<strong>Canlı Savaşta 2 Dokunuşla Senkron:</strong> Düşman 5dk ralli açtığında ①düşman liderini seçin → ②oyun içi kalan süre tam 4:30 / 4:00 / 3:30 / 3:00 olduğunda senkron butonuna basın!",
         s3Step4: "<strong>Çıkış Saati Önceliği, Geri Al & Temizle:</strong> Senkron sonrası her üyenin kesin çıkış UTC saati öne çıkar; yanlış basarsanız 10sn içinde '↩ Geri Al' kullanın.",
-        s3Tip: "<strong>🔊 Ses Ayrımı & 🐾 Evcil Hayvan Sn:</strong> Saldırı ayarlarında her üye için manuel <strong>🐾 Evcil Hayvan Sn</strong> kutusu bulunur. İngilizce sesli geri sayım ve farklı tonlar ile kolayca ayırt edilir.",
+        s3Tip: "<strong>🔊 Ses Ayrımı & 🐾 Pet Tahmini:</strong> İngilizce sesli geri sayım ve farklı tonlar (Saldırı=kalın, Savunma/Devir=ince) ile kolayca ayırt edilir; Bozayı Lv1–8 otomatik tahminiyle anında geçiş yapın.",
         sRefTitle: "4. Devir (Bağımsız Liste) & ⚡ Hızlı Saldırı",
         sRefStep1: "<strong>🔄 Devir Sekmesi (Basit Vuruş Hesabı, Maks. 10):</strong> Hedef vuruş saatini (UTC) girin; savunmadan bağımsız listeden (maks. 10) çıkış saatlerini hesaplayıp temiz <code>[Devir]</code> metnini kopyalayın.",
         sRefStep2: "<strong>⚡ Hızlı Saldırı Sekmesi:</strong> Kule değiştirirken ayarlara girmeden <strong>isim ve saniyeyi direkt girip</strong> tek tıkla kopyalayın.",
@@ -652,7 +652,7 @@
         lgGo: "0ث: وميض أخضر كامل (GO!!)",
         lgPass: "مضى: خافت",
         s2Title: "2. الهجوم: الحشد المتزامن والمتتالي",
-        s2Step1: "<strong>افتح 「⚙ الإعدادات」:</strong> اختر الهدف ومدة الحشد وأدخل وقت مسيرة كل قائد وفارق الوصول. يظهر الفارق عن المرجع أسفل أيقونة كل بطل.",
+        s2Step1: "<strong>افتح الإعدادات (⚙) وتوقع 🐾 الحيوان الأليف:</strong> اختر الهدف ومدة الحشد وأدخل ثواني المسير. باختيار <strong>🐾 الحيوان (الدب) Lv1(+15%)–Lv8(+30%)</strong> يتم حساب الثواني المتوقعة تلقائياً مع تبديل فوري ON/OFF وإمكانية التعديل اليدوي.",
         s2Step2: "<strong>اضغط على صفك لتمييزه بـ ★:</strong> يكبر العداد الخاص بك ومع خيار '★ دوري فقط' تسمع التنبيه لدورك فقط.",
         s2Step3: "<strong>إدخال UTC يدوي أو بدء بلمسة واحدة:</strong> أدخل <code>1200</code> / <code>12:00:30</code> واضغط <strong>「ضبط بدء الحشد」 / 「حساب من الوصول」</strong> أو أزرار <code>30ث/60ث/90ث/الدقيقة التالية(30ث+)</code>، وتُنسخ الرسالة بتنسيق <strong>المرجع + الفارق بالثواني</strong>.",
         s2Tip: "<strong>💡 هامش الأمان:</strong> خيار 'الدقيقة التالية (30ث+)' ينتقل تلقائياً للدقيقة التي تليها إذا تبقى أقل من 30 ثانية.",
@@ -661,7 +661,7 @@
         s3Step2: "<strong>الاستيراد الجماعي من الدردشة:</strong> الصق القائمة بالتنسيق أدناه لإضافة حتى 15 لاعباً دفعة واحدة.",
         s3Step3: "<strong>مزامنة فورية بلمستين (ثانيتين):</strong> عند فتح العدو لحشد 5 دقائق: ①اختر العدو → ②اضغط زر المزامنة (4:30 / 4:00 / 3:30 / 3:00) لحظة تطابق مؤقت اللعبة!",
         s3Step4: "<strong>أولوية وقت الإرسال والتراجع:</strong> يظهر وقت الإرسال (UTC) لكل عضو بوضوح مع إمكانية '↩ تراجع' خلال 10 ثوانٍ.",
-        s3Tip: "<strong>🔊 تمييز الصوت و 🐾 ثواني الحيوان الأليف:</strong> يدعم إعداد الهجوم خانة يدوية لثواني <strong>🐾 الحيوان الأليف</strong> لكل عضو، مع عد تنازلي صوتي بالإنجليزية ونغمات مميزة.",
+        s3Tip: "<strong>🔊 تمييز الصوت وتوقع 🐾 الحيوان الأليف:</strong> عد تنازلي صوتي بالإنجليزية مع نغمات مميزة بين الهجوم والدفاع/التسليم، وتوقع تلقائي لمستويات الدب Lv1–Lv8.",
         sRefTitle: "4. التسليم (قائمة مستقلة) و ⚡ الهجوم السريع",
         sRefStep1: "<strong>🔄 تبويب التسليم (قائمة مستقلة حتى 10):</strong> أدخل وقت الوصول المستهدف (UTC) لحساب أوقات الانطلاق فوراً بقائمة مستقلة عن الدفاع مع نسخ منسق <code>[تسليم]</code>.",
         sRefStep2: "<strong>⚡ تبويب الهجوم السريع:</strong> أدخل <strong>الأسماء وثواني المسير مباشرة</strong> على الصفحة وانسخ أوامر الحشد بنقرة واحدة.",
