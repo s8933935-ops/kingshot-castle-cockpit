@@ -2647,6 +2647,27 @@
       border-color: #b45309;
       color: #451a03;
     }
+    .copy-preview-hdr {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .copy-char-stat {
+      font-size: 0.72rem;
+      font-family: var(--mono);
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .copy-char-stat.is-warn {
+      color: #ef4444;
+    }
+    .dock-live-clock {
+      margin-bottom: 8px;
+      padding: 6px 10px;
+      font-size: 0.8rem;
+    }
 
     body[data-theme="white"] .p-tab,
     body[data-theme="parchment"] .p-tab {
@@ -3157,17 +3178,18 @@
           <div class="copy-preview-wrap">
             <div class="copy-preview-hdr">
               <span data-i18n="copyPreviewLabel">📋 チャット共有プレビュー（タップでコピー）</span>
+              <span class="copy-char-stat" id="c2-copy-stat"></span>
             </div>
             <pre class="copy-preview-box is-empty" id="c2-copy-preview" role="region" aria-live="polite"></pre>
           </div>
         </div>
       </section>
 
-      <!-- ===== PANE 2B: REINFORCEMENT / REFILL (C4) ===== -->
+      <!-- ===== PANE 2B: TRANSFER / HANDOVER (C4) ===== -->
       <section class="pane-section ref-pane" id="pane-ref">
         <div class="pc-right-switch" aria-label="Right Pane Switch">
           <button type="button" class="pc-right-btn" data-pc-right="def"><span data-i18n="ptabDef">🛡 防衛</span> <span class="tab-badge" id="pcbadge-def-2">--</span></button>
-          <button type="button" class="pc-right-btn is-active-ref" data-pc-right="ref"><span data-i18n="ptabRef">🔄 補充</span> <span class="tab-badge" id="pcbadge-ref-2">--</span></button>
+          <button type="button" class="pc-right-btn is-active-ref" data-pc-right="ref"><span data-i18n="ptabRef">🔄 譲渡</span> <span class="tab-badge" id="pcbadge-ref-2">--</span></button>
         </div>
         <div class="pane-header">
           <h2 class="pane-title">
@@ -3175,33 +3197,28 @@
               <path d="M4 12a8 8 0 0 1 13.66-5.66L20 8.5M20 4v4.5h-4.5" stroke="#c084fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
               <path d="M20 12a8 8 0 0 1-13.66 5.66L4 15.5M4 20v-4.5h4.5" stroke="#d4af37" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
-            <span data-i18n="refTitle">補充：連撃1発目直後の着弾逆算</span>
+            <span data-i18n="refTitle">譲渡：着弾時刻からの発進逆算</span>
           </h2>
           <div class="pane-tools">
             <button type="button" class="mini-toggle" id="c4-disp-mode">🕒 時刻優先</button>
             <button type="button" class="mini-toggle" id="c4-filter-mine">🔊 全員鳴動</button>
             <button type="button" class="mini-toggle" id="c4-mute">🔔 音ON</button>
-            <button type="button" class="mini-toggle" id="c4-open-setup" data-i18n="refSetup">⚙ メンバー編集</button>
+            <button type="button" class="mini-toggle setup-highlight-btn" id="c4-open-setup" data-i18n="refSetup">⚙ 譲渡メンバー編集</button>
           </div>
         </div>
 
         <div class="prose-box article-only" data-i18n="refProse">
-          敵の連続集結に対して<strong>1発目の着弾時刻（UTC）を手入力</strong>するだけで、直後（既定+1秒）に補充要員を着弾させる発進時刻を一発逆算し、チャット用コピペ出力＆音声カウントダウンできます。防衛タブとメンバー行軍時間を共有するため二重登録不要です。
+          王城や砲台の譲渡時に、<strong>目標の着弾時刻（UTC）を入力</strong>するだけで各メンバーの発進時刻を一発逆算し、チャット用コピペ＆音声カウントダウンできます。防衛タブとは別の独立名簿（最大10名）で管理できます。
         </div>
 
         <div class="pane-live-clock">
           <span data-i18n="lblNowUtc">🕒 現在時刻 (UTC)</span>
           <strong class="pane-clock-val" data-live-utc>--:--:--</strong>
         </div>
-        <div class="target-summary">
+        <div class="target-summary" style="grid-template-columns:1fr;">
           <div class="summary-tile">
-            <div class="summary-label"><span data-i18n="refSumBase">基準着弾（敵1発目・UTC）</span><span id="c4-base-rem" style="color:var(--enemy); font-family:var(--mono); margin-left:6px;"></span></div>
-            <div class="summary-val enemy-c" id="c4-summary-base">--:--:--</div>
-          </div>
-          <div class="summary-tile">
-            <div class="summary-label" data-i18n="refSumTarget">補充要員の目標着弾（UTC）</div>
+            <div class="summary-label"><span data-i18n="refSumTarget">🎯 譲渡 目標着弾（UTC）</span><span id="c4-base-rem" style="color:var(--ref); font-family:var(--mono); margin-left:6px;"></span></div>
             <div class="summary-val ref-c" id="c4-summary-target">--:--:--</div>
-            <div style="font-size:0.78rem; color:var(--muted); margin-top:4px;" id="c4-offset-badge">1発目の +1秒後に着弾</div>
           </div>
         </div>
 
@@ -3209,8 +3226,12 @@
 
         <!-- Controls Bottom (Anti-Occlusion) -->
         <div class="tactical-dock">
+          <div class="pane-live-clock dock-live-clock">
+            <span data-i18n="lblNowUtc">🕒 現在時刻 (UTC)</span>
+            <strong class="pane-clock-val" data-live-utc>--:--:--</strong>
+          </div>
           <div class="dock-label">
-            <span data-i18n="refDock1">① 敵1発目の着弾時刻を指定（UTC・コロン省略可：1420 / 14:20:00）</span>
+            <span data-i18n="refDock1">① 目標の着弾時刻を指定（UTC・コロン省略可：1420 / 14:20:00）</span>
             <span style="color:var(--ref);" id="c4-sync-status">待機中</span>
           </div>
           <div class="manual-time-row">
@@ -3218,24 +3239,12 @@
             <button type="button" class="ref-set-hit-btn" id="c4-btn-set-hit" data-i18n="refBtnCalc">🎯 着弾で逆算</button>
           </div>
           <div class="manual-time-err" id="c4-manual-msg" role="alert"></div>
-          <div class="ref-import-row">
-            <button type="button" class="ref-import-btn" id="c4-import-def" data-i18n="refImportDef">🛡 防衛の敵着弾を取込</button>
+          <div class="ref-import-row" style="grid-template-columns:1fr;">
             <button type="button" class="ref-import-btn" id="c4-import-atk" data-i18n="refImportAtk">⚔ 攻撃の着弾を取込</button>
           </div>
 
           <div class="dock-label">
-            <span data-i18n="refDock2">② 1発目の何秒後に補充着弾するか（既定 +1s）</span>
-          </div>
-          <div class="ref-offset-grid" id="c4-offset-grid">
-            <button type="button" class="ref-offset-btn" data-c4-offset="0">+0s (同時)</button>
-            <button type="button" class="ref-offset-btn active" data-c4-offset="1">+1s (推奨)</button>
-            <button type="button" class="ref-offset-btn" data-c4-offset="2">+2s</button>
-            <button type="button" class="ref-offset-btn" data-c4-offset="3">+3s</button>
-            <button type="button" class="ref-offset-btn" data-c4-offset="5">+5s</button>
-          </div>
-
-          <div class="dock-label">
-            <span data-i18n="refDock3">③ 今回発進する補充要員（タップでON/OFF・防衛と名簿共有）</span>
+            <span data-i18n="refDock3">② 今回発進する譲渡メンバー（タップでON/OFF・最大10名）</span>
           </div>
           <div class="ref-member-chips" id="c4-member-chips"></div>
 
@@ -3246,11 +3255,12 @@
               <button class="nudge-btn clear-btn" id="c4-clear" type="button" data-i18n="btnClear">⏹ クリア</button>
               <button type="button" class="undo-btn" id="c4-undo" data-i18n="undoBtn">↩ 同期を戻す</button>
             </div>
-            <button type="button" class="copy-btn" id="c4-copy" data-i18n="refCopyBtn">📋 補充用コピー</button>
+            <button type="button" class="copy-btn" id="c4-copy" data-i18n="refCopyBtn">📋 譲渡用コピー</button>
           </div>
           <div class="copy-preview-wrap">
             <div class="copy-preview-hdr">
               <span data-i18n="copyPreviewLabel">📋 チャット共有プレビュー（タップでコピー）</span>
+              <span class="copy-char-stat" id="c4-copy-stat"></span>
             </div>
             <pre class="copy-preview-box is-empty" id="c4-copy-preview" role="region" aria-live="polite"></pre>
           </div>
@@ -3433,6 +3443,27 @@
     </div>
   </div>
 
+  <!-- ===== SETUP MODAL: TRANSFER (C4) ===== -->
+  <div class="modal-backdrop" id="modal-c4">
+    <div class="modal-card">
+      <div class="modal-header">
+        <span class="modal-title" data-i18n="mC4Title">⚙ 譲渡メンバーの事前設定（独立名簿・最大10名）</span>
+        <button type="button" class="hdr-btn" data-close-modal="modal-c4" data-i18n="btnClose">閉じる</button>
+      </div>
+      <div class="bulk-box">
+        <div style="font-size:0.8rem; font-weight:700; color:var(--ref);" data-i18n="mC4BulkTitle">📋 チャットから一括登録（最大10名）</div>
+        <div style="font-size:0.75rem; color:var(--muted);" data-i18n="mC2BulkHelp">1行に「名前 行軍時間」で貼り付け（例：<code>A 0:45</code> / <code>B 35</code> / <code>C 1分05秒</code>）</div>
+        <textarea id="m-c4-bulk-text" data-i18n-placeholder="mC4BulkPh" placeholder="A 0:45&#10;B 0:38&#10;C 0:30"></textarea>
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <button type="button" class="hdr-btn active-on" id="m-c4-bulk-apply" data-i18n="mC2BulkApplyBtn">一括取り込み（上書き）</button>
+          <span id="m-c4-bulk-msg" style="font-size:0.78rem; color:var(--ref);"></span>
+        </div>
+      </div>
+      <div id="m-c4-ref-list"></div>
+      <button type="button" class="hdr-btn" id="m-c4-add-ref" data-i18n="mC4AddRefBtn">＋ 譲渡メンバーを追加（最大10名）</button>
+    </div>
+  </div>
+
   <script>
     const STORAGE_KEY = "ks_cockpit_v4";
     const LANG_KEY = "ks_cockpit_lang";
@@ -3446,6 +3477,11 @@
         audioOn: "🔊 カウントダウン ON",
         hdrMenuOpen: "☰ メニュー ▾",
         hdrMenuClose: "✕ 閉じる ▴",
+        mC4AddRefBtn: "＋ 譲渡メンバーを追加（最大10名）",
+        mC4BulkPh: "A 0:45\nB 0:38\nC 0:30",
+        mC4BulkTitle: "📋 チャットから一括登録（最大10名）",
+        mC4Title: "⚙ 譲渡メンバーの事前設定（独立名簿・最大10名）",
+        enemySlotPrefix: "敵",
         manualTimePh: "例: 1420 / 14:20:00",
         wakeOn: "☀ 点灯維持 ON",
         wakeOff: "🌙 点灯維持 OFF",
@@ -3538,30 +3574,30 @@
         audioTestPlaying: "🔊 再生中...",
         ptabAtk: "⚔ 攻撃",
         ptabDef: "🛡 防衛",
-        ptabRef: "🔄 補充",
+        ptabRef: "🔄 譲渡",
         ptabHeal: "🏥 治療",
-        refTitle: "補充：連撃1発目直後の着弾逆算",
-        refSetup: "⚙ メンバー編集",
-        refProse: "敵の連続集結に対して<strong>1発目の着弾時刻（UTC）を手入力</strong>するだけで、直後（既定+1秒）に補充要員を着弾させる発進時刻を一発逆算し、チャット用コピペ出力＆音声カウントダウンできます。防衛タブとメンバー行軍時間を共有するため二重登録不要です。",
+        refTitle: "譲渡：着弾時刻からの発進逆算",
+        refSetup: "⚙ 譲渡メンバー編集",
+        refProse: "王城や砲台の譲渡時に、<strong>目標の着弾時刻（UTC）を入力</strong>するだけで各メンバーの発進時刻を一発逆算し、チャット用コピペ＆音声カウントダウンできます。防衛タブとは別の独立名簿（最大10名）で管理できます。",
         refSumBase: "基準着弾（敵1発目・UTC）",
-        refSumTarget: "補充要員の目標着弾（UTC）",
+        refSumTarget: "🎯 譲渡 目標着弾（UTC）",
         refOffsetBadgeFmt: "1発目の {offset}秒後に着弾",
         refOffsetZero: "指定時刻ピッタリに着弾（+0秒）",
-        refDock1: "① 敵1発目の着弾時刻を指定（UTC・コロン省略可：1420 / 14:20:00）",
+        refDock1: "① 目標の着弾時刻を指定（UTC・コロン省略可：1420 / 14:20:00）",
         refBtnCalc: "🎯 着弾で逆算",
         refImportDef: "🛡 防衛の敵着弾を取込",
         refImportAtk: "⚔ 攻撃の着弾を取込",
         refDock2: "② 1発目の何秒後に補充着弾するか（既定 +1s）",
-        refDock3: "③ 今回発進する補充要員（タップでON/OFF・防衛と名簿共有）",
-        refCopyBtn: "📋 補充用コピー",
+        refDock3: "② 今回発進する譲渡メンバー（タップでON/OFF・最大10名）",
+        refCopyBtn: "📋 譲渡用コピー",
         refImportDefErr: "防衛タブで敵集結が同期されていません",
         refImportAtkErr: "攻撃タブで集結時刻がセットされていません",
         refImportedDef: "防衛タブの敵着弾を取り込みました",
         refImportedAtk: "攻撃タブの着弾時刻を取り込みました",
         refManualDone: "着弾時刻をセットしました",
         refEmptyMembers: "補充要員が1名も選択されていません（下のチップでONにしてください）",
-        c4CopyHeaderFmt: "【補充】敵1発目 {baseHit} → 補充着弾 {targetHit} ({offset}s)",
-        c4CopyLineFmt: "・{name}：{send} 発進",
+        c4CopyHeaderFmt: "【譲渡】着弾 {targetHit}",
+        c4CopyLineFmt: "・{name}：{send}",
         c4CopyFooter: "※各自この時刻（UTC）に発進",
         wakeUnsupported: "⚠ スリープ防止不可",
         wakeError: "⚠ 点灯維持不可(設定要)",
@@ -3598,8 +3634,8 @@
         c1CopyLineBaseFmt: "・{name}：{start} 集結開始（基準）",
         c1CopyLineOffsetFmt: "・{name}：{start} 集結開始（+{offset}秒後）",
         c2CopyHeaderFmt: "【援軍差し込み指示（UTC / 対{name}）】",
-        c2CopySubFmt: "敵着弾 {enemyHit} → 目標 {targetHit}（{offset}秒）",
-        c2CopyLineFmt: "・{name}：{send} に援軍ボタン！",
+        c2CopySubFmt: "敵着弾 {enemyHit}\n→ 目標 {targetHit}（{offset}秒）",
+        c2CopyLineFmt: "・{name}：{send}",
         unitH: "時間",
         unitM: "分",
         unitS: "秒",
@@ -3656,6 +3692,11 @@
         audioOn: "🔊 Countdown ON",
         hdrMenuOpen: "☰ Menu ▾",
         hdrMenuClose: "✕ Close ▴",
+        mC4AddRefBtn: "+ Add Transfer Member (Max 10)",
+        mC4BulkPh: "A 0:45\nB 0:38\nC 0:30",
+        mC4BulkTitle: "📋 Bulk Import from Chat (Max 10)",
+        mC4Title: "⚙ Transfer Roster Setup (Independent, Max 10)",
+        enemySlotPrefix: "Enemy ",
         manualTimePh: "e.g. 1420 / 14:20:00",
         wakeOn: "☀ Awake ON",
         wakeOff: "🌙 Awake OFF",
@@ -3748,30 +3789,30 @@
         audioTestPlaying: "🔊 Playing...",
         ptabAtk: "⚔ Attack",
         ptabDef: "🛡 Defense",
-        ptabRef: "🔄 Refill",
+        ptabRef: "🔄 Transfer",
         ptabHeal: "🏥 Heal",
-        refTitle: "Refill: Post-1st-Hit Reverse Calc",
-        refSetup: "⚙ Edit Members",
-        refProse: "Enter the <strong>1st enemy hit UTC time</strong> to instantly calculate when each refill march must launch to land right after (default +1s), with copyable chat schedule & voice countdown. Shares march times with Defense.",
+        refTitle: "Transfer: Reverse Launch from Hit Time",
+        refSetup: "⚙ Edit Transfer Roster",
+        refProse: "For Castle/Turret handovers, enter the <strong>target hit time (UTC)</strong> to calculate exact launch times for each member with one-tap copy & voice countdown. Uses an independent roster (up to 10).",
         refSumBase: "Base Hit (1st Rally, UTC)",
-        refSumTarget: "Refill Target Hit (UTC)",
+        refSumTarget: "🎯 Transfer Target Hit (UTC)",
         refOffsetBadgeFmt: "Lands {offset}s after 1st hit",
         refOffsetZero: "Lands exact at target (+0s)",
-        refDock1: "1. Enter 1st enemy hit time (UTC, colons optional: 1420 / 14:20:00)",
+        refDock1: "1. Set Target Hit Time (UTC, colon optional: 1420 / 14:20:00)",
         refBtnCalc: "🎯 Calc from Hit",
         refImportDef: "🛡 Import Defense Hit",
         refImportAtk: "⚔ Import Attack Hit",
         refDock2: "2. Refill landing offset after 1st hit (default +1s)",
-        refDock3: "3. Active refill members (tap to toggle · shared with Defense)",
-        refCopyBtn: "📋 Copy Refill Plan",
+        refDock3: "2. Transfer Members (Tap to toggle ON/OFF, max 10)",
+        refCopyBtn: "📋 Copy Transfer Plan",
         refImportDefErr: "No synced enemy hit in Defense tab",
         refImportAtkErr: "No rally time set in Attack tab",
         refImportedDef: "Imported enemy hit from Defense",
         refImportedAtk: "Imported hit time from Attack",
         refManualDone: "Target hit time set",
         refEmptyMembers: "No refill members selected (tap chips below to enable)",
-        c4CopyHeaderFmt: "[REFILL] 1st Hit {baseHit} -> Refill Hit {targetHit} ({offset}s)",
-        c4CopyLineFmt: "- {name}: Launch {send}",
+        c4CopyHeaderFmt: "[Transfer] Hit {targetHit}",
+        c4CopyLineFmt: "- {name}: {send}",
         c4CopyFooter: "* Launch at exact UTC time above",
         wakeUnsupported: "⚠ No Wake Lock",
         wakeError: "⚠ Wake Lock Blocked",
@@ -3808,8 +3849,8 @@
         c1CopyLineBaseFmt: "- {name}: {start} Rally Start (Base)",
         c1CopyLineOffsetFmt: "- {name}: {start} Rally Start (+{offset}s)",
         c2CopyHeaderFmt: "[Reinforce Snipe Plan (UTC / vs {name})]",
-        c2CopySubFmt: "Enemy Hit {enemyHit} -> Target {targetHit} ({offset}s)",
-        c2CopyLineFmt: "- {name}: Send Reinforce at {send}!",
+        c2CopySubFmt: "Enemy Hit {enemyHit}\n-> Target {targetHit} ({offset}s)",
+        c2CopyLineFmt: "- {name}: {send}",
         unitH: "h",
         unitM: "m",
         unitS: "s",
@@ -3866,6 +3907,11 @@
         audioOn: "🔊 카운트다운 ON",
         hdrMenuOpen: "☰ 메뉴 ▾",
         hdrMenuClose: "✕ 닫기 ▴",
+        mC4AddRefBtn: "＋ 양도 멤버 추가 (최대 10명)",
+        mC4BulkPh: "A 0:45\nB 0:38\nC 0:30",
+        mC4BulkTitle: "📋 채팅에서 일괄 등록 (최대 10명)",
+        mC4Title: "⚙ 양도 멤버 사전 설정 (독립 명단 · 최대 10명)",
+        enemySlotPrefix: "적",
         manualTimePh: "예: 1420 / 14:20:00",
         wakeOn: "☀ 화면유지 ON",
         wakeOff: "🌙 화면유지 OFF",
@@ -3958,30 +4004,30 @@
         audioTestPlaying: "🔊 재생 중...",
         ptabAtk: "⚔ 공격",
         ptabDef: "🛡 방어",
-        ptabRef: "🔄 보충",
+        ptabRef: "🔄 양도",
         ptabHeal: "🏥 치료",
-        refTitle: "보충: 연타 1타 직후 착탄 역산",
-        refSetup: "⚙ 멤버 편집",
-        refProse: "적 연속 집결의 <strong>1타 착탄 시각(UTC)</strong>을 입력하면 직후(기본 +1초)에 보충 병력이 착탄하도록 발진 시각을 역산하고 채팅용 복사 및 음성 카운트다운을 제공합니다.",
+        refTitle: "양도: 착탄 시각 기준 출발 역산",
+        refSetup: "⚙ 양도 명단 편집",
+        refProse: "왕성/포대 양도 시 <strong>목표 착탄 시각(UTC)</strong>만 입력하면 각 멤버의 출발 시각을 자동 계산합니다. 방어 탭과 분리된 독립 명단(최대 10명)으로 관리합니다.",
         refSumBase: "기준 착탄 (적 1타·UTC)",
-        refSumTarget: "보충 목표 착탄 (UTC)",
+        refSumTarget: "🎯 양도 목표 착탄 (UTC)",
         refOffsetBadgeFmt: "1타 후 {offset}초 뒤 착탄",
         refOffsetZero: "지정 시각 정각 착탄 (+0초)",
-        refDock1: "① 적 1타 착탄 시각 입력 (UTC·콜론 생략 가능: 1420 / 14:20:00)",
+        refDock1: "① 목표 착탄 시각 입력 (UTC, 콜론 생략 가능: 1420 / 14:20:00)",
         refBtnCalc: "🎯 착탄 역산",
         refImportDef: "🛡 방어 적 착탄 가져오기",
         refImportAtk: "⚔ 공격 착탄 가져오기",
         refDock2: "② 1타 몇 초 뒤에 보충 착탄할지 (기본 +1s)",
-        refDock3: "③ 이번 보충 인원 (탭하여 ON/OFF · 방어 명단 공유)",
-        refCopyBtn: "📋 보충용 복사",
+        refDock3: "② 출발할 양도 멤버 (탭하여 ON/OFF · 최대 10명)",
+        refCopyBtn: "📋 양도용 복사",
         refImportDefErr: "방어 탭에 동기화된 적 착탄이 없습니다",
         refImportAtkErr: "공격 탭에 설정된 집결 시각이 없습니다",
         refImportedDef: "방어 탭의 적 착탄을 가져왔습니다",
         refImportedAtk: "공격 탭의 착탄 시각을 가져왔습니다",
         refManualDone: "착탄 시각이 설정되었습니다",
         refEmptyMembers: "선택된 보충 인원이 없습니다 (아래 칩을 탭해 켜주세요)",
-        c4CopyHeaderFmt: "【보충】1타 {baseHit} → 보충착탄 {targetHit} ({offset}s)",
-        c4CopyLineFmt: "・{name}: {send} 발진",
+        c4CopyHeaderFmt: "【양도】착탄 {targetHit}",
+        c4CopyLineFmt: "・{name}: {send}",
         c4CopyFooter: "※각자 위 시각(UTC)에 발진",
         wakeUnsupported: "⚠ 화면유지 미지원",
         wakeError: "⚠ 화면유지 차단됨",
@@ -4018,8 +4064,8 @@
         c1CopyLineBaseFmt: "・{name}: {start} 집결 시작 (기준)",
         c1CopyLineOffsetFmt: "・{name}: {start} 집결 시작 (+{offset}초 후)",
         c2CopyHeaderFmt: "【증원 끼워넣기 지시 (UTC / 대 {name})】",
-        c2CopySubFmt: "적 착탄 {enemyHit} → 목표 {targetHit} ({offset}초)",
-        c2CopyLineFmt: "・{name}: {send} 에 증원 출발!",
+        c2CopySubFmt: "적 착탄 {enemyHit}\n→ 목표 {targetHit} ({offset}초)",
+        c2CopyLineFmt: "・{name}: {send}",
         unitH: "시간",
         unitM: "분",
         unitS: "초",
@@ -4076,6 +4122,11 @@
         audioOn: "🔊 倒數計時 ON",
         hdrMenuOpen: "☰ 選單 ▾",
         hdrMenuClose: "✕ 收起 ▴",
+        mC4AddRefBtn: "＋ 新增轉讓成員（最多10名）",
+        mC4BulkPh: "A 0:45\nB 0:38\nC 0:30",
+        mC4BulkTitle: "📋 從聊天批次匯入（最多10名）",
+        mC4Title: "⚙ 轉讓成員設定（獨立名單・最多10名）",
+        enemySlotPrefix: "敵",
         manualTimePh: "例: 1420 / 14:20:00",
         wakeOn: "☀ 亮屏 ON",
         wakeOff: "🌙 亮屏 OFF",
@@ -4168,30 +4219,30 @@
         audioTestPlaying: "🔊 播放中...",
         ptabAtk: "⚔ 進攻",
         ptabDef: "🛡 防守",
-        ptabRef: "🔄 補充",
+        ptabRef: "🔄 轉讓",
         ptabHeal: "🏥 治療",
-        refTitle: "補充：連擊第1擊後落地反推",
-        refSetup: "⚙ 成員編輯",
-        refProse: "針對敵方連續集結，只需<strong>手動輸入第1擊落地時間（UTC）</strong>即可一鍵反推緊接其後（預設+1秒）的補充出發時間，支援聊天複製與語音倒數。與防守共用行軍名單。",
+        refTitle: "轉讓：依落地時間反推發兵",
+        refSetup: "⚙ 編輯轉讓名單",
+        refProse: "王城或砲台轉讓時，只需輸入<strong>目標落地時間（UTC）</strong>即可自動計算各成員發兵時刻。與防守分頁獨立保存名單（最多10名）。",
         refSumBase: "基準落地（敵第1擊·UTC）",
-        refSumTarget: "補充人員目標落地（UTC）",
+        refSumTarget: "🎯 轉讓 目標落地（UTC）",
         refOffsetBadgeFmt: "第1擊後 {offset}秒落地",
         refOffsetZero: "指定時刻準點落地（+0秒）",
-        refDock1: "① 指定敵第1擊落地時間（UTC·可省冒號：1420 / 14:20:00）",
+        refDock1: "① 輸入目標落地時間（UTC・可省略冒號：1420 / 14:20:00）",
         refBtnCalc: "🎯 落地反推",
         refImportDef: "🛡 匯入防守敵落地",
         refImportAtk: "⚔ 匯入攻擊落地",
         refDock2: "② 第1擊後幾秒補充落地（預設 +1s）",
-        refDock3: "③ 本次出發補充人員（點擊開關·與防守共用名單）",
-        refCopyBtn: "📋 複製補充排程",
+        refDock3: "② 本次發兵轉讓成員（點擊切換 ON/OFF・最多10名）",
+        refCopyBtn: "📋 複製轉讓排程",
         refImportDefErr: "防守分頁尚未同步敵方集結",
         refImportAtkErr: "攻擊分頁尚未設定集結時間",
         refImportedDef: "已匯入防守分頁的敵落地時間",
         refImportedAtk: "已匯入攻擊分頁的落地時間",
         refManualDone: "已設定落地時間",
         refEmptyMembers: "未選擇任何補充人員（請點擊下方標籤開啟）",
-        c4CopyHeaderFmt: "【補充】第1擊 {baseHit} → 補充落地 {targetHit} ({offset}s)",
-        c4CopyLineFmt: "・{name}：{send} 出發",
+        c4CopyHeaderFmt: "【轉讓】落地 {targetHit}",
+        c4CopyLineFmt: "・{name}：{send}",
         c4CopyFooter: "※請各自於上述UTC時刻出發",
         wakeUnsupported: "⚠ 不支援恆亮",
         wakeError: "⚠ 恆亮受限",
@@ -4228,8 +4279,8 @@
         c1CopyLineBaseFmt: "・{name}：{start} 集結開始（基準）",
         c1CopyLineOffsetFmt: "・{name}：{start} 集結開始（+{offset}秒後）",
         c2CopyHeaderFmt: "【援軍插隊指示（UTC / 對{name}）】",
-        c2CopySubFmt: "敵落地 {enemyHit} → 目標 {targetHit}（{offset}秒）",
-        c2CopyLineFmt: "・{name}：{send} 點擊援軍！",
+        c2CopySubFmt: "敵方落地 {enemyHit}\n→ 目標 {targetHit}（{offset}秒）",
+        c2CopyLineFmt: "・{name}：{send}",
         unitH: "時",
         unitM: "分",
         unitS: "秒",
@@ -4286,6 +4337,11 @@
         audioOn: "🔊 Geri Sayım AÇIK",
         hdrMenuOpen: "☰ Menü ▾",
         hdrMenuClose: "✕ Kapat ▴",
+        mC4AddRefBtn: "+ Devir Üyesi Ekle (Maks. 10)",
+        mC4BulkPh: "A 0:45\nB 0:38\nC 0:30",
+        mC4BulkTitle: "📋 Sohbetten Toplu Ekle (Maks. 10)",
+        mC4Title: "⚙ Devir Üye Ayarları (Bağımsız, Maks. 10)",
+        enemySlotPrefix: "Düşman ",
         manualTimePh: "Örn: 1420 / 14:20:00",
         wakeOn: "☀ Ekran Açık",
         wakeOff: "🌙 Ekran Kapalı",
@@ -4378,30 +4434,30 @@
         audioTestPlaying: "🔊 Çalıyor...",
         ptabAtk: "⚔ Saldırı",
         ptabDef: "🛡 Savunma",
-        ptabRef: "🔄 Takviye",
+        ptabRef: "🔄 Devir",
         ptabHeal: "🏥 İyileştir",
-        refTitle: "Takviye: 1. Vuruş Sonrası Ters Hesap",
-        refSetup: "⚙ Üye Düzenle",
-        refProse: "Düşman seri rallisinin <strong>1. vuruş UTC saatini girerek</strong> hemen arkasına (varsayılan +1sn) takviye çıkarma saatlerini hesaplayın ve kopyalayın. Savunma listesiyle ortak çalışır.",
+        refTitle: "Devir: Vuruş Saatinden Çıkış Hesabı",
+        refSetup: "⚙ Devir Listesini Düzenle",
+        refProse: "Kale/Kule devirlerinde <strong>hedef vuruş saatini (UTC)</strong> girin, her üyenin çıkış saati hesaplansın. Savunmadan bağımsız liste (maks. 10 kişi).",
         refSumBase: "Baz Vuruş (1. Ralli, UTC)",
-        refSumTarget: "Takviye Hedef Vuruş (UTC)",
+        refSumTarget: "🎯 Devir Hedef Vuruş (UTC)",
         refOffsetBadgeFmt: "1. vuruştan {offset}sn sonra",
         refOffsetZero: "Tam hedef saatte (+0sn)",
-        refDock1: "1. 1. düşman vuruş saati (UTC, iki nokta opsiyonel: 1420 / 14:20:00)",
+        refDock1: "1. Hedef Vuruş Saatini Girin (UTC: 1420 / 14:20:00)",
         refBtnCalc: "🎯 Vuruştan Hesapla",
         refImportDef: "🛡 Savunmadan Al",
         refImportAtk: "⚔ Saldırıdan Al",
         refDock2: "2. 1. vuruştan kaç sn sonra insin (varsayılan +1s)",
-        refDock3: "3. Aktif takviye üyeleri (dokunarak aç/kapa)",
-        refCopyBtn: "📋 Takviye Kopyala",
+        refDock3: "2. Devir Üyeleri (Dokunarak AÇ/KAPA, maks. 10)",
+        refCopyBtn: "📋 Devir Planını Kopyala",
         refImportDefErr: "Savunma sekmesinde senkronize düşman yok",
         refImportAtkErr: "Saldırı sekmesinde ralli saati yok",
         refImportedDef: "Savunmadan düşman vuruşu alındı",
         refImportedAtk: "Saldırıdan vuruş saati alındı",
         refManualDone: "Hedef vuruş saati ayarlandı",
         refEmptyMembers: "Hiç takviye üyesi seçili değil",
-        c4CopyHeaderFmt: "[TAKVİYE] 1. Vuruş {baseHit} -> Takviye {targetHit} ({offset}s)",
-        c4CopyLineFmt: "・{name}: {send} Çıkış",
+        c4CopyHeaderFmt: "[Devir] Vuruş {targetHit}",
+        c4CopyLineFmt: "- {name}: {send}",
         c4CopyFooter: "* Yukarıdaki UTC saatinde çıkın",
         wakeUnsupported: "⚠ Uyku Engeli Yok",
         wakeError: "⚠ Ekran Kilidi Engelli",
@@ -4438,8 +4494,8 @@
         c1CopyLineBaseFmt: "・{name}: {start} Ralli Başlat (Baz)",
         c1CopyLineOffsetFmt: "・{name}: {start} Ralli Başlat (+{offset}sn)",
         c2CopyHeaderFmt: "[Takviye Araya Girme (UTC / Hedef: {name})]",
-        c2CopySubFmt: "Düşman {enemyHit} -> Hedef {targetHit} ({offset}sn)",
-        c2CopyLineFmt: "・{name}: {send} anında takviye gönder!",
+        c2CopySubFmt: "Düşman Vuruş {enemyHit}\n-> Hedef {targetHit} ({offset}sn)",
+        c2CopyLineFmt: "- {name}: {send}",
         unitH: "sa",
         unitM: "dk",
         unitS: "sn",
@@ -4496,6 +4552,11 @@
         audioOn: "🔊 العد التنازلي مفعل",
         hdrMenuOpen: "☰ القائمة ▾",
         hdrMenuClose: "✕ إغلاق ▴",
+        mC4AddRefBtn: "+ إضافة عضو تسليم (حتى 10)",
+        mC4BulkPh: "A 0:45\nB 0:38\nC 0:30",
+        mC4BulkTitle: "📋 استيراد جماعي من الدردشة (حتى 10)",
+        mC4Title: "⚙ إعداد أعضاء التسليم (قائمة مستقلة، حتى 10)",
+        enemySlotPrefix: "عدو ",
         manualTimePh: "مثال: 1420 / 14:20:00",
         wakeOn: "☀ إبقاء الشاشة",
         wakeOff: "🌙 الشاشة عادية",
@@ -4588,30 +4649,30 @@
         audioTestPlaying: "🔊 جاري التشغيل...",
         ptabAtk: "⚔ هجوم",
         ptabDef: "🛡 دفاع",
-        ptabRef: "🔄 تعبئة",
+        ptabRef: "🔄 تسليم",
         ptabHeal: "🏥 علاج",
-        refTitle: "تعبئة: حساب عكسي بعد الضربة الأولى",
-        refSetup: "⚙ تعديل الأعضاء",
-        refProse: "أدخل <strong>وقت وصول الضربة الأولى للعدو (UTC)</strong> لحساب موعد إرسال التعزيزات فوراً بعدها (الافتراضي +1ث) مع النسخ والعد التنازلي الصوتي.",
+        refTitle: "تسليم: حساب الانطلاق من وقت الوصول",
+        refSetup: "⚙ تعديل قائمة التسليم",
+        refProse: "عند تسليم القلعة أو الأبراج، أدخل <strong>وقت الوصول المستهدف (UTC)</strong> لحساب وقت انطلاق كل عضو فوراً. قائمة مستقلة عن الدفاع (حتى 10 أعضاء).",
         refSumBase: "وصول الضربة الأولى (UTC)",
-        refSumTarget: "وصول التعبئة المستهدف (UTC)",
+        refSumTarget: "🎯 وقت وصول التسليم (UTC)",
         refOffsetBadgeFmt: "وصول بعد {offset}ث من الأولى",
         refOffsetZero: "وصول في نفس الثانية (+0ث)",
-        refDock1: "1. أدخل وقت وصول الضربة الأولى (UTC بدون نقطتين: 1420 / 14:20:00)",
+        refDock1: "1. أدخل وقت الوصول المستهدف (UTC: 1420 / 14:20:00)",
         refBtnCalc: "🎯 حساب من الوصول",
         refImportDef: "🛡 استيراد من الدفاع",
         refImportAtk: "⚔ استيراد من الهجوم",
         refDock2: "2. فارق الوصول بعد الضربة الأولى (الافتراضي +1s)",
-        refDock3: "3. أعضاء التعبئة النشطون (اضغط للتبديل)",
-        refCopyBtn: "📋 نسخ جدول التعبئة",
+        refDock3: "2. أعضاء التسليم (اضغط للتبديل، حتى 10)",
+        refCopyBtn: "📋 نسخ خطة التسليم",
         refImportDefErr: "لا يوجد وقت متزامن في تبويب الدفاع",
         refImportAtkErr: "لا يوجد وقت محدد في تبويب الهجوم",
         refImportedDef: "تم استيراد وقت العدو من الدفاع",
         refImportedAtk: "تم استيراد وقت الوصول من الهجوم",
         refManualDone: "تم تعيين وقت الوصول",
         refEmptyMembers: "لم يتم اختيار أي عضو للتعبئة",
-        c4CopyHeaderFmt: "[تعبئة] الضربة 1 {baseHit} ← تعبئة {targetHit} ({offset}s)",
-        c4CopyLineFmt: "- {name}: إرسال {send}",
+        c4CopyHeaderFmt: "[تسليم] الوصول {targetHit}",
+        c4CopyLineFmt: "- {name}: {send}",
         c4CopyFooter: "* أرسل في التوقيت المحدد أعلاه (UTC)",
         wakeUnsupported: "⚠ غير مدعوم",
         wakeError: "⚠ تعذر الإبقاء",
@@ -4648,8 +4709,8 @@
         c1CopyLineBaseFmt: "- {name}: {start} بدء الحشد (المرجع)",
         c1CopyLineOffsetFmt: "- {name}: {start} بدء الحشد (+{offset}ث)",
         c2CopyHeaderFmt: "[خطة إدخال التعزيزات (UTC / ضد {name})]",
-        c2CopySubFmt: "وصول العدو {enemyHit} ← الهدف {targetHit} ({offset}ث)",
-        c2CopyLineFmt: "- {name}: أرسل التعزيز عند {send}!",
+        c2CopySubFmt: "وصول العدو {enemyHit}\n-> الهدف {targetHit} ({offset}ث)",
+        c2CopyLineFmt: "- {name}: {send}",
         unitH: "س",
         unitM: "د",
         unitS: "ث",
@@ -4757,6 +4818,8 @@
       if (m1 && m1.classList.contains("open") && typeof renderModalC1 === "function") renderModalC1();
       const m2 = document.getElementById("modal-c2");
       if (m2 && m2.classList.contains("open") && typeof renderModalC2 === "function") renderModalC2();
+      const m4 = document.getElementById("modal-c4");
+      if (m4 && m4.classList.contains("open") && typeof renderModalC4 === "function") renderModalC4();
     }
 
     const ATK_HERO_ICONS = ["amadeus.png", "helga.png", "jabel.png", "marlin.png", "petra.png", "yang.png"];
@@ -4779,6 +4842,26 @@
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#39;");
+    }
+    function alphaSlot(idx) {
+      return String.fromCharCode(65 + (idx % 26));
+    }
+    function displayAllyName(name, idx) {
+      const s = String(name || "").trim();
+      return s || alphaSlot(idx);
+    }
+    function displayEnemyName(name, idx) {
+      const s = String(name || "").trim();
+      return s || `${t("enemySlotPrefix")}${alphaSlot(idx)}`;
+    }
+    function updateCopyStat(elId, txt, count) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      if (!txt) { el.textContent = ""; el.classList.remove("is-warn"); return; }
+      const chars = txt.length;
+      const lines = txt.split("\n").length;
+      el.textContent = `${count}名 / ${chars}文字 (${lines}行)`;
+      el.classList.toggle("is-warn", chars > 240 || lines > 12);
     }
 
     function formatHMSPartsFromMs(epochMs) {
@@ -4893,9 +4976,9 @@
       c1OnlyMineAudio: false,
       c1Muted: false,
       rallyMembers: [
-        { name: "集結主A（最遠）", m: 0, s: 50, delay: 0 },
-        { name: "集結主B（同時）", m: 0, s: 38, delay: 0 },
-        { name: "集結主C（1秒連撃）", m: 0, s: 30, delay: 1 }
+        { name: "", m: 0, s: 45, delay: 0, petOn: false, petSec: "" },
+        { name: "", m: 0, s: 45, delay: 0, petOn: false, petSec: "" },
+        { name: "", m: 0, s: 45, delay: 0, petOn: false, petSec: "" }
       ],
       c2OffsetSec: 1,
       c2EnemyDepartMs: null,
@@ -4904,17 +4987,22 @@
       c2OnlyMineAudio: false,
       c2Muted: false,
       enemyPresets: [
-        { name: "敵エースA", m: 0, s: 42 },
-        { name: "敵リーダーB", m: 0, s: 35 },
-        { name: "敵サブC", m: 0, s: 51 }
+        { name: "", m: 0, s: 45 },
+        { name: "", m: 0, s: 45 },
+        { name: "", m: 0, s: 45 }
       ],
       defMembers: [
-        { name: "防衛A（近距離）", m: 0, s: 28 },
-        { name: "防衛B（標準）", m: 0, s: 35 },
-        { name: "防衛C（やや遠め）", m: 0, s: 45 }
+        { name: "", m: 0, s: 45 },
+        { name: "", m: 0, s: 45 },
+        { name: "", m: 0, s: 45 }
+      ],
+      refMembers: [
+        { name: "", m: 0, s: 45 },
+        { name: "", m: 0, s: 45 },
+        { name: "", m: 0, s: 45 }
       ],
       c4BaseHitMs: null,
-      c4OffsetSec: 1,
+      c4OffsetSec: 0,
       c4ExcludedIdx: [],
       c4MineIdx: 0,
       c4OnlyMineAudio: false,
@@ -4936,7 +5024,14 @@
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return structuredClone(DEFAULT_STATE);
-        const merged = { ...structuredClone(DEFAULT_STATE), ...JSON.parse(raw) };
+        const parsed = JSON.parse(raw);
+        const merged = { ...structuredClone(DEFAULT_STATE), ...parsed };
+        if (!Array.isArray(parsed.refMembers)) {
+          merged.refMembers = Array.isArray(merged.defMembers) && merged.defMembers.length > 0
+            ? structuredClone(merged.defMembers).slice(0, 10)
+            : structuredClone(DEFAULT_STATE.refMembers);
+        }
+        merged.c4OffsetSec = 0;
         const staleCutoff = Date.now() - 2 * 3600 * 1000;
         if (merged.c1BaseStartMs && merged.c1BaseStartMs < staleCutoff) merged.c1BaseStartMs = null;
         if (merged.c2EnemyDepartMs && merged.c2EnemyDepartMs < staleCutoff) merged.c2EnemyDepartMs = null;
@@ -5426,6 +5521,8 @@
         closeHealModal();
         document.getElementById("modal-c1").classList.remove("open");
         document.getElementById("modal-c2").classList.remove("open");
+        const m4 = document.getElementById("modal-c4");
+        if (m4) m4.classList.remove("open");
       }
     });
     document.addEventListener("click", e => {
@@ -5611,7 +5708,7 @@
             <div class="hud-left">
               ${heroWithOffsetTag(ATK_HERO_ICONS[idx % ATK_HERO_ICONS.length], marchSec, waitSec)}
               <div class="hud-info">
-                <div class="hud-name">${isMine ? "★ " : ""}${esc(m.name)}</div>
+                <div class="hud-name">${isMine ? "★ " : ""}${esc(displayAllyName(m.name, idx))}</div>
                 <div class="hud-sub">${esc(t("lblMarch"))} ${formatMS(marchSec)} / ${esc(t("lblDelay"))} +${m.delay}s</div>
               </div>
             </div>
@@ -5636,7 +5733,7 @@
         const hitMs = startMs + (state.c1RallySec + marchSec) * 1000;
         const isMine = idx === state.c1MineIdx;
 
-        c1Computed.push({ idx, name: m.name, startMs, hitMs, isMine });
+        c1Computed.push({ idx, name: displayAllyName(m.name, idx), startMs, hitMs, isMine });
 
         const div = document.createElement("div");
         div.className = `hud-strip${isMine ? " is-mine" : ""}`;
@@ -5650,7 +5747,7 @@
           <div class="hud-left">
             ${heroWithOffsetTag(ATK_HERO_ICONS[idx % ATK_HERO_ICONS.length], marchSec, waitSec)}
             <div class="hud-info">
-              <div class="hud-name">${isMine ? "★ " : ""}${esc(m.name)}</div>
+              <div class="hud-name">${isMine ? "★ " : ""}${esc(displayAllyName(m.name, idx))}</div>
               <div class="hud-sub">${esc(t("lblStart"))} ${formatHMSFromMs(startMs)} / ${esc(t("lblHit"))} ${formatHMSFromMs(hitMs)}</div>
             </div>
           </div>
@@ -5905,7 +6002,7 @@
         btn.innerHTML = `
           ${heroImgTag(ENEMY_HERO_ICONS[idx % ENEMY_HERO_ICONS.length], "preset-avatar")}
           <div class="preset-meta">
-            <span>${selected ? "✓ " : ""}${esc(ep.name)}</span>
+            <span>${selected ? "✓ " : ""}${esc(displayEnemyName(ep.name, idx))}</span>
             <span class="chip-time">${formatMS(ep.m * 60 + ep.s)}</span>
           </div>
         `;
@@ -5925,7 +6022,7 @@
       if (state.c2MineIdx >= state.defMembers.length) state.c2MineIdx = 0;
 
       document.getElementById("c2-active-enemy-badge").textContent = tf("defTargetBadgeFmt", {
-        name: ep.name,
+        name: displayEnemyName(ep.name, state.c2SelectedEnemyIdx),
         march: formatMS(enemyMarchSec)
       });
       document.getElementById("c2-offset-badge").textContent = tf("defOffsetFmt", {
@@ -5966,7 +6063,7 @@
       const enriched = state.defMembers.map((m, idx) => {
         const marchSec = m.m * 60 + m.s;
         const sendMs = synced ? targetHitMs - marchSec * 1000 : null;
-        return { idx, name: m.name, marchSec, sendMs, targetHitMs, isMine: idx === state.c2MineIdx };
+        return { idx, name: displayAllyName(m.name, idx), marchSec, sendMs, targetHitMs, isMine: idx === state.c2MineIdx };
       }).sort((a, b) => b.marchSec - a.marchSec);
 
       const maxDefMarch = enriched.length > 0 ? enriched[0].marchSec : 0;
@@ -6103,13 +6200,15 @@
       if (!ep) return "";
       const enemyHitMs = state.c2EnemyDepartMs + (ep.m * 60 + ep.s) * 1000;
       const targetHitMs = enemyHitMs + state.c2OffsetSec * 1000;
+      const epName = displayEnemyName(ep.name, state.c2SelectedEnemyIdx);
       const lines = [
-        tf("c2CopyHeaderFmt", { name: ep.name }),
+        tf("c2CopyHeaderFmt", { name: epName }),
         tf("c2CopySubFmt", {
           enemyHit: formatHMSFromMs(enemyHitMs),
           targetHit: formatHMSFromMs(targetHitMs),
           offset: `${state.c2OffsetSec >= 0 ? "+" : ""}${state.c2OffsetSec}`
-        })
+        }),
+        ""
       ];
       const sortedCopy = [...c2Computed].sort((a, b) => a.sendMs - b.sendMs);
       sortedCopy.forEach(c => lines.push(tf("c2CopyLineFmt", { name: c.name, send: formatHMSFromMs(c.sendMs) })));
@@ -6120,6 +6219,7 @@
       const el = document.getElementById("c2-copy-preview");
       if (!el) return;
       const txt = buildDefenseCopyText();
+      updateCopyStat("c2-copy-stat", txt, c2Computed.length);
       if (txt) {
         el.textContent = txt;
         el.classList.remove("is-empty");
@@ -6190,28 +6290,24 @@
       mBtn.textContent = state.c4Muted ? t("muteOn") : t("muteOff");
       mBtn.classList.toggle("muted", state.c4Muted);
 
-      const offsetVal = Number(state.c4OffsetSec) || 0;
-      const offsetStr = `${offsetVal >= 0 ? "+" : ""}${offsetVal}`;
-      document.getElementById("c4-offset-badge").textContent = offsetVal === 0
-        ? t("refOffsetZero")
-        : tf("refOffsetBadgeFmt", { offset: offsetStr });
-
-      document.querySelectorAll(".ref-offset-btn[data-c4-offset]").forEach(b => {
-        b.classList.toggle("active", Number(b.dataset.c4Offset) === offsetVal);
-      });
+      if (!Array.isArray(state.refMembers) || state.refMembers.length === 0) {
+        state.refMembers = structuredClone(DEFAULT_STATE.refMembers);
+      }
+      if (state.c4MineIdx >= state.refMembers.length) state.c4MineIdx = 0;
 
       const excludedSet = new Set(Array.isArray(state.c4ExcludedIdx) ? state.c4ExcludedIdx : []);
 
-      // Render member toggle chips (shared with state.defMembers)
+      // Render member toggle chips (independent state.refMembers, up to 10)
       const chipsEl = document.getElementById("c4-member-chips");
       if (chipsEl) {
         chipsEl.innerHTML = "";
-        state.defMembers.forEach((m, idx) => {
+        state.refMembers.forEach((m, idx) => {
           const isOff = excludedSet.has(idx);
+          const dName = displayAllyName(m.name, idx);
           const chip = document.createElement("button");
           chip.type = "button";
           chip.className = `ref-mem-chip${isOff ? " is-off" : ""}`;
-          chip.textContent = `${isOff ? "✕" : "✓"} ${m.name} (${formatMS(m.m * 60 + m.s)})`;
+          chip.textContent = `${isOff ? "✕" : "✓"} ${dName} (${formatMS(m.m * 60 + m.s)})`;
           chip.addEventListener("click", () => {
             const set = new Set(Array.isArray(state.c4ExcludedIdx) ? state.c4ExcludedIdx : []);
             if (set.has(idx)) set.delete(idx);
@@ -6231,14 +6327,14 @@
       c4Computed = [];
 
       const synced = Boolean(state.c4BaseHitMs);
-      const baseHitMs = synced ? state.c4BaseHitMs : null;
-      const targetHitMs = synced ? baseHitMs + offsetVal * 1000 : null;
+      const targetHitMs = synced ? state.c4BaseHitMs : null;
 
-      document.getElementById("c4-summary-base").textContent = synced ? formatHMSFromMs(baseHitMs) : "--:--:--";
+      const sumBase = document.getElementById("c4-summary-base");
+      if (sumBase) sumBase.textContent = synced ? formatHMSFromMs(targetHitMs) : "--:--:--";
       document.getElementById("c4-summary-target").textContent = synced ? formatHMSFromMs(targetHitMs) : "--:--:--";
 
-      const activeMembers = state.defMembers
-        .map((m, idx) => ({ idx, name: m.name, marchSec: m.m * 60 + m.s }))
+      const activeMembers = state.refMembers
+        .map((m, idx) => ({ idx, name: displayAllyName(m.name, idx), marchSec: m.m * 60 + m.s }))
         .filter(item => !excludedSet.has(item.idx));
 
       if (activeMembers.length === 0) {
@@ -6362,22 +6458,25 @@
       document.getElementById("c4-manual-msg").classList.remove("visible");
     });
 
-    document.getElementById("c4-import-def").addEventListener("click", () => {
-      const msgEl = document.getElementById("c4-manual-msg");
-      const ep = state.enemyPresets[state.c2SelectedEnemyIdx];
-      if (!state.c2EnemyDepartMs || !ep) {
-        if (msgEl) {
-          msgEl.textContent = t("refImportDefErr");
-          msgEl.classList.add("visible");
+    const c4ImportDefBtn = document.getElementById("c4-import-def");
+    if (c4ImportDefBtn) {
+      c4ImportDefBtn.addEventListener("click", () => {
+        const msgEl = document.getElementById("c4-manual-msg");
+        const ep = state.enemyPresets[state.c2SelectedEnemyIdx];
+        if (!state.c2EnemyDepartMs || !ep) {
+          if (msgEl) {
+            msgEl.textContent = t("refImportDefErr");
+            msgEl.classList.add("visible");
+          }
+          return;
         }
-        return;
-      }
-      if (msgEl) msgEl.classList.remove("visible");
-      const enemyHitMs = state.c2EnemyDepartMs + (ep.m * 60 + ep.s) * 1000;
-      const inp = document.getElementById("c4-manual-time");
-      if (inp) inp.value = formatHMSFromMs(enemyHitMs);
-      setRefillBaseHit(enemyHitMs, t("refImportedDef"));
-    });
+        if (msgEl) msgEl.classList.remove("visible");
+        const enemyHitMs = state.c2EnemyDepartMs + (ep.m * 60 + ep.s) * 1000;
+        const inp = document.getElementById("c4-manual-time");
+        if (inp) inp.value = formatHMSFromMs(enemyHitMs);
+        setRefillBaseHit(enemyHitMs, t("refImportedDef"));
+      });
+    }
 
     document.getElementById("c4-import-atk").addEventListener("click", () => {
       const msgEl = document.getElementById("c4-manual-msg");
@@ -6456,24 +6555,22 @@
     });
     document.getElementById("c4-open-setup").addEventListener("click", () => {
       closeClockPopover();
-      renderModalC2();
-      document.getElementById("modal-c2").classList.add("open");
+      renderModalC4();
+      document.getElementById("modal-c4").classList.add("open");
     });
 
     function buildRefillCopyText() {
       if (c4Computed.length === 0 || !state.c4BaseHitMs) return "";
-      const offsetVal = Number(state.c4OffsetSec) || 0;
-      const baseHitMs = state.c4BaseHitMs;
-      const targetHitMs = baseHitMs + offsetVal * 1000;
+      const targetHitMs = state.c4BaseHitMs;
       const lines = [
         tf("c4CopyHeaderFmt", {
-          baseHit: formatHMSFromMs(baseHitMs),
-          targetHit: formatHMSFromMs(targetHitMs),
-          offset: `${offsetVal >= 0 ? "+" : ""}${offsetVal}`
-        })
+          targetHit: formatHMSFromMs(targetHitMs)
+        }),
+        ""
       ];
       const sortedCopy = [...c4Computed].sort((a, b) => a.sendMs - b.sendMs);
       sortedCopy.forEach(c => lines.push(tf("c4CopyLineFmt", { name: c.name, send: formatHMSFromMs(c.sendMs) })));
+      lines.push("");
       lines.push(t("c4CopyFooter"));
       return lines.join("\n");
     }
@@ -6482,6 +6579,7 @@
       const el = document.getElementById("c4-copy-preview");
       if (!el) return;
       const txt = buildRefillCopyText();
+      updateCopyStat("c4-copy-stat", txt, c4Computed.length);
       if (txt) {
         el.textContent = txt;
         el.classList.remove("is-empty");
@@ -6761,7 +6859,7 @@
         const row = document.createElement("div");
         row.className = "edit-row";
         row.innerHTML = `
-          <div class="field"><label>${esc(t("mC1RowName"))}</label><input type="text" value="${esc(m.name)}" data-k="name" /></div>
+          <div class="field"><label>${esc(t("mC1RowName"))}</label><input type="text" value="${esc(m.name)}" placeholder="${esc(alphaSlot(idx))}" data-k="name" /></div>
           <div class="field"><label>${esc(t("mC1RowMarch"))}</label>
             <div class="ms-pair">
               <input type="number" value="${m.m}" min="0" data-k="m" /><span class="ms-unit">${esc(t("unitM"))}</span>
@@ -6799,7 +6897,7 @@
         const row = document.createElement("div");
         row.className = "edit-row cols-3";
         row.innerHTML = `
-          <div class="field"><label>${esc(t("mC2EnemyName"))}</label><input type="text" value="${esc(ep.name)}" data-k="name" /></div>
+          <div class="field"><label>${esc(t("mC2EnemyName"))}</label><input type="text" value="${esc(ep.name)}" placeholder="${esc(t("enemySlotPrefix") + alphaSlot(idx))}" data-k="name" /></div>
           <div class="field"><label>${esc(t("mC2EnemyMarch"))}</label>
             <div class="ms-pair">
               <input type="number" value="${ep.m}" min="0" data-k="m" /><span class="ms-unit">${esc(t("unitM"))}</span>
@@ -6835,7 +6933,7 @@
         const row = document.createElement("div");
         row.className = "edit-row cols-3";
         row.innerHTML = `
-          <div class="field"><label>${esc(t("mC2DefName"))}</label><input type="text" value="${esc(m.name)}" data-k="name" /></div>
+          <div class="field"><label>${esc(t("mC2DefName"))}</label><input type="text" value="${esc(m.name)}" placeholder="${esc(alphaSlot(idx))}" data-k="name" /></div>
           <div class="field"><label>${esc(t("mC2DefMarch"))}</label>
             <div class="ms-pair">
               <input type="number" value="${m.m}" min="0" data-k="m" /><span class="ms-unit">${esc(t("unitM"))}</span>
@@ -6897,7 +6995,7 @@
     });
     document.getElementById("m-c1-add").addEventListener("click", () => {
       if (state.rallyMembers.length >= 6) return;
-      state.rallyMembers.push({ name: `${t("defaultRallyPrefix")}${state.rallyMembers.length + 1}`, m: 0, s: 35, delay: 0 });
+      state.rallyMembers.push({ name: "", m: 0, s: 45, delay: 0, petOn: false, petSec: "" });
       saveState();
       renderModalC1();
       renderAttackHUD();
@@ -6909,7 +7007,7 @@
     });
     document.getElementById("m-c2-add-enemy").addEventListener("click", () => {
       if (state.enemyPresets.length >= 5) return;
-      state.enemyPresets.push({ name: `${t("defaultEnemyPrefix")}${state.enemyPresets.length + 1}`, m: 0, s: 40 });
+      state.enemyPresets.push({ name: "", m: 0, s: 45 });
       saveState();
       renderModalC2();
       renderEnemyPresets();
@@ -6917,12 +7015,96 @@
     });
     document.getElementById("m-c2-add-def").addEventListener("click", () => {
       if (state.defMembers.length >= 15) return;
-      state.defMembers.push({ name: `${t("defaultDefPrefix")}${state.defMembers.length + 1}`, m: 0, s: 32 });
+      state.defMembers.push({ name: "", m: 0, s: 45 });
       saveState();
       renderModalC2();
       renderDefenseHUD();
-      renderRefillHUD();
     });
+
+    function renderModalC4() {
+      if (!Array.isArray(state.refMembers) || state.refMembers.length === 0) {
+        state.refMembers = structuredClone(DEFAULT_STATE.refMembers);
+      }
+      const rBox = document.getElementById("m-c4-ref-list");
+      if (!rBox) return;
+      rBox.innerHTML = "";
+      state.refMembers.forEach((m, idx) => {
+        const row = document.createElement("div");
+        row.className = "edit-row cols-3";
+        row.innerHTML = `
+          <div class="field"><label>${esc(t("mC2DefName"))}</label><input type="text" value="${esc(m.name)}" placeholder="${esc(alphaSlot(idx))}" data-k="name" /></div>
+          <div class="field"><label>${esc(t("mC2DefMarch"))}</label>
+            <div class="ms-pair">
+              <input type="number" value="${m.m}" min="0" data-k="m" /><span class="ms-unit">${esc(t("unitM"))}</span>
+              <input type="number" value="${m.s}" min="0" max="59" data-k="s" /><span class="ms-unit">${esc(t("unitS"))}</span>
+            </div>
+          </div>
+          <button type="button" class="del-2step" data-i18n="btnDelete">${esc(t("btnDelete"))}</button>
+        `;
+        row.querySelectorAll("input").forEach(inp => {
+          inp.addEventListener("input", () => {
+            const k = inp.dataset.k;
+            state.refMembers[idx][k] = k === "name" ? inp.value : (Number(inp.value) || 0);
+            saveState();
+            renderRefillHUD();
+          });
+        });
+        make2StepDelete(row.querySelector(".del-2step"), () => {
+          if (state.refMembers.length <= 1) return;
+          state.refMembers.splice(idx, 1);
+          if (state.c4MineIdx >= state.refMembers.length) state.c4MineIdx = 0;
+          state.c4ExcludedIdx = (state.c4ExcludedIdx || [])
+            .filter(i => i !== idx)
+            .map(i => (i > idx ? i - 1 : i));
+          saveState();
+          renderModalC4();
+          renderRefillHUD();
+        });
+        rBox.appendChild(row);
+      });
+    }
+
+    const mC4AddBtn = document.getElementById("m-c4-add-ref");
+    if (mC4AddBtn) {
+      mC4AddBtn.addEventListener("click", () => {
+        if (state.refMembers.length >= 10) return;
+        state.refMembers.push({ name: "", m: 0, s: 45 });
+        saveState();
+        renderModalC4();
+        renderRefillHUD();
+      });
+    }
+    const mC4BulkBtn = document.getElementById("m-c4-bulk-apply");
+    if (mC4BulkBtn) {
+      mC4BulkBtn.addEventListener("click", () => {
+        const raw = document.getElementById("m-c4-bulk-text").value;
+        const msgEl = document.getElementById("m-c4-bulk-msg");
+        const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+        const parsed = [];
+        for (const line of lines) {
+          if (parsed.length >= 10) break;
+          const mColon = line.match(/^(.+?)[\s,、\t]+(\d{1,2}):(\d{1,2})\s*$/);
+          const mJp = line.match(/^(.+?)[\s,、\t]+(?:(\d{1,2})分)?\s*(\d{1,2})秒?\s*$/);
+          if (mColon) {
+            parsed.push({ name: mColon[1].trim(), m: Number(mColon[2]), s: Math.min(59, Number(mColon[3])) });
+          } else if (mJp) {
+            const totalS = (Number(mJp[2]) || 0) * 60 + (Number(mJp[3]) || 0);
+            parsed.push({ name: mJp[1].trim(), m: Math.floor(totalS / 60), s: totalS % 60 });
+          }
+        }
+        if (parsed.length === 0) {
+          msgEl.textContent = t("bulkErr");
+          return;
+        }
+        state.refMembers = parsed;
+        state.c4MineIdx = 0;
+        state.c4ExcludedIdx = [];
+        saveState();
+        renderModalC4();
+        renderRefillHUD();
+        msgEl.textContent = tf("bulkDoneFmt", { count: parsed.length });
+      });
+    }
 
     document.getElementById("m-c2-bulk-apply").addEventListener("click", () => {
       const raw = document.getElementById("m-c2-bulk-text").value;
