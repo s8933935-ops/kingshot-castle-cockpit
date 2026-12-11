@@ -48,7 +48,8 @@
     .sticky-header {
       position: fixed;
       top: 0; left: 0; right: 0;
-      height: var(--header-h);
+      height: auto;
+      min-height: 0;
       background: rgba(11, 16, 25, 0.96);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
@@ -56,7 +57,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 14px;
+      padding: 6px 14px;
       gap: 10px;
     }
 
@@ -1829,10 +1830,22 @@
     @media (max-width: 820px) {
       .sticky-header {
         height: auto;
-        min-height: var(--header-h);
+        min-height: 0;
         flex-wrap: wrap;
-        padding: 6px 8px;
-        gap: 6px;
+        padding: 5px 8px;
+        gap: 5px;
+      }
+      .sticky-header.header-collapsed {
+        padding: 4px 8px;
+        gap: 0;
+      }
+      .sticky-header.header-collapsed .giant-utc {
+        font-size: 20px;
+        padding: 3px 8px;
+      }
+      .sticky-header.header-collapsed .hdr-btn {
+        min-height: 34px;
+        padding: 0 7px;
       }
       .header-right {
         order: -1;
@@ -5339,7 +5352,10 @@
       if (typeof updateWakeLockUI === "function") updateWakeLockUI();
       if (typeof updateClockCalUI === "function") updateClockCalUI();
       if (typeof updateDispModeButtons === "function") updateDispModeButtons();
-      if (typeof syncHeaderHeight === "function") requestAnimationFrame(syncHeaderHeight);
+      if (typeof syncHeaderHeight === "function") {
+        syncHeaderHeight();
+        requestAnimationFrame(syncHeaderHeight);
+      }
       if (typeof renderAttackHUD === "function") renderAttackHUD();
       if (typeof renderEnemyPresets === "function") renderEnemyPresets();
       if (typeof renderDefenseHUD === "function") renderDefenseHUD();
@@ -6426,7 +6442,10 @@
         btn.classList.toggle("is-open", expanded);
         btn.textContent = expanded ? t("hdrMenuClose") : t("hdrMenuOpen");
       }
-      if (typeof syncHeaderHeight === "function") requestAnimationFrame(syncHeaderHeight);
+      if (typeof syncHeaderHeight === "function") {
+        syncHeaderHeight();
+        requestAnimationFrame(syncHeaderHeight);
+      }
     }
 
     const hdrDrawerBtn = document.getElementById("btn-header-drawer");
