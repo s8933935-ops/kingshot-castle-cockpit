@@ -1430,6 +1430,42 @@
     .heal-close-btn {
       display: none;
     }
+    body.cockpit-mode .heal-quick-btn {
+      display: inline-flex;
+    }
+    body.cockpit-mode #pane-heal.heal-modal-open {
+      display: block !important;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 1001;
+      max-width: 780px;
+      width: 94vw;
+      max-height: 86vh;
+      overflow-y: auto;
+      margin-top: 0;
+      padding: 16px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.88);
+    }
+    body.cockpit-mode #pane-heal.heal-modal-open .heal-close-btn {
+      display: inline-flex;
+    }
+
+    /* Collapsible Top Toolbar (Phase 1: #18) */
+    .sticky-header.header-collapsed .header-left {
+      display: none !important;
+    }
+    .hdr-drawer-btn {
+      flex: 0 0 auto !important;
+      white-space: nowrap;
+      font-weight: 800;
+    }
+    .hdr-drawer-btn.is-open {
+      background: rgba(212, 175, 55, 0.25);
+      border-color: var(--gold);
+      color: #fde68a;
+    }
 
     @media (min-width: 900px) and (orientation: landscape) {
       body.cockpit-mode {
@@ -2558,6 +2594,60 @@
       color: #b91c1c;
     }
 
+    /* High-Contrast Setup Modals for White & Parchment Themes (Phase 1: #17) */
+    body[data-theme="white"] .modal-header {
+      background: #ffffff;
+      border-bottom-color: #cbd5e1;
+    }
+    body[data-theme="parchment"] .modal-header {
+      background: #fbf6eb;
+      border-bottom-color: #cfb992;
+    }
+    body[data-theme="white"] .modal-title {
+      color: #0f172a;
+    }
+    body[data-theme="parchment"] .modal-title {
+      color: #3b2610;
+    }
+    body[data-theme="white"] .edit-row {
+      background: #f1f5f9;
+      border-color: #cbd5e1;
+      color: #0f172a;
+    }
+    body[data-theme="parchment"] .edit-row {
+      background: #f2e8d2;
+      border-color: #cbb389;
+      color: #2c2114;
+    }
+    body[data-theme="white"] .modal-card label,
+    body[data-theme="white"] .edit-row label,
+    body[data-theme="white"] .field label {
+      color: #334155;
+    }
+    body[data-theme="parchment"] .modal-card label,
+    body[data-theme="parchment"] .edit-row label,
+    body[data-theme="parchment"] .field label {
+      color: #4a351d;
+    }
+    body[data-theme="white"] .del-2step,
+    body[data-theme="parchment"] .del-2step {
+      background: #fee2e2;
+      border-color: #f87171;
+      color: #b91c1c;
+    }
+    body[data-theme="white"] .del-2step.armed,
+    body[data-theme="parchment"] .del-2step.armed {
+      background: #dc2626;
+      border-color: #991b1b;
+      color: #ffffff;
+    }
+    body[data-theme="white"] .hdr-drawer-btn.is-open,
+    body[data-theme="parchment"] .hdr-drawer-btn.is-open {
+      background: #fde68a;
+      border-color: #b45309;
+      color: #451a03;
+    }
+
     body[data-theme="white"] .p-tab,
     body[data-theme="parchment"] .p-tab {
       background: #e2e8f0;
@@ -2796,12 +2886,12 @@
   </style>
 </head>
 <body>
-  <!-- Sticky Top Cockpit Bar (68px) -->
-  <header class="sticky-header">
-    <div class="header-left">
+  <!-- Sticky Top Cockpit Bar (Collapsible) -->
+  <header class="sticky-header header-collapsed" id="sticky-header">
+    <div class="header-left" id="header-drawer-body">
       <img class="ks-logo-badge" src="./assets/logo_kingshot.jpg" alt="KingShot" />
-      <button type="button" class="hdr-btn" id="btn-mode-toggle">🎛 本番コックピット</button>
-      <button type="button" class="hdr-btn" id="btn-audio-toggle">🔇 音声タップ有効化</button>
+      <button type="button" class="hdr-btn" id="btn-mode-toggle">🎛 タブ表示</button>
+      <button type="button" class="hdr-btn" id="btn-audio-toggle">🔇 カウントダウン OFF</button>
       <button type="button" class="hdr-btn" id="btn-audio-test-quick" data-i18n="audioTestQuick">🔊 音テスト</button>
       <button type="button" class="hdr-btn" id="btn-wakelock">🌙 点灯維持 OFF</button>
       <button type="button" class="hdr-btn heal-quick-btn" id="btn-heal-modal" data-i18n="btnHealQuick">🏥 治療</button>
@@ -2824,6 +2914,7 @@
       <div class="utc-wrap">
         <span class="giant-utc" id="global-utc-wrap"><span class="utc-badge">UTC</span><span id="global-utc-clock">--:--:--</span></span>
         <button type="button" class="hdr-btn" id="btn-clock-cal">⚙ 時計・音 +0s</button>
+        <button type="button" class="hdr-btn hdr-drawer-btn" id="btn-header-drawer" aria-expanded="false">☰ メニュー ▾</button>
       </div>
     </div>
   </header>
@@ -3349,10 +3440,13 @@
     const I18N = {
       ja: {
         manualBtn: "📖 説明書",
-        modeCockpit: "🎛 本番コックピット",
-        modeArticle: "📖 記事表示に戻す",
-        audioOff: "🔇 音声タップ有効化",
-        audioOn: "🔊 音声ON",
+        modeCockpit: "🎛 タブ表示",
+        modeArticle: "📖 記事表示",
+        audioOff: "🔇 カウントダウン OFF",
+        audioOn: "🔊 カウントダウン ON",
+        hdrMenuOpen: "☰ メニュー ▾",
+        hdrMenuClose: "✕ 閉じる ▴",
+        manualTimePh: "例: 1420 / 14:20:00",
         wakeOn: "☀ 点灯維持 ON",
         wakeOff: "🌙 点灯維持 OFF",
         clockCal: "⚙ 時計・音",
@@ -3556,10 +3650,13 @@
       },
       en: {
         manualBtn: "📖 Manual",
-        modeCockpit: "🎛 Cockpit Mode",
+        modeCockpit: "🎛 Tab View",
         modeArticle: "📖 Article View",
-        audioOff: "🔇 Tap for Audio",
-        audioOn: "🔊 Audio ON",
+        audioOff: "🔇 Countdown OFF",
+        audioOn: "🔊 Countdown ON",
+        hdrMenuOpen: "☰ Menu ▾",
+        hdrMenuClose: "✕ Close ▴",
+        manualTimePh: "e.g. 1420 / 14:20:00",
         wakeOn: "☀ Awake ON",
         wakeOff: "🌙 Awake OFF",
         clockCal: "UTC Cal",
@@ -3763,10 +3860,13 @@
       },
       ko: {
         manualBtn: "📖 설명서",
-        modeCockpit: "🎛 실전 콕핏",
+        modeCockpit: "🎛 탭 보기",
         modeArticle: "📖 기사 보기",
-        audioOff: "🔇 음성 활성화",
-        audioOn: "🔊 음성 ON",
+        audioOff: "🔇 카운트다운 OFF",
+        audioOn: "🔊 카운트다운 ON",
+        hdrMenuOpen: "☰ 메뉴 ▾",
+        hdrMenuClose: "✕ 닫기 ▴",
+        manualTimePh: "예: 1420 / 14:20:00",
         wakeOn: "☀ 화면유지 ON",
         wakeOff: "🌙 화면유지 OFF",
         clockCal: "시계 교정",
@@ -3970,10 +4070,13 @@
       },
       zh: {
         manualBtn: "📖 說明書",
-        modeCockpit: "🎛 實戰駕駛艙",
+        modeCockpit: "🎛 分頁模式",
         modeArticle: "📖 文章模式",
-        audioOff: "🔇 啟用語音",
-        audioOn: "🔊 語音 ON",
+        audioOff: "🔇 倒數計時 OFF",
+        audioOn: "🔊 倒數計時 ON",
+        hdrMenuOpen: "☰ 選單 ▾",
+        hdrMenuClose: "✕ 收起 ▴",
+        manualTimePh: "例: 1420 / 14:20:00",
         wakeOn: "☀ 亮屏 ON",
         wakeOff: "🌙 亮屏 OFF",
         clockCal: "時鐘校準",
@@ -4177,10 +4280,13 @@
       },
       tr: {
         manualBtn: "📖 Kılavuz",
-        modeCockpit: "🎛 Kokpit Modu",
+        modeCockpit: "🎛 Sekme Görünümü",
         modeArticle: "📖 Rehber Görünümü",
-        audioOff: "🔇 Sesi Aç",
-        audioOn: "🔊 Ses AÇIK",
+        audioOff: "🔇 Geri Sayım KAPALI",
+        audioOn: "🔊 Geri Sayım AÇIK",
+        hdrMenuOpen: "☰ Menü ▾",
+        hdrMenuClose: "✕ Kapat ▴",
+        manualTimePh: "Örn: 1420 / 14:20:00",
         wakeOn: "☀ Ekran Açık",
         wakeOff: "🌙 Ekran Kapalı",
         clockCal: "UTC Ayar",
@@ -4384,10 +4490,13 @@
       },
       ar: {
         manualBtn: "📖 الدليل",
-        modeCockpit: "🎛 وضع القيادة",
+        modeCockpit: "🎛 عرض التبويبات",
         modeArticle: "📖 عرض المقال",
-        audioOff: "🔇 تفعيل الصوت",
-        audioOn: "🔊 الصوت مفعل",
+        audioOff: "🔇 العد التنازلي متوقف",
+        audioOn: "🔊 العد التنازلي مفعل",
+        hdrMenuOpen: "☰ القائمة ▾",
+        hdrMenuClose: "✕ إغلاق ▴",
+        manualTimePh: "مثال: 1420 / 14:20:00",
         wakeOn: "☀ إبقاء الشاشة",
         wakeOff: "🌙 الشاشة عادية",
         clockCal: "ضبط UTC",
@@ -4633,6 +4742,7 @@
       });
       if (typeof applyModeUI === "function") applyModeUI();
       if (typeof applyThemeUI === "function") applyThemeUI();
+      if (typeof applyHeaderDrawer === "function") applyHeaderDrawer();
       if (typeof updateAudioUI === "function") updateAudioUI();
       if (typeof updateWakeLockUI === "function") updateWakeLockUI();
       if (typeof updateClockCalUI === "function") updateClockCalUI();
@@ -4767,7 +4877,8 @@
     // ===== Default State =====
     const DEFAULT_STATE = {
       cockpitMode: true,
-      theme: "dark",
+      headerExpanded: false,
+      theme: "parchment",
       activePortraitTab: "atk",
       activePcRightPane: "def",
       hudDisplayMode: "time",
@@ -5326,14 +5437,7 @@
         }
       }
     });
-    if (window.matchMedia) {
-      const landscapeQuery = window.matchMedia("(min-width: 900px) and (orientation: landscape)");
-      const onViewportChange = e => {
-        if (!e.matches) closeHealModal();
-      };
-      if (landscapeQuery.addEventListener) landscapeQuery.addEventListener("change", onViewportChange);
-      else if (landscapeQuery.addListener) landscapeQuery.addListener(onViewportChange);
-    }
+    // Heal modal works on both mobile and desktop (no auto-close on narrow viewport)
 
     function applyPcRightPane() {
       const active = state.activePcRightPane === "ref" ? "ref" : "def";
@@ -5571,7 +5675,7 @@
     }
 
     function applyThemeUI() {
-      const valid = ["dark", "white", "parchment"].includes(state.theme) ? state.theme : "dark";
+      const valid = ["dark", "white", "parchment"].includes(state.theme) ? state.theme : "parchment";
       state.theme = valid;
       document.body.dataset.theme = valid;
       const sel = document.getElementById("theme-select");
@@ -5584,6 +5688,28 @@
         if (optWhite) optWhite.textContent = t("themeWhite");
         if (optParch) optParch.textContent = t("themeParchment");
       }
+    }
+
+    function applyHeaderDrawer() {
+      const hdr = document.getElementById("sticky-header");
+      const btn = document.getElementById("btn-header-drawer");
+      const expanded = !!state.headerExpanded;
+      if (hdr) hdr.classList.toggle("header-collapsed", !expanded);
+      if (btn) {
+        btn.setAttribute("aria-expanded", expanded ? "true" : "false");
+        btn.classList.toggle("is-open", expanded);
+        btn.textContent = expanded ? t("hdrMenuClose") : t("hdrMenuOpen");
+      }
+      if (typeof syncHeaderHeight === "function") requestAnimationFrame(syncHeaderHeight);
+    }
+
+    const hdrDrawerBtn = document.getElementById("btn-header-drawer");
+    if (hdrDrawerBtn) {
+      hdrDrawerBtn.addEventListener("click", () => {
+        state.headerExpanded = !state.headerExpanded;
+        saveState();
+        applyHeaderDrawer();
+      });
     }
 
     document.getElementById("theme-select").addEventListener("change", e => {
