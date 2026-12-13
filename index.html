@@ -5348,8 +5348,33 @@
       }
     };
 
-    let currentLang = localStorage.getItem(LANG_KEY) || "ja";
-    if (!I18N[currentLang]) currentLang = "ja";
+    function resolveLangCode(raw) {
+      const s = String(raw || "").trim().toLowerCase();
+      if (!s) return null;
+      if (s.startsWith("zh")) return "zh";
+      if (s === "kr") return "ko";
+      const base = s.split(/[-_]/)[0];
+      return I18N[base] ? base : null;
+    }
+    function resolveInitialLang() {
+      try {
+        const fromUrl = resolveLangCode(new URLSearchParams(location.search).get("lang"));
+        if (fromUrl) {
+          localStorage.setItem(LANG_KEY, fromUrl);
+          return fromUrl;
+        }
+      } catch {}
+      try {
+        const fromStorage = resolveLangCode(localStorage.getItem(LANG_KEY));
+        if (fromStorage) return fromStorage;
+      } catch {}
+      try {
+        const fromNav = resolveLangCode(navigator.language || (navigator.languages && navigator.languages[0]));
+        if (fromNav) return fromNav;
+      } catch {}
+      return "ja";
+    }
+    let currentLang = resolveInitialLang();
     function t(key) { return (I18N[currentLang] && I18N[currentLang][key]) || I18N.ja[key] || key; }
     function tf(key, vars = {}) {
       let str = t(key);
@@ -5370,9 +5395,19 @@
       return TARGET_KEY_MAP[val] ? t(TARGET_KEY_MAP[val]) : val;
     }
 
-    function applyLang(lang) {
+    function applyLang(lang, syncUrl = false) {
       currentLang = I18N[lang] ? lang : "ja";
-      localStorage.setItem(LANG_KEY, currentLang);
+      try { localStorage.setItem(LANG_KEY, currentLang); } catch {}
+      if (syncUrl && window.history && history.replaceState) {
+        try {
+          const u = new URL(location.href);
+          u.searchParams.set("lang", currentLang);
+          history.replaceState(null, "", u.toString());
+        } catch {}
+      }
+      document.querySelectorAll('a[href^="./manual.html"]').forEach(a => {
+        a.setAttribute("href", `./manual.html?lang=${encodeURIComponent(currentLang)}`);
+      });
       document.documentElement.lang = currentLang === "zh" ? "zh-Hant" : currentLang;
       document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
       document.title = t("pageTitle");
@@ -8090,7 +8125,7 @@
     });
 
     document.getElementById("lang-select").addEventListener("change", e => {
-      applyLang(e.target.value);
+      applyLang(e.target.value, true);
     });
 
     function initAll() {

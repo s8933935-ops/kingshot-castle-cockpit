@@ -682,22 +682,59 @@
       }
     };
 
-    function applyLang(lang) {
-      const d = DICT[lang] || DICT.ja;
-      document.documentElement.lang = lang === "zh" ? "zh-Hant" : lang;
-      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    function resolveLangCode(raw) {
+      const s = String(raw || "").trim().toLowerCase();
+      if (!s) return null;
+      if (s.startsWith("zh")) return "zh";
+      if (s === "kr") return "ko";
+      const base = s.split(/[-_]/)[0];
+      return DICT[base] ? base : null;
+    }
+    function resolveInitialLang() {
+      try {
+        const fromUrl = resolveLangCode(new URLSearchParams(location.search).get("lang"));
+        if (fromUrl) {
+          localStorage.setItem(LANG_KEY, fromUrl);
+          return fromUrl;
+        }
+      } catch {}
+      try {
+        const fromStorage = resolveLangCode(localStorage.getItem(LANG_KEY));
+        if (fromStorage) return fromStorage;
+      } catch {}
+      try {
+        const fromNav = resolveLangCode(navigator.language || (navigator.languages && navigator.languages[0]));
+        if (fromNav) return fromNav;
+      } catch {}
+      return "ja";
+    }
+
+    function applyLang(lang, syncUrl = false) {
+      const resolved = DICT[lang] ? lang : "ja";
+      const d = DICT[resolved];
+      document.documentElement.lang = resolved === "zh" ? "zh-Hant" : resolved;
+      document.documentElement.dir = resolved === "ar" ? "rtl" : "ltr";
       document.querySelectorAll("[data-i18n]").forEach(el => {
         const k = el.dataset.i18n;
         if (d[k]) el.innerHTML = d[k];
       });
-      localStorage.setItem(LANG_KEY, lang);
+      try { localStorage.setItem(LANG_KEY, resolved); } catch {}
+      if (syncUrl && window.history && history.replaceState) {
+        try {
+          const u = new URL(location.href);
+          u.searchParams.set("lang", resolved);
+          history.replaceState(null, "", u.toString());
+        } catch {}
+      }
+      document.querySelectorAll('a[href^="./index.html"]').forEach(a => {
+        a.setAttribute("href", `./index.html?lang=${encodeURIComponent(resolved)}`);
+      });
     }
 
     const sel = document.getElementById("lang-select");
-    const saved = localStorage.getItem(LANG_KEY) || "ja";
-    sel.value = DICT[saved] ? saved : "ja";
-    applyLang(sel.value);
-    sel.addEventListener("change", () => applyLang(sel.value));
+    sel.value = resolveInitialLang();
+    applyLang(sel.value, false);
+    sel.addEventListener("change", () => applyLang(sel.value, true));
   </script>
 </body>
 </html>
