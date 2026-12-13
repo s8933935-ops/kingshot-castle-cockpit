@@ -5550,7 +5550,9 @@
       if (!txt) { el.textContent = ""; el.classList.remove("is-warn"); return; }
       const chars = txt.length;
       const lines = txt.split("\n").length;
-      el.textContent = `${count}名 / ${chars}文字 (${lines}行)`;
+      el.textContent = currentLang === "ja"
+        ? `${count}名 / ${chars}文字 (${lines}行)`
+        : `${count} / ${chars}ch (${lines}L)`;
       el.classList.toggle("is-warn", chars > 240 || lines > 12);
     }
 
@@ -5722,6 +5724,20 @@
         if (!raw) return structuredClone(DEFAULT_STATE);
         const parsed = JSON.parse(raw);
         const merged = { ...structuredClone(DEFAULT_STATE), ...parsed };
+        const LEGACY_JP_DEFAULTS = new Set([
+          "集結主A（最遠）", "集結主B（同時）", "集結主C（1秒連撃）",
+          "敵エースA", "敵リーダーB", "敵サブC",
+          "防衛A（近距離）", "防衛B（標準）", "防衛C（やや遠め）"
+        ]);
+        ["rallyMembers", "enemyPresets", "defMembers", "refMembers", "quickMembers"].forEach(key => {
+          if (Array.isArray(merged[key])) {
+            merged[key].forEach(item => {
+              if (item && LEGACY_JP_DEFAULTS.has(String(item.name || "").trim())) {
+                item.name = "";
+              }
+            });
+          }
+        });
         if (!Array.isArray(parsed.refMembers)) {
           merged.refMembers = Array.isArray(merged.defMembers) && merged.defMembers.length > 0
             ? structuredClone(merged.defMembers).slice(0, 10)
