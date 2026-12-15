@@ -8063,6 +8063,15 @@
     }
 
     // ===== Pane 2C: Quick Attack (C5 — 3 Independent Slots + Member Enable Checkboxes) =====
+    const QUICK_SLOT_LABELS = [
+      ["A", "B", "C", "J", "K", "L"],
+      ["D", "E", "F", "M", "N", "O"],
+      ["G", "H", "I", "P", "Q", "R"]
+    ];
+    function quickSlotLabel(slotIdx, memberIdx) {
+      const arr = QUICK_SLOT_LABELS[slotIdx] || QUICK_SLOT_LABELS[0];
+      return arr[memberIdx] || alphaSlot(memberIdx);
+    }
     function getActiveQuickSlot() {
       if (!Array.isArray(state.quickSlots) || state.quickSlots.length < 3) {
         state.quickSlots = structuredClone(DEFAULT_STATE.quickSlots);
@@ -8112,17 +8121,17 @@
       const enabledMarches = members.filter(m => m.enabled !== false).map(m => Math.max(1, Number(m.s) || 45));
       const maxMarch = enabledMarches.length > 0 ? Math.max(...enabledMarches) : 0;
 
-      const slotOffset = state.quickActiveSlot * 3;
+      const slotIdx = state.quickActiveSlot;
       members.forEach((m, idx) => {
         const isOn = m.enabled !== false;
         const marchSec = Math.max(1, Number(m.s) || 45);
         const waitSec = isOn ? Math.max(0, maxMarch - marchSec) : 0;
-        const phLabel = alphaSlot(slotOffset + idx);
+        const phLabel = quickSlotLabel(slotIdx, idx);
         const row = document.createElement("div");
         row.className = `quick-row${isOn ? "" : " is-disabled"}`;
         row.innerHTML = `
           <input type="checkbox" class="quick-enable-chk" ${isOn ? "checked" : ""} data-qk="enabled" aria-label="Enable ${phLabel}" />
-          ${heroWithOffsetTag(ATK_HERO_ICONS[(slotOffset + idx) % ATK_HERO_ICONS.length], marchSec, waitSec)}
+          ${heroWithOffsetTag(ATK_HERO_ICONS[(slotIdx * 3 + idx) % ATK_HERO_ICONS.length], marchSec, waitSec)}
           <input type="text" value="${esc(m.name)}" placeholder="${esc(phLabel)}" data-qk="name" aria-label="Name ${phLabel}" />
           <input type="number" value="${marchSec}" min="1" max="600" data-qk="s" aria-label="Seconds ${phLabel}" />
           <span class="quick-unit">${esc(t("unitS"))}</span>
@@ -8156,9 +8165,9 @@
     function buildQuickCopyText() {
       const slot = getActiveQuickSlot();
       if (!slot.baseStartMs || !Array.isArray(slot.members)) return "";
-      const slotOffset = state.quickActiveSlot * 3;
+      const slotIdx = state.quickActiveSlot;
       const activeList = slot.members
-        .map((m, idx) => ({ idx, name: displayAllyName(m.name, slotOffset + idx), s: Math.max(1, Number(m.s) || 45), enabled: m.enabled !== false }))
+        .map((m, idx) => ({ idx, name: String(m.name || "").trim() || quickSlotLabel(slotIdx, idx), s: Math.max(1, Number(m.s) || 45), enabled: m.enabled !== false }))
         .filter(m => m.enabled);
       if (activeList.length === 0) return "";
       const rallySec = 300;
