@@ -3433,6 +3433,7 @@
         <option value="tr">🌐 TR</option>
         <option value="ar">🌐 AR</option>
       </select>
+      <button type="button" class="hdr-btn" id="btn-reset-all" data-i18n="btnResetAll" style="border-color:rgba(239,68,68,0.5); color:#ef4444;">🗑 初期化</button>
     </div>
     <div class="header-right">
       <div class="utc-wrap">
@@ -4073,6 +4074,9 @@
         audioOn: "🔊 カウントダウン ON",
         hdrMenuOpen: "☰ メニュー ▾",
         hdrMenuClose: "✕ 閉じる ▴",
+        resetDone: "✅ すべて初期状態に戻しました",
+        resetConfirm: "登録メンバー・タイマー・設定をすべて初期状態に戻しますか？",
+        btnResetAll: "🗑 初期化",
         mC1PetPh: "例: 38",
         mC1PetLbl: "ペット(グリズリー)",
         quickRallyTag: "（5分集結）",
@@ -4300,6 +4304,9 @@
         audioOn: "🔊 Countdown ON",
         hdrMenuOpen: "☰ Menu ▾",
         hdrMenuClose: "✕ Close ▴",
+        resetDone: "✅ All settings and rosters reset",
+        resetConfirm: "Reset all saved rosters, timers, and settings to defaults?",
+        btnResetAll: "🗑 Reset",
         mC1PetPh: "e.g. 38",
         mC1PetLbl: "Pet (Grizzly)",
         quickRallyTag: "(5m Rally)",
@@ -4527,6 +4534,9 @@
         audioOn: "🔊 카운트다운 ON",
         hdrMenuOpen: "☰ 메뉴 ▾",
         hdrMenuClose: "✕ 닫기 ▴",
+        resetDone: "✅ 모두 초기 상태로 되돌렸습니다",
+        resetConfirm: "등록된 멤버·타이머·설정을 모두 초기 상태로 되돌릴까요?",
+        btnResetAll: "🗑 초기화",
         mC1PetPh: "예: 38",
         mC1PetLbl: "펫(그리즐리)",
         quickRallyTag: "(5분 집결)",
@@ -4754,6 +4764,9 @@
         audioOn: "🔊 倒數計時 ON",
         hdrMenuOpen: "☰ 選單 ▾",
         hdrMenuClose: "✕ 收起 ▴",
+        resetDone: "✅ 已全部恢復預設",
+        resetConfirm: "確定要將所有名單、計時器與設定恢復預設嗎？",
+        btnResetAll: "🗑 初始化",
         mC1PetPh: "例: 38",
         mC1PetLbl: "寵物(灰熊)",
         quickRallyTag: "（5分集結）",
@@ -4981,6 +4994,9 @@
         audioOn: "🔊 Geri Sayım AÇIK",
         hdrMenuOpen: "☰ Menü ▾",
         hdrMenuClose: "✕ Kapat ▴",
+        resetDone: "✅ Tüm ayarlar sıfırlandı",
+        resetConfirm: "Tüm kayıtlı listeler, zamanlayıcılar ve ayarlar sıfırlansın mı?",
+        btnResetAll: "🗑 Sıfırla",
         mC1PetPh: "Örn: 38",
         mC1PetLbl: "Pet (Bozayı)",
         quickRallyTag: "(5dk Ralli)",
@@ -5208,6 +5224,9 @@
         audioOn: "🔊 العد التنازلي مفعل",
         hdrMenuOpen: "☰ القائمة ▾",
         hdrMenuClose: "✕ إغلاق ▴",
+        resetDone: "✅ تمت إعادة الضبط إلى الافتراضي",
+        resetConfirm: "هل تريد إعادة ضبط جميع القوائم والمؤقتات والإعدادات إلى الافتراضي؟",
+        btnResetAll: "🗑 إعادة ضبط",
         mC1PetPh: "مثال: 38",
         mC1PetLbl: "الحيوان (الدب)",
         quickRallyTag: "(حشد 5 دقائق)",
@@ -6667,6 +6686,33 @@
         applyHeaderDrawer();
       });
     }
+    const resetAllBtn = document.getElementById("btn-reset-all");
+    if (resetAllBtn) {
+      resetAllBtn.addEventListener("click", () => {
+        if (!window.confirm(t("resetConfirm"))) return;
+        try { localStorage.removeItem(STORAGE_KEY); } catch {}
+        state = structuredClone(DEFAULT_STATE);
+        clearAllMarks();
+        ["c1-manual-time", "c4-manual-time", "c5-manual-time"].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) { el.value = ""; el.classList.remove("is-error"); }
+        });
+        applyModeUI();
+        applyThemeUI();
+        applyHeaderDrawer();
+        updateDispModeButtons();
+        updateClockCalUI();
+        renderAttackHUD();
+        renderEnemyPresets();
+        renderDefenseHUD();
+        renderRefillHUD();
+        renderQuickAttack();
+        applyHealToDOM();
+        updateCalc3();
+        tickLoop();
+        showAudioToast(t("resetDone"));
+      });
+    }
 
     document.getElementById("theme-select").addEventListener("change", e => {
       state.theme = e.target.value;
@@ -8066,17 +8112,19 @@
       const enabledMarches = members.filter(m => m.enabled !== false).map(m => Math.max(1, Number(m.s) || 45));
       const maxMarch = enabledMarches.length > 0 ? Math.max(...enabledMarches) : 0;
 
+      const slotOffset = state.quickActiveSlot * 3;
       members.forEach((m, idx) => {
         const isOn = m.enabled !== false;
         const marchSec = Math.max(1, Number(m.s) || 45);
         const waitSec = isOn ? Math.max(0, maxMarch - marchSec) : 0;
+        const phLabel = alphaSlot(slotOffset + idx);
         const row = document.createElement("div");
         row.className = `quick-row${isOn ? "" : " is-disabled"}`;
         row.innerHTML = `
-          <input type="checkbox" class="quick-enable-chk" ${isOn ? "checked" : ""} data-qk="enabled" aria-label="Enable ${alphaSlot(idx)}" />
-          ${heroWithOffsetTag(ATK_HERO_ICONS[idx % ATK_HERO_ICONS.length], marchSec, waitSec)}
-          <input type="text" value="${esc(m.name)}" placeholder="${esc(alphaSlot(idx))}" data-qk="name" aria-label="Name ${alphaSlot(idx)}" />
-          <input type="number" value="${marchSec}" min="1" max="600" data-qk="s" aria-label="Seconds ${alphaSlot(idx)}" />
+          <input type="checkbox" class="quick-enable-chk" ${isOn ? "checked" : ""} data-qk="enabled" aria-label="Enable ${phLabel}" />
+          ${heroWithOffsetTag(ATK_HERO_ICONS[(slotOffset + idx) % ATK_HERO_ICONS.length], marchSec, waitSec)}
+          <input type="text" value="${esc(m.name)}" placeholder="${esc(phLabel)}" data-qk="name" aria-label="Name ${phLabel}" />
+          <input type="number" value="${marchSec}" min="1" max="600" data-qk="s" aria-label="Seconds ${phLabel}" />
           <span class="quick-unit">${esc(t("unitS"))}</span>
         `;
         if (!isOn) {
@@ -8108,8 +8156,9 @@
     function buildQuickCopyText() {
       const slot = getActiveQuickSlot();
       if (!slot.baseStartMs || !Array.isArray(slot.members)) return "";
+      const slotOffset = state.quickActiveSlot * 3;
       const activeList = slot.members
-        .map((m, idx) => ({ idx, name: displayAllyName(m.name, idx), s: Math.max(1, Number(m.s) || 45), enabled: m.enabled !== false }))
+        .map((m, idx) => ({ idx, name: displayAllyName(m.name, slotOffset + idx), s: Math.max(1, Number(m.s) || 45), enabled: m.enabled !== false }))
         .filter(m => m.enabled);
       if (activeList.length === 0) return "";
       const rallySec = 300;
